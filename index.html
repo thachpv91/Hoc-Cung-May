@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học Cùng Mây ☁️ — Tiếng Anh Lớp 1 (HK1)</title>
+  <meta name="description" content="Web game ôn tập Tiếng Anh lớp 1 Global Success (Kết nối tri thức) Unit 1–8 học kỳ 1 dành cho bé Mây.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M18 46h29c7.2 0 13-5.4 13-12 0-6-4.7-11-10.8-11.9C47.4 15.2 41 10 33.4 10c-8.2 0-15 6-16.2 13.7C11.4 24.5 7 29.3 7 35c0 6.1 4.9 11 11 11z' fill='%23ffffff' stroke='%2360a5fa' stroke-width='3'/%3E%3Ccircle cx='25' cy='33' r='2.5' fill='%23334155'/%3E%3Ccircle cx='39' cy='33' r='2.5' fill='%23334155'/%3E%3Cpath d='M28 38q4 4 8 0' fill='none' stroke='%23334155' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='37' r='2.5' fill='%23fda4af' opacity='0.7'/%3E%3Ccircle cx='43' cy='37' r='2.5' fill='%23fda4af' opacity='0.7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Decorative Background Clouds -->
+  <div class="sky-deco" aria-hidden="true">
+    <div class="deco-cloud c1"></div>
+    <div class="deco-cloud c2"></div>
+    <div class="deco-cloud c3"></div>
+    <div class="deco-cloud c4"></div>
+    <div class="deco-sparkle s1">✦</div>
+    <div class="deco-sparkle s2">✧</div>
+    <div class="deco-sparkle s3">✦</div>
+  </div>
+
+  <!-- Confetti Overlay -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-btn" id="btn-brand" aria-label="Về trang chủ Học Cùng Mây">
+        <span class="brand-icon" id="brand-cloud-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>Học Cùng Mây</strong>
+          <small>Tiếng Anh 1 • HK1</small>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <div class="stat-pill star-pill" id="header-stars-pill" title="Số sao của Mây">
+          <span aria-hidden="true">⭐</span>
+          <span id="header-stars">0</span>
+        </div>
+
+        <button type="button" class="tool-pill sticker-pill" id="btn-open-stickers" title="Sổ Sticker của Mây">
+          <span aria-hidden="true">🌟</span>
+          <span class="hide-xs">Sticker</span>
+          <span class="badge-count" id="header-sticker-count">0/12</span>
+        </button>
+
+        <button type="button" class="tool-pill" id="btn-toggle-speed" title="Đổi tốc độ đọc tiếng Anh" aria-pressed="true">
+          <span id="speed-icon" aria-hidden="true">🐢</span>
+          <span class="hide-sm" id="speed-label">Chậm</span>
+        </button>
+
+        <button type="button" class="tool-pill icon-only" id="btn-toggle-mute" title="Bật/Tắt hiệu ứng âm thanh" aria-label="Bật hoặc tắt hiệu ứng âm thanh" aria-pressed="false">
+          <span id="mute-icon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="app-main">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active" aria-label="Trang chủ">
+      <div class="hero-card">
+        <div class="hero-mascot" id="home-mascot"></div>
+        <div class="hero-content">
+          <span class="hero-chip">✨ Global Success • Kết nối tri thức</span>
+          <h1>Chào bé <span class="rainbow-text">Mây</span>!</h1>
+          <p class="hero-sub">Cùng ôn <strong>Unit 1 → Unit 8</strong> thật vui để chuẩn bị thi Học kỳ 1 đạt điểm 10 tròn xoe nhé! 🌈</p>
+          <div class="hero-quick-stats">
+            <span id="hero-words-mastered">📚 0/32 từ đã quen</span>
+            <span id="hero-games-played">🎮 0 lượt chơi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unit Filter Bar -->
+      <div class="section-block">
+        <div class="section-head">
+          <h2>🎯 Chọn bài ôn tập</h2>
+          <span class="active-filter-hint" id="active-filter-hint">Đang chọn: Tất cả Unit 1–8</span>
+        </div>
+        <div class="unit-filter-bar" id="unit-filter-bar" role="tablist" aria-label="Lọc theo Unit"></div>
+      </div>
+
+      <!-- Mock Exam Highlight Banner -->
+      <button type="button" class="exam-banner" id="btn-start-exam">
+        <div class="exam-banner-left">
+          <span class="exam-trophy" aria-hidden="true">🏆</span>
+          <div>
+            <div class="exam-badge">ĐỀ THI THỬ • THANG ĐIỂM 10</div>
+            <h3>Thi Thử Học Kỳ 1 (16 câu)</h3>
+            <p>Đầy đủ phần Nghe + Đọc & Viết giống hệt phiếu ôn tập trên lớp, có báo cáo cho bố mẹ!</p>
+          </div>
+        </div>
+        <span class="exam-cta">Vào thi ngay ➜</span>
+      </button>
+
+      <!-- Vocabulary Flashcards -->
+      <div class="section-block">
+        <div class="section-head">
+          <h2>📚 Học Từ Vựng</h2>
+        </div>
+        <button type="button" class="flashcard-banner" id="btn-open-flashcards">
+          <div class="fc-banner-icon" aria-hidden="true">🃏</div>
+          <div class="fc-banner-text">
+            <h3>Thẻ Từ Vựng & Mẫu Câu (Unit 1–8)</h3>
+            <p>Nghe phát âm chuẩn, nhìn hình minh họa sinh động và nổi bật chữ cái Phonics trọng tâm.</p>
+          </div>
+          <span class="fc-banner-cta">Mở thẻ học ➜</span>
+        </button>
+      </div>
+
+      <!-- Listening Section -->
+      <div class="section-block">
+        <div class="section-head">
+          <h2>🎧 Kỹ Năng Nghe (Listening)</h2>
+          <span class="section-note">Nhớ mở loa thiết bị nhé!</span>
+        </div>
+        <div class="game-grid cols-3">
+          <button type="button" class="game-card accent-sky" data-mode="listen-tick">
+            <div class="gc-top">
+              <span class="gc-icon" aria-hidden="true">👂</span>
+              <span class="gc-tag">Nghe</span>
+            </div>
+            <h3>Listen &amp; Tick</h3>
+            <p>Nghe từ hoặc câu rồi chọn đúng tranh <strong>A</strong> hoặc <strong>B</strong>.</p>
+            <div class="gc-footer">
+              <span class="gc-count">8 câu</span>
+              <span class="gc-done" data-done-badge="listen-tick"></span>
+            </div>
+          </button>
+
+          <button type="button" class="game-card accent-violet" data-mode="listen-circle">
+            <div class="gc-top">
+              <span class="gc-icon" aria-hidden="true">🔤</span>
+              <span class="gc-tag">Phonics</span>
+            </div>
+            <h3>Listen &amp; Circle</h3>
+            <p>Nghe từ và khoanh tròn <strong>chữ cái âm</strong> trọng tâm.</p>
+            <div class="gc-footer">
+              <span class="gc-count">8 câu</span>
+              <span class="gc-done" data-done-badge="listen-circle"></span>
+            </div>
+          </button>
+
+          <button type="button" class="game-card accent-teal" data-mode="listen-tf">
+            <div class="gc-top">
+              <span class="gc-icon" aria-hidden="true">🎧</span>
+              <span class="gc-tag">Nghe</span>
+            </div>
+            <h3>Listen &amp; Tick / Cross</h3>
+            <p>Nghe và đối chiếu tranh: chọn <strong>✓ Đúng</strong> hoặc <strong>✗ Sai</strong>.</p>
+            <div class="gc-footer">
+              <span class="gc-count">8 câu</span>
+              <span class="gc-done" data-done-badge="listen-tf"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Reading & Writing Section -->
+      <div class="section-block">
+        <div class="section-head">
+          <h2>✏️ Kỹ Năng Đọc &amp; Viết (Reading &amp; Writing)</h2>
+          <span class="section-note">5 dạng bám sát phiếu ôn tập của Mây</span>
+        </div>
+        <div class="game-grid cols-3">
+          <button type="button" class="game-card accent-pink" data-mode="read-circle">
+            <div class="gc-top">
+              <span class="gc-icon" aria-hidden="true">⭕</span>
+              <span class="gc-tag">Dạng 1</span>
+            </div>
+            <h3>Look, Read &amp; Circle</h3>
+            <p>Nhìn tranh, khoanh đáp án đúng <strong>a / b</strong> (chú ý cặp dễ nhầm).</p>
+            <div class="gc-footer">
+              <span class="gc-count">8 câu</span>
+              <span class="gc-done" data-done-badge="read-circle"></span>
+            </div>
+          </button>
+
+          <button type="button" class="game-card accent-amber" data-mode="read-match">
+            <div class="gc-top">
+              <span class="gc-icon" aria-hidden="true">🧵</span>
+              <span class="gc-tag">Dạng 2</span>
+            </div>
+            <h3>Read &amp; Match</h3>
+            <p>Đọc câu mẫu và nối đường màu với đúng hình minh họa.</p>
+            <div class="gc-footer">
+              <span class="gc-count">2 vòng • 8 cặp</span>
+              <span class="gc-done" data-done-badge="read-match"></span>
+            </div>
+          </button>
+
+          <button type="button" class="game-card accent-coral" data-mode="missing-letter">
+            <div class="gc-top">
+              <span class="gc-icon" aria-hidden="true">🧩</span>
+              <span class="gc-tag">Dạng 3</span>
+            </div>
+            <h3>Fill Missing Letter</h3>
+            <p>Nhìn tranh và chạm thẻ điền chữ cái còn thiếu (<em>_pple, f_sh…</em>).</p>
+            <div class="gc-footer">
+              <span class="gc-count">8 câu</span>
+              <span class="gc-done" data-done-badge="missing-letter"></span>
+            </div>
+          </button>
+
+          <button type="button" class="game-card accent-green" data-mode="read-tf">
+            <div class="gc-top">
+              <span class="gc-icon" aria-hidden="true">✅</span>
+              <span class="gc-tag">Dạng 4</span>
+            </div>
+            <h3>Read &amp; Tick / Cross</h3>
+            <p>Nhìn tranh và từ: chọn <strong>✓ Đúng</strong> hoặc <strong>✗ Sai</strong>.</p>
+            <div class="gc-footer">
+              <span class="gc-count">8 câu</span>
+              <span class="gc-done" data-done-badge="read-tf"></span>
+            </div>
+          </button>
+
+          <button type="button" class="game-card accent-blue" data-mode="word-bank">
+            <div class="gc-top">
+              <span class="gc-icon" aria-hidden="true">📝</span>
+              <span class="gc-tag">Dạng 5</span>
+            </div>
+            <h3>Look, Read &amp; Complete</h3>
+            <p>Chọn từ trong khung (Word Bank) để điền vào câu theo tranh.</p>
+            <div class="gc-footer">
+              <span class="gc-count">5 bộ phiếu</span>
+              <span class="gc-done" data-done-badge="word-bank"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS VIEW -->
+    <section id="view-flashcards" class="view" aria-label="Thẻ từ vựng">
+      <div class="stage-topbar">
+        <button type="button" class="btn-back" data-go-home>← Trang chủ</button>
+        <h2 class="stage-title">📚 Thẻ Từ Vựng (Unit 1–8)</h2>
+        <button type="button" class="btn-soft-pill" id="btn-toggle-vi" aria-pressed="true">👁️ Hiện nghĩa Việt</button>
+      </div>
+      <div class="unit-filter-bar compact" id="fc-unit-filter"></div>
+      <div class="fc-unit-banner" id="fc-unit-banner"></div>
+      <div class="flashcards-grid" id="flashcards-grid"></div>
+    </section>
+
+    <!-- GAME / EXAM VIEW -->
+    <section id="view-game" class="view" aria-label="Khu vực trò chơi">
+      <div class="stage-topbar">
+        <button type="button" class="btn-back" data-go-home>← Trang chủ</button>
+        <div class="game-title-wrap">
+          <h2 class="stage-title" id="game-title">Trò chơi</h2>
+          <span class="game-subtitle" id="game-subtitle"></span>
+        </div>
+        <div class="q-counter-pill" id="game-counter">1 / 8</div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="game-progressbar">
+        <div class="progress-fill" id="game-progress-fill"></div>
+      </div>
+
+      <!-- Mascot Encouragement Bar -->
+      <div class="mascot-bar" id="mascot-bar">
+        <div class="mascot-mini" id="game-mascot"></div>
+        <div class="mascot-bubble" id="mascot-bubble">Mây cố lên nhé!</div>
+      </div>
+
+      <!-- Active Game Board -->
+      <div class="game-stage-card" id="game-stage"></div>
+
+      <!-- Feedback + Next Footer -->
+      <div class="game-action-bar" id="game-action-bar">
+        <div class="feedback-text" id="game-feedback" aria-live="polite"></div>
+        <button type="button" class="btn-primary hidden" id="btn-next-question">Câu tiếp theo ➜</button>
+      </div>
+    </section>
+
+    <!-- STICKERS & PARENT CORNER VIEW -->
+    <section id="view-stickers" class="view" aria-label="Sổ Sticker và Góc Bố Mẹ">
+      <div class="stage-topbar">
+        <button type="button" class="btn-back" data-go-home>← Trang chủ</button>
+        <h2 class="stage-title">🌟 Sổ Sticker Của Mây</h2>
+        <div class="stat-pill star-pill"><span>⭐</span><span id="stickers-total-stars">0</span></div>
+      </div>
+
+      <div class="stickers-grid" id="stickers-grid"></div>
+
+      <div class="parent-corner-card">
+        <div class="parent-head">
+          <h3>👨‍👩‍👧 Góc Bố Mẹ</h3>
+          <button type="button" class="btn-danger-outline" id="btn-reset-progress">Xóa dữ liệu học tập</button>
+        </div>
+        <p class="parent-note">Dữ liệu học tập được lưu trực tiếp trên trình duyệt của thiết bị này (không gửi đi đâu).</p>
+        <div class="parent-stats-row" id="parent-stats-row"></div>
+        <div id="parent-weak-words"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Summary / Result Overlay -->
+  <div class="overlay hidden" id="result-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="result-modal" id="result-modal-content"></div>
+  </div>
+
+  <!-- Reset Confirm Dialog -->
+  <div class="overlay hidden" id="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="confirm-modal">
+      <h3 id="confirm-title">Xóa tiến trình học?</h3>
+      <p>Tất cả số sao, sticker và thống kê ôn tập của bé Mây trên thiết bị này sẽ được đặt lại từ đầu.</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-soft-pill" id="btn-confirm-cancel">Hủy</button>
+        <button type="button" class="btn-danger" id="btn-confirm-yes">Xóa dữ liệu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticker Unlocked Toast -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <footer class="app-footer">
+    <p>Học Cùng Mây ☁️ • Ôn tập Tiếng Anh 1 Global Success (Kết nối tri thức) • Unit 1 – Unit 8</p>
+  </footer>
+
+  <!-- Scripts (classic defer so index.html works via GitHub Pages AND local file://) -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/illustrations.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/games.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

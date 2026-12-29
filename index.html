@@ -69,7 +69,10 @@
         <div class="hero-mascot" id="home-mascot"></div>
         <div class="hero-content">
           <span class="hero-chip">✨ Global Success • Kết nối tri thức</span>
-          <h1>Chào bé <span class="rainbow-text">Mây</span>!</h1>
+          <div class="hero-greeting-row">
+            <h1>Chào bé <span class="rainbow-text" id="hero-child-name">Mây</span>!</h1>
+            <button type="button" class="btn-edit-name" id="btn-open-name-modal" title="Đổi tên bé đang học trên trình duyệt này">✏️ Đổi tên</button>
+          </div>
           <p class="hero-sub">Cùng ôn <strong>Unit 1 → Unit 8</strong> thật vui để chuẩn bị thi Học kỳ 1 đạt điểm 10 tròn xoe nhé! 🌈</p>
           <div class="hero-quick-stats">
             <span id="hero-words-mastered">📚 0/32 từ đã quen</span>
@@ -167,7 +170,7 @@
       <div class="section-block">
         <div class="section-head">
           <h2>✏️ Kỹ Năng Đọc &amp; Viết (Reading &amp; Writing)</h2>
-          <span class="section-note">5 dạng bám sát phiếu ôn tập của Mây</span>
+          <span class="section-note" id="rw-section-note">5 dạng bám sát phiếu ôn tập của Mây</span>
         </div>
         <div class="game-grid cols-3">
           <button type="button" class="game-card accent-pink" data-mode="read-circle">
@@ -285,7 +288,7 @@
     <section id="view-stickers" class="view" aria-label="Sổ Sticker và Góc Bố Mẹ">
       <div class="stage-topbar">
         <button type="button" class="btn-back" data-go-home>← Trang chủ</button>
-        <h2 class="stage-title">🌟 Sổ Sticker Của Mây</h2>
+        <h2 class="stage-title" id="stickers-view-title">🌟 Sổ Sticker Của Mây</h2>
         <div class="stat-pill star-pill"><span>⭐</span><span id="stickers-total-stars">0</span></div>
       </div>
 
@@ -297,6 +300,19 @@
           <button type="button" class="btn-danger-outline" id="btn-reset-progress">Xóa dữ liệu học tập</button>
         </div>
         <p class="parent-note">Dữ liệu học tập được lưu trực tiếp trên trình duyệt của thiết bị này (không gửi đi đâu).</p>
+        <div class="parent-profile-bar">
+          <span>Bé đang học: <strong id="parent-current-name">Mây</strong></span>
+          <button type="button" class="btn-soft-pill btn-sm" id="btn-parent-edit-name">✏️ Đổi tên bé</button>
+        </div>
+        <div class="parent-share-box">
+          <div class="share-box-title">🎁 Chia sẻ cho bé khác (tự điền tên bé trên link)</div>
+          <div class="share-controls-row">
+            <input type="text" id="share-name-input" class="share-input" maxlength="20" autocomplete="off" placeholder="Nhập tên bé muốn tặng (VD: Sóc, Bông...)" aria-label="Tên bé muốn chia sẻ">
+            <button type="button" class="btn-primary btn-sm" id="btn-copy-share-link">📋 Copy link</button>
+          </div>
+          <input type="text" id="share-link-preview" class="share-preview-input" readonly aria-label="Đường dẫn chia sẻ">
+          <div class="share-feedback" id="share-link-feedback" aria-live="polite"></div>
+        </div>
         <div class="parent-stats-row" id="parent-stats-row"></div>
         <div id="parent-weak-words"></div>
       </div>
@@ -312,11 +328,27 @@
   <div class="overlay hidden" id="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
     <div class="confirm-modal">
       <h3 id="confirm-title">Xóa tiến trình học?</h3>
-      <p>Tất cả số sao, sticker và thống kê ôn tập của bé Mây trên thiết bị này sẽ được đặt lại từ đầu.</p>
+      <p id="confirm-reset-desc">Tất cả số sao, sticker và thống kê ôn tập của bé Mây trên thiết bị này sẽ được đặt lại từ đầu.</p>
       <div class="confirm-actions">
         <button type="button" class="btn-soft-pill" id="btn-confirm-cancel">Hủy</button>
         <button type="button" class="btn-danger" id="btn-confirm-yes">Xóa dữ liệu</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Rename Child Modal -->
+  <div class="overlay hidden" id="name-overlay" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
+    <div class="confirm-modal name-modal">
+      <h3 id="name-modal-title">✏️ Đặt tên bé đang học</h3>
+      <p class="name-modal-desc">Tên bé sẽ hiển thị ở lời chào, lời khen và Giấy khen kết quả. Tiến độ học và số sao vẫn được giữ nguyên!</p>
+      <form id="name-form">
+        <input type="text" id="child-name-input" class="name-input" maxlength="20" autocomplete="off" placeholder="VD: Mây, Sóc, Bông, Ken..." aria-label="Tên của bé">
+        <div class="confirm-actions">
+          <button type="button" class="btn-soft-pill" id="btn-name-default">Về mặc định (Mây)</button>
+          <button type="button" class="btn-soft-pill" id="btn-name-cancel">Hủy</button>
+          <button type="submit" class="btn-primary" id="btn-name-save">Lưu tên</button>
+        </div>
+      </form>
     </div>
   </div>
 

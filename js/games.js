@@ -12,16 +12,24 @@ window.HCM = window.HCM || {};
     { stroke: '#f59e0b', bg: '#fef3c7' }
   ];
 
+  function getChildName() {
+    return (HCM.STORAGE && HCM.STORAGE.getChildName) ? HCM.STORAGE.getChildName() : 'Mây';
+  }
+
+  function formatChildMsg(tpl) {
+    return tpl.replace(/\{name\}/g, getChildName());
+  }
+
   const PRAISE = [
-    'Giỏi quá Mây ơi! 🎉',
+    'Giỏi quá {name} ơi! 🎉',
     'Chuẩn không cần chỉnh luôn! ⭐',
     'Tuyệt vời ông mặt trời! 🌈',
-    'Bé Mây siêu đỉnh quá! 👏',
-    'Đúng rồi, Mây giỏi lắm! 💖'
+    'Bé {name} siêu đỉnh quá! 👏',
+    'Đúng rồi, {name} giỏi lắm! 💖'
   ];
 
   const ENCOURAGE = [
-    'Gần đúng rồi, Mây cố lên nhé! 💪',
+    'Gần đúng rồi, {name} cố lên nhé! 💪',
     'Không sao đâu, thử chú ý kỹ hơn nha! 🌸',
     'Suýt đúng rồi đó, xem đáp án nhé! ☁️'
   ];
@@ -285,7 +293,7 @@ window.HCM = window.HCM || {};
     clearActiveCleanup();
     session.ui.setFeedback('', '');
     session.ui.hideNext();
-    session.ui.setMascot('thinking', isExam ? 'Bé Mây bình tĩnh làm bài nhé!' : 'Mây chọn đáp án đúng nha!');
+    session.ui.setMascot('thinking', isExam ? `Bé ${getChildName()} bình tĩnh làm bài nhé!` : `${getChildName()} chọn đáp án đúng nha!`);
 
     if (q.type === 'listen-tick') {
       stage.innerHTML = `
@@ -323,7 +331,7 @@ window.HCM = window.HCM || {};
           if (!isExam && !ok) {
             btn.classList.add('wrong');
             HCM.AUDIO.playWrong();
-            session.ui.setMascot('oops', pick(ENCOURAGE));
+            session.ui.setMascot('oops', formatChildMsg(pick(ENCOURAGE)));
             session.ui.setFeedback('Chưa đúng rồi! Nghe lại và thử tranh còn lại nhé.', 'err');
             if (!q._missedOnce) {
               q._missedOnce = true;
@@ -398,7 +406,7 @@ window.HCM = window.HCM || {};
             btn.classList.add('wrong');
             HCM.AUDIO.playWrong();
             session.ui.setMascot('oops', 'Chưa đúng âm này rồi, nghe lại nha!');
-            session.ui.setFeedback(`Không phải chữ "${chosen}" rồi, Mây nghe lại nhé!`, 'err');
+            session.ui.setFeedback(`Không phải chữ "${chosen}" rồi, ${getChildName()} nghe lại nhé!`, 'err');
             if (!q._missedOnce) {
               q._missedOnce = true;
               HCM.STORAGE.recordWord(q.word.id, false);
@@ -502,7 +510,7 @@ window.HCM = window.HCM || {};
           if (!isExam && !ok) {
             btn.classList.add('wrong');
             HCM.AUDIO.playWrong();
-            session.ui.setMascot('oops', 'Ôi nhầm chút xíu, Mây nhìn kỹ tranh rồi chọn lại nhé!');
+            session.ui.setMascot('oops', `Ôi nhầm chút xíu, ${getChildName()} nhìn kỹ tranh rồi chọn lại nhé!`);
             session.ui.setFeedback('Chưa đúng rồi, thử đáp án kia nha!', 'err');
             if (!q._missedOnce) {
               q._missedOnce = true;
@@ -591,7 +599,7 @@ window.HCM = window.HCM || {};
         const ok = attempt.every((ch, i) => ch === q.needed[i]);
         if (!isExam && !ok) {
           HCM.AUDIO.playWrong();
-          session.ui.setMascot('oops', 'Ôi chữ cái chưa đúng thứ tự rồi, Mây thử lại nhé!');
+          session.ui.setMascot('oops', `Ôi chữ cái chưa đúng thứ tự rồi, ${getChildName()} thử lại nhé!`);
           session.ui.setFeedback(`Gợi ý: từ này là "${q.word.word}" — thử bấm vào ô sai để đổi chữ nha!`, 'err');
           if (!q._missedOnce) {
             q._missedOnce = true;
@@ -823,7 +831,7 @@ window.HCM = window.HCM || {};
           }
           HCM.AUDIO.playMatch();
           drawLines();
-          ui.setMascot('happy', pick(PRAISE));
+          ui.setMascot('happy', formatChildMsg(pick(PRAISE)));
           ui.setFeedback('Nối chính xác rồi! ✨', 'ok');
           ui.setProgress(((roundIdx * 4 + matches.length) / 8) * 100);
           selLeft = null;
@@ -840,7 +848,7 @@ window.HCM = window.HCM || {};
                 const stars = Math.max(4, 8 - Math.min(4, totalMistakes));
                 const res = HCM.STORAGE.completeMode('read-match', stars);
                 ui.showSummary({
-                  title: 'Tuyệt vời! Bé Mây nối hết rồi!',
+                  title: `Tuyệt vời! Bé ${getChildName()} nối hết rồi!`,
                   scoreText: `${totalMatched} / 8 cặp`,
                   starsEarned: stars,
                   newlyUnlocked: res.newlyUnlocked,
@@ -855,7 +863,7 @@ window.HCM = window.HCM || {};
           HCM.AUDIO.playWrong();
           lBtn.classList.add('wrong-flash');
           rBtn.classList.add('wrong-flash');
-          ui.setMascot('oops', 'Cặp này chưa khớp rồi, Mây thử lại nha!');
+          ui.setMascot('oops', `Cặp này chưa khớp rồi, ${getChildName()} thử lại nha!`);
           ui.setFeedback('Chưa khớp rồi, hãy đọc lại câu và nhìn kỹ hình nhé!', 'err');
           setTimeout(() => {
             lBtn.classList.remove('wrong-flash', 'selected');
@@ -1056,8 +1064,8 @@ window.HCM = window.HCM || {};
       if (checkBtn) {
         checkBtn.addEventListener('click', () => {
           if (filled.some(f => !f)) {
-            ui.setMascot('thinking', 'Mây điền nốt các ô trống còn lại rồi bấm Kiểm tra nha!');
-            ui.setFeedback('Còn ô trống chưa điền kìa Mây ơi!', 'err');
+            ui.setMascot('thinking', `${getChildName()} điền nốt các ô trống còn lại rồi bấm Kiểm tra nha!`);
+            ui.setFeedback(`Còn ô trống chưa điền kìa ${getChildName()} ơi!`, 'err');
             HCM.AUDIO.playWrong();
             return;
           }
@@ -1073,7 +1081,7 @@ window.HCM = window.HCM || {};
           if (rightCount === set.items.length) {
             HCM.AUDIO.playFanfare();
             ui.confetti();
-            ui.setMascot('cheering', 'Xuất sắc! Mây điền đúng hết cả bộ phiếu rồi! 🏆');
+            ui.setMascot('cheering', `Xuất sắc! ${getChildName()} điền đúng hết cả bộ phiếu rồi! 🏆`);
             ui.setFeedback(`Đúng ${rightCount}/${set.items.length} câu! (+${stars} ⭐)`, 'ok');
           } else {
             HCM.AUDIO.playCorrect();
@@ -1126,12 +1134,12 @@ window.HCM = window.HCM || {};
         if (ok) {
           correctCount += 1;
           HCM.AUDIO.playCorrect();
-          ui.setMascot('happy', pick(PRAISE));
+          ui.setMascot('happy', formatChildMsg(pick(PRAISE)));
           ui.setFeedback(`Đúng rồi! ⭐ ${q.expectedLabel}`, 'ok');
           if (!q._missedOnce && recordId) HCM.STORAGE.recordWord(recordId, true);
         } else {
           HCM.AUDIO.playWrong();
-          ui.setMascot('oops', 'Không sao đâu, sang câu tiếp Mây sẽ làm tốt hơn!');
+          ui.setMascot('oops', `Không sao đâu, sang câu tiếp ${getChildName()} sẽ làm tốt hơn!`);
           ui.setFeedback(`Đáp án đúng: ${q.expectedLabel}`, 'err');
           wrongList.push({
             wordId: recordId,
@@ -1155,8 +1163,8 @@ window.HCM = window.HCM || {};
               isExam,
               examScore10,
               title: isExam
-                ? (examScore10 >= 9 ? 'Xuất Sắc! Bé Mây Đạt Điểm Cao!' : 'Hoàn Thành Bài Thi Thử!')
-                : 'Bé Mây Hoàn Thành Rồi!',
+                ? (examScore10 >= 9 ? `Xuất Sắc! Bé ${getChildName()} Đạt Điểm Cao!` : 'Hoàn Thành Bài Thi Thử!')
+                : `Bé ${getChildName()} Hoàn Thành Rồi!`,
               scoreText: isExam ? `${examScore10.toFixed(1)} / 10 điểm` : `${correctCount} / ${total} câu đúng`,
               subText: isExam ? `(Trả lời đúng ${correctCount} / ${total} câu)` : '',
               starsEarned: stars,

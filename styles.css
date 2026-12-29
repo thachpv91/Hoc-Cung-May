@@ -346,12 +346,42 @@ button:focus-visible,
   margin-bottom: 6px;
 }
 
+.hero-greeting-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
 .hero-content h1 {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 4vw, 2.75rem);
   line-height: 1.1;
   color: #1e3a5f;
+}
+
+.btn-edit-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #bae6fd;
+  color: #0369a1;
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #bae6fd;
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.12s ease;
+}
+.btn-edit-name:hover {
+  background: #e0f2fe;
+  transform: translateY(-1px);
+}
+.btn-edit-name:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #bae6fd;
 }
 
 .rainbow-text {
@@ -737,6 +767,12 @@ button:focus-visible,
   font-weight: 800;
 }
 .btn-check-green:active { transform: translateY(3px); box-shadow: 0 2px 0 #15803d; }
+
+.btn-sm {
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 0.88rem;
+}
 
 .btn-danger {
   background: var(--coral);
@@ -1761,6 +1797,84 @@ button:focus-visible,
   font-weight: 700;
   color: var(--ink-muted);
 }
+.parent-profile-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #f0f9ff;
+  border: 2px solid #bae6fd;
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #1e3a5f;
+}
+.parent-profile-bar strong {
+  color: #0284c7;
+  font-weight: 900;
+}
+.parent-share-box {
+  background: #f8fafc;
+  border: 2px dashed #93c5fd;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.share-box-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1e3a5f;
+  margin-bottom: 8px;
+}
+.share-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.share-input {
+  flex: 1 1 200px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.share-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+.share-preview-input {
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  color: #475569;
+  outline: none;
+}
+.share-preview-input:focus {
+  border-color: #38bdf8;
+}
+.share-feedback {
+  min-height: 18px;
+  margin-top: 6px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #15803d;
+}
 .parent-stats-row {
   display: flex;
   flex-wrap: wrap;
@@ -1818,6 +1932,33 @@ button:focus-visible,
   animation: popBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .confirm-modal { max-width: 420px; }
+.name-modal { max-width: 460px; }
+.name-modal-desc {
+  margin: 8px 0 14px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+.name-input {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 3px solid #93c5fd;
+  background: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #1e3a5f;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.name-input:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.3);
+}
 .result-mascot {
   width: 120px;
   height: 120px;
@@ -1956,8 +2097,18 @@ button:focus-visible,
     width: 108px;
     height: 108px;
   }
+  .hero-greeting-row {
+    justify-content: center;
+  }
   .hero-quick-stats {
     justify-content: center;
+  }
+  .share-controls-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .share-input {
+    flex: 1 1 auto;
   }
   .exam-banner {
     flex-direction: column;

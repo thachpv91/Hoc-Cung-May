@@ -6,6 +6,17 @@ window.HCM = window.HCM || {};
 
 (function () {
   const STORAGE_KEY = 'hoc_cung_may_v1';
+  const DEFAULT_CHILD_NAME = 'Mây';
+  const MAX_NAME_LENGTH = 20;
+
+  function sanitizeName(raw) {
+    if (typeof raw !== 'string') return '';
+    return raw
+      .replace(/[\u0000-\u001f\u007f]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, MAX_NAME_LENGTH);
+  }
 
   function defaultState() {
     return {
@@ -18,12 +29,14 @@ window.HCM = window.HCM || {};
       wordStats: {},
       settings: {
         slowSpeech: true,
-        muted: false
+        muted: false,
+        childName: DEFAULT_CHILD_NAME
       }
     };
   }
 
   let state = load();
+  applyNameFromUrl();
 
   function load() {
     try {
@@ -42,6 +55,40 @@ window.HCM = window.HCM || {};
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (_e) {}
+  }
+
+  function applyNameFromUrl() {
+    try {
+      if (!window.location || !window.location.search) return;
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get('ten') || params.get('name');
+      const clean = sanitizeName(fromUrl);
+      if (clean) {
+        state.settings.childName = clean;
+        save();
+      }
+    } catch (_e) {}
+  }
+
+  function getChildName() {
+    return sanitizeName(state.settings && state.settings.childName) || DEFAULT_CHILD_NAME;
+  }
+
+  function setChildName(rawName) {
+    const next = sanitizeName(rawName) || DEFAULT_CHILD_NAME;
+    state.settings.childName = next;
+    save();
+    try {
+      if (window.history && typeof window.history.replaceState === 'function' && window.location.search) {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('ten') || url.searchParams.has('name')) {
+          url.searchParams.delete('ten');
+          url.searchParams.delete('name');
+          window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+        }
+      }
+    } catch (_e) {}
+    return next;
   }
 
   function getState() {
@@ -148,6 +195,9 @@ window.HCM = window.HCM || {};
   }
 
   HCM.STORAGE = {
+    DEFAULT_CHILD_NAME,
+    getChildName,
+    setChildName,
     getState,
     getSettings,
     updateSettings,

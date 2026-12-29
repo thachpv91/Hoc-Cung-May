@@ -13,6 +13,12 @@ window.HCM = window.HCM || {};
   // DOM refs
   const els = {};
 
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
   function cacheDom() {
     els.views = {
       home: document.getElementById('view-home'),
@@ -24,6 +30,7 @@ window.HCM = window.HCM || {};
     els.homeMascot = document.getElementById('home-mascot');
     els.headerStars = document.getElementById('header-stars');
     els.headerStarsPill = document.getElementById('header-stars-pill');
+    els.btnOpenStickers = document.getElementById('btn-open-stickers');
     els.headerStickerCount = document.getElementById('header-sticker-count');
     els.speedBtn = document.getElementById('btn-toggle-speed');
     els.speedIcon = document.getElementById('speed-icon');
@@ -31,6 +38,9 @@ window.HCM = window.HCM || {};
     els.muteBtn = document.getElementById('btn-toggle-mute');
     els.muteIcon = document.getElementById('mute-icon');
 
+    els.heroChildName = document.getElementById('hero-child-name');
+    els.btnOpenNameModal = document.getElementById('btn-open-name-modal');
+    els.rwSectionNote = document.getElementById('rw-section-note');
     els.heroWordsMastered = document.getElementById('hero-words-mastered');
     els.heroGamesPlayed = document.getElementById('hero-games-played');
     els.unitFilterBar = document.getElementById('unit-filter-bar');
@@ -52,14 +62,27 @@ window.HCM = window.HCM || {};
     els.gameFeedback = document.getElementById('game-feedback');
     els.btnNext = document.getElementById('btn-next-question');
 
+    els.stickersViewTitle = document.getElementById('stickers-view-title');
     els.stickersGrid = document.getElementById('stickers-grid');
     els.stickersTotalStars = document.getElementById('stickers-total-stars');
+    els.parentCurrentName = document.getElementById('parent-current-name');
+    els.btnParentEditName = document.getElementById('btn-parent-edit-name');
+    els.shareNameInput = document.getElementById('share-name-input');
+    els.btnCopyShareLink = document.getElementById('btn-copy-share-link');
+    els.shareLinkPreview = document.getElementById('share-link-preview');
+    els.shareLinkFeedback = document.getElementById('share-link-feedback');
     els.parentStatsRow = document.getElementById('parent-stats-row');
     els.parentWeakWords = document.getElementById('parent-weak-words');
 
     els.resultOverlay = document.getElementById('result-overlay');
     els.resultContent = document.getElementById('result-modal-content');
     els.confirmOverlay = document.getElementById('confirm-overlay');
+    els.confirmResetDesc = document.getElementById('confirm-reset-desc');
+    els.nameOverlay = document.getElementById('name-overlay');
+    els.nameForm = document.getElementById('name-form');
+    els.childNameInput = document.getElementById('child-name-input');
+    els.btnNameDefault = document.getElementById('btn-name-default');
+    els.btnNameCancel = document.getElementById('btn-name-cancel');
     els.toastContainer = document.getElementById('toast-container');
     els.confettiCanvas = document.getElementById('confetti-canvas');
   }
@@ -148,9 +171,62 @@ window.HCM = window.HCM || {};
     HCM.GAMES.renderFlashcards(els.fcGrid, els.fcUnitBanner, fcFilter, fcShowVi);
   }
 
+  function buildShareUrl(rawName) {
+    const base = window.location.href.split('?')[0].split('#')[0];
+    const clean = (rawName || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    if (!clean || clean === HCM.STORAGE.DEFAULT_CHILD_NAME) return base;
+    return `${base}?ten=${encodeURIComponent(clean)}`;
+  }
+
+  function updateShareLinkPreview() {
+    if (!els.shareLinkPreview) return;
+    els.shareLinkPreview.value = buildShareUrl(els.shareNameInput ? els.shareNameInput.value : '');
+  }
+
+  function applyChildNameUI() {
+    const name = HCM.STORAGE.getChildName();
+    if (els.heroChildName) els.heroChildName.textContent = name;
+    if (els.headerStarsPill) els.headerStarsPill.title = `Số sao của ${name}`;
+    if (els.btnOpenStickers) els.btnOpenStickers.title = `Sổ Sticker của ${name}`;
+    if (els.rwSectionNote) els.rwSectionNote.textContent = `5 dạng bám sát phiếu ôn tập của ${name}`;
+    if (els.stickersViewTitle) els.stickersViewTitle.textContent = `🌟 Sổ Sticker Của ${name}`;
+    if (els.confirmResetDesc) {
+      els.confirmResetDesc.textContent = `Tất cả số sao, sticker và thống kê ôn tập của bé ${name} trên thiết bị này sẽ được đặt lại từ đầu.`;
+    }
+    if (els.parentCurrentName) els.parentCurrentName.textContent = name;
+    if (els.mascotBubble && els.views.game && !els.views.game.classList.contains('active')) {
+      els.mascotBubble.textContent = `${name} cố lên nhé!`;
+    }
+    if (els.views.stickers && els.views.stickers.classList.contains('active')) {
+      renderStickersView();
+    }
+    updateShareLinkPreview();
+  }
+
+  function showToast(icon, title, subtitle) {
+    const el = document.createElement('div');
+    el.className = 'toast-item';
+    el.innerHTML = `<span style="font-size:1.5rem;line-height:1;" aria-hidden="true">${escapeHtml(icon)}</span>
+      <div><div style="font-size:0.9rem;">${escapeHtml(title)}</div>${subtitle ? `<div style="font-size:0.78rem;opacity:0.85;">${escapeHtml(subtitle)}</div>` : ''}</div>`;
+    els.toastContainer.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+
+  function openNameModal() {
+    els.childNameInput.value = HCM.STORAGE.getChildName();
+    els.nameOverlay.classList.remove('hidden');
+    setTimeout(() => {
+      els.childNameInput.focus();
+      els.childNameInput.select();
+    }, 30);
+  }
+
   function renderStickersView() {
     const st = HCM.STORAGE.getState();
+    const name = HCM.STORAGE.getChildName();
     els.stickersTotalStars.textContent = st.stars;
+    if (els.parentCurrentName) els.parentCurrentName.textContent = name;
+    updateShareLinkPreview();
     els.stickersGrid.innerHTML = HCM.DATA.STICKERS.map(s => {
       const unlocked = st.unlockedStickers.includes(s.id);
       return `
@@ -173,12 +249,12 @@ window.HCM = window.HCM || {};
 
     const weak = HCM.STORAGE.getWeakWords();
     if (weak.length === 0) {
-      els.parentWeakWords.innerHTML = `<p class="parent-note" style="color:#15803d;margin-bottom:0;">🎉 Hiện chưa có từ nào bị sai nhiều — bé Mây đang học rất tốt!</p>`;
+      els.parentWeakWords.innerHTML = `<p class="parent-note" style="color:#15803d;margin-bottom:0;">🎉 Hiện chưa có từ nào bị sai nhiều — bé ${escapeHtml(name)} đang học rất tốt!</p>`;
     } else {
       els.parentWeakWords.innerHTML = `
-        <strong style="font-size:0.94rem;">Các từ Mây cần ôn kỹ thêm:</strong>
+        <strong style="font-size:0.94rem;">Các từ ${escapeHtml(name)} cần ôn kỹ thêm:</strong>
         <div class="weak-words-list">
-          ${weak.map(item => `<span class="weak-pill">${item.vocab.word} (${item.vocab.vi}) • sai ${item.wrong} lần</span>`).join('')}
+          ${weak.map(item => `<span class="weak-pill">${escapeHtml(item.vocab.word)} (${escapeHtml(item.vocab.vi)}) • sai ${item.wrong} lần</span>`).join('')}
         </div>
       `;
     }
@@ -282,30 +358,33 @@ window.HCM = window.HCM || {};
         toastStickers(opts.newlyUnlocked);
       }
 
+      const name = HCM.STORAGE.getChildName();
+      const upperName = name.toLocaleUpperCase('vi-VN');
+
       const wrongHtml = (opts.wrongList && opts.wrongList.length > 0) ? `
         <div class="review-table-wrap">
           <h4>📋 Báo cáo cho Bố Mẹ — Các câu cần ôn lại (${opts.wrongList.length} câu)</h4>
           ${opts.wrongList.map(item => `
             <div class="review-item">
-              <span>${item.part}</span>
+              <span>${escapeHtml(item.part)}</span>
               <span style="text-align:right;">
-                <span class="rev-wrong">${item.userAnswer}</span>
-                ➜ <span class="rev-right">${item.expected}</span>
+                <span class="rev-wrong">${escapeHtml(item.userAnswer)}</span>
+                ➜ <span class="rev-right">${escapeHtml(item.expected)}</span>
               </span>
             </div>
           `).join('')}
         </div>
       ` : (opts.isExam
-        ? `<div class="review-table-wrap" style="text-align:center;color:#15803d;font-weight:800;">🎉 Tuyệt vời! Bé Mây không sai câu nào trong bài thi thử này!</div>`
+        ? `<div class="review-table-wrap" style="text-align:center;color:#15803d;font-weight:800;">🎉 Tuyệt vời! Bé ${escapeHtml(name)} không sai câu nào trong bài thi thử này!</div>`
         : '');
 
       els.resultContent.innerHTML = `
         <div class="result-mascot">${HCM.getMascot('cheering')}</div>
-        ${opts.isExam ? `<div class="exam-cert-badge">🎓 GIẤY KHEN THI THỬ HK1 • BÉ MÂY</div>` : ''}
-        <h2 id="result-title" style="margin:4px 0;font-family:var(--font-display);font-size:1.7rem;">${opts.title}</h2>
-        <div class="result-score-big">${opts.scoreText}</div>
-        ${opts.subText ? `<div style="font-weight:800;color:var(--ink-muted);">${opts.subText}</div>` : ''}
-        <div class="result-stars-earned">+${opts.starsEarned} ⭐ vào bộ sưu tập!</div>
+        ${opts.isExam ? `<div class="exam-cert-badge">🎓 GIẤY KHEN THI THỬ HK1 • BÉ ${escapeHtml(upperName)}</div>` : ''}
+        <h2 id="result-title" style="margin:4px 0;font-family:var(--font-display);font-size:1.7rem;">${escapeHtml(opts.title)}</h2>
+        <div class="result-score-big">${escapeHtml(opts.scoreText)}</div>
+        ${opts.subText ? `<div style="font-weight:800;color:var(--ink-muted);">${escapeHtml(opts.subText)}</div>` : ''}
+        <div class="result-stars-earned">+${escapeHtml(opts.starsEarned)} ⭐ vào bộ sưu tập!</div>
         ${wrongHtml}
         <div class="result-actions">
           ${opts.practiceWrong ? `<button type="button" class="btn-check-green" id="btn-res-fix">🎯 Ôn lại các từ sai</button>` : ''}
@@ -347,6 +426,7 @@ window.HCM = window.HCM || {};
 
     refreshHeader();
     refreshHomeStats();
+    applyChildNameUI();
 
     renderFilterPills(els.unitFilterBar, activeFilter, (id) => {
       activeFilter = id;
@@ -385,7 +465,7 @@ window.HCM = window.HCM || {};
       HCM.STORAGE.updateSettings({ slowSpeech: !cur });
       refreshHeader();
       HCM.AUDIO.playPop();
-      HCM.AUDIO.speak(!cur ? 'Hello May' : 'Hello May');
+      HCM.AUDIO.speak("Hello! Let's learn English!");
     });
 
     els.muteBtn.addEventListener('click', () => {
@@ -393,6 +473,73 @@ window.HCM = window.HCM || {};
       HCM.STORAGE.updateSettings({ muted: !cur });
       refreshHeader();
       if (cur) HCM.AUDIO.playPop();
+    });
+
+    // Rename child modal
+    els.btnOpenNameModal.addEventListener('click', openNameModal);
+    els.btnParentEditName.addEventListener('click', openNameModal);
+    els.nameForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const saved = HCM.STORAGE.setChildName(els.childNameInput.value);
+      els.nameOverlay.classList.add('hidden');
+      applyChildNameUI();
+      HCM.AUDIO.playPop();
+      showToast('✨', `Chào bé ${saved}!`, 'Tiến độ học vẫn được giữ nguyên.');
+    });
+    els.btnNameDefault.addEventListener('click', () => {
+      const saved = HCM.STORAGE.setChildName(HCM.STORAGE.DEFAULT_CHILD_NAME);
+      els.nameOverlay.classList.add('hidden');
+      applyChildNameUI();
+      HCM.AUDIO.playPop();
+      showToast('☁️', `Đã về mặc định: ${saved}`, 'Tiến độ học vẫn được giữ nguyên.');
+    });
+    els.btnNameCancel.addEventListener('click', () => {
+      els.nameOverlay.classList.add('hidden');
+    });
+    els.nameOverlay.addEventListener('click', (e) => {
+      if (e.target === els.nameOverlay) els.nameOverlay.classList.add('hidden');
+    });
+    els.confirmOverlay.addEventListener('click', (e) => {
+      if (e.target === els.confirmOverlay) els.confirmOverlay.classList.add('hidden');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!els.nameOverlay.classList.contains('hidden')) els.nameOverlay.classList.add('hidden');
+        if (!els.confirmOverlay.classList.contains('hidden')) els.confirmOverlay.classList.add('hidden');
+      }
+    });
+
+    // Share link generator
+    els.shareNameInput.addEventListener('input', () => {
+      updateShareLinkPreview();
+      els.shareLinkFeedback.textContent = '';
+    });
+    els.shareLinkPreview.addEventListener('click', () => els.shareLinkPreview.select());
+    els.shareLinkPreview.addEventListener('focus', () => els.shareLinkPreview.select());
+    els.btnCopyShareLink.addEventListener('click', () => {
+      const url = els.shareLinkPreview.value;
+      const done = () => {
+        HCM.AUDIO.playPop();
+        els.shareLinkFeedback.textContent = '✓ Đã sao chép link chia sẻ!';
+      };
+      const fallbackCopy = () => {
+        els.shareLinkPreview.focus();
+        els.shareLinkPreview.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (_e) {}
+        if (ok) {
+          done();
+        } else {
+          els.shareLinkFeedback.textContent = 'Hãy bấm Ctrl+C (hoặc giữ vào ô link) để sao chép nhé!';
+        }
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(url).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
     });
 
     // Reset progress confirmation

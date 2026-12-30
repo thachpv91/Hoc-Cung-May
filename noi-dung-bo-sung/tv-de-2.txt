@@ -78,7 +78,7 @@ a: *ng | ngh
 ! Sau chỗ trống là ô. Chỉ trước e, ê, i mới viết ngh, còn lại viết ng.
 
 ? Nối từ với từ cho đúng.
-noi: lá = cờ ; dòng = sông ; bàn = chân ; bầu = trời
+noi: lá = cờ ; dòng = sông ; quả = bóng ; bầu = trời
 ! Đọc tiếng bên trái rồi ghép thử từng tiếng bên phải, chọn cặp nghe quen và có nghĩa.
 
 ? Xếp các tiếng thành câu.

@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mẫu v7 (Chốt): Học Cùng Mây — UI v2 Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f1f5f9;
+      --card: #ffffff;
+      --foreground: #1e293b;
+      --muted-foreground: #64748b;
+      --border: #cbd5e1;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    body { font-family: 'Nunito', system-ui, -apple-system, sans-serif; }
+    .hcm-font { font-family: 'Nunito', 'Quicksand', system-ui, -apple-system, sans-serif; }
+    .hcm-display { font-family: 'Baloo 2', 'Nunito', ui-rounded, system-ui, sans-serif; }
+
+    /* ---------- Sky Pastel Background + Floating Clouds & Sparkles ---------- */
+    .hcm-sky {
+      background: linear-gradient(170deg, #dcf1ff 0%, #eef8ff 45%, #fff9ee 100%);
+      color: #243b53;
+      position: relative;
+      overflow: hidden;
+      container-type: inline-size;
+      container-name: app;
+    }
+    .deco-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .deco-cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      filter: drop-shadow(0 10px 18px rgba(56, 189, 248, 0.14));
+    }
+    .deco-cloud::before, .deco-cloud::after { content: ''; position: absolute; background: inherit; border-radius: 50%; }
+    .deco-cloud.c1 { width: 120px; height: 38px; top: 9%; left: -12px; animation: cloudFloat 14s ease-in-out infinite; }
+    .deco-cloud.c1::before { width: 52px; height: 52px; top: -26px; left: 18px; }
+    .deco-cloud.c1::after { width: 42px; height: 42px; top: -20px; right: 18px; }
+    .deco-cloud.c2 { width: 145px; height: 44px; top: 18%; right: -18px; animation: cloudFloat 18s ease-in-out infinite reverse; }
+    .deco-cloud.c2::before { width: 60px; height: 60px; top: -30px; left: 26px; }
+    .deco-cloud.c2::after { width: 48px; height: 48px; top: -22px; right: 24px; }
+    .deco-cloud.c3 { width: 110px; height: 34px; bottom: 18%; left: 4%; opacity: 0.72; animation: cloudFloat 16s ease-in-out infinite; }
+    .deco-cloud.c3::before { width: 46px; height: 46px; top: -22px; left: 18px; }
+    .deco-cloud.c3::after { width: 38px; height: 38px; top: -18px; right: 16px; }
+    .deco-cloud.c4 { width: 130px; height: 38px; bottom: 11%; right: 3%; opacity: 0.68; animation: cloudFloat 20s ease-in-out infinite reverse; }
+    .deco-cloud.c4::before { width: 54px; height: 54px; top: -26px; left: 22px; }
+    .deco-cloud.c4::after { width: 42px; height: 42px; top: -18px; right: 20px; }
+
+    .deco-sparkle { position: absolute; font-size: 1.25rem; opacity: 0.78; animation: twinkle 3.2s ease-in-out infinite; }
+    .deco-sparkle.s1 { top: 14%; left: 22%; color: #fbbf24; }
+    .deco-sparkle.s2 { top: 34%; right: 10%; color: #f472b6; animation-delay: 1s; }
+    .deco-sparkle.s3 { bottom: 24%; left: 16%; color: #38bdf8; animation-delay: 2s; }
+
+    @keyframes cloudFloat { 0%, 100% { transform: translateX(0) translateY(0); } 50% { transform: translateX(14px) translateY(-5px); } }
+    @keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.45; } 50% { transform: scale(1.28) rotate(16deg); opacity: 0.95; } }
+    @keyframes gentleBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes popBounce { 0% { transform: scale(0.84); opacity: 0; } 70% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes pulseRing { 0%, 100% { transform: scale(1); box-shadow: 0 5px 0 #1e40af, 0 0 0 0 rgba(59,130,246,0.45); } 50% { transform: scale(1.03); box-shadow: 0 5px 0 #1e40af, 0 0 0 12px rgba(59,130,246,0); } }
+    @keyframes gentleShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-4px); } 90% { transform: translateX(4px); } }
+
+    /* ---------- Custom Animations for 9 Mini Activity SVGs ---------- */
+    @keyframes wavePulse { 0%, 100% { opacity: 0.25; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.06); } }
+    @keyframes floatTile { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+    @keyframes drawDash { 0% { stroke-dashoffset: 60; } 60%, 100% { stroke-dashoffset: 0; } }
+    @keyframes ringPop { 0%, 15% { opacity: 0; transform: scale(0.7); } 40%, 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+    @keyframes cardFan { 0%, 100% { transform: rotate(-10deg) translateY(0); } 50% { transform: rotate(-13deg) translateY(-3px); } }
+    @keyframes dropWord { 0%, 20% { transform: translateY(-10px); opacity: 0.6; } 55%, 85% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-10px); opacity: 0.6; } }
+    .svg-wave { animation: wavePulse 1.6s ease-in-out infinite; transform-origin: center; }
+    .svg-wave-d2 { animation: wavePulse 1.6s ease-in-out infinite 0.3s; transform-origin: center; }
+    .svg-float-tile { animation: floatTile 2s ease-in-out infinite; }
+    .svg-dash-line { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawDash 2.6s ease-in-out infinite; }
+    .svg-dash-line-2 { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawDash 2.6s ease-in-out infinite 0.4s; }
+    .svg-ring-pop { animation: ringPop 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+    .svg-card-fan { animation: cardFan 2.8s ease-in-out infinite; transform-origin: 36px 56px; }
+    .svg-drop-word { animation: dropWord 2.4s ease-in-out infinite; }
+
+    /* ---------- Sticker Shimmer & Modal Sunburst ---------- */
+    @keyframes stickerShimmer {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      45%, 100% { transform: translateX(240%) skewX(-20deg); }
+    }
+    @keyframes sunburstSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes stickerJumpSpin {
+      0% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.18) rotate(-10deg) translateY(-10px); }
+      70% { transform: scale(1.12) rotate(10deg) translateY(-4px); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .sticker-tile-unlocked { position: relative; overflow: hidden; }
+    .sticker-tile-unlocked::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
+      animation: stickerShimmer 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .sticker-sunburst {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.35) 0deg 15deg, rgba(255, 255, 255, 0) 15deg 30deg);
+      animation: sunburstSpin 18s linear infinite;
+      pointer-events: none;
+    }
+    .sticker-jump { animation: stickerJumpSpin 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    .anim-bob { animation: gentleBob 3.4s ease-in-out infinite; }
+    .anim-pop { animation: popBounce 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .anim-pulse { animation: pulseRing 1.4s ease-in-out infinite; }
+    .anim-shake { animation: gentleShake 0.4s ease; }
+
+    /* ---------- 3D Tactile Theme ---------- */
+    .hcm-hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 65%, #fff1f2 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 7px 0 rgba(125, 211, 252, 0.42), 0 16px 28px rgba(14, 116, 144, 0.10);
+    }
+    .hcm-exam-banner {
+      background: linear-gradient(120deg, #ff7eb3 0%, #ffb347 52%, #ffd966 100%);
+      border: 3px solid #fff7ed;
+      box-shadow: 0 7px 0 #ea580c, 0 16px 26px rgba(234, 88, 12, 0.22);
+    }
+    .hcm-rainbow-text {
+      background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981, #0ea5e9, #8b5cf6);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hcm-progress-grad { background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6, #fbbf24); }
+    .tactile { transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease; cursor: pointer; touch-action: manipulation; }
+    .tactile:hover { transform: translateY(-2px); filter: brightness(1.02); }
+    .tactile:active { transform: translateY(3px); }
+
+    /* ---------- CONTAINER-QUERY RESPONSIVE HEADER, HERO & CARDS ---------- */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(186, 230, 253, 0.8);
+    }
+    .hdr-brand-sub { display: none; }
+    .hdr-label-opt { display: none; }
+    .hdr-brand-title { font-size: 0.96rem; white-space: nowrap; }
+    .hdr-brand-icon { width: 34px; height: 34px; }
+    .overview-hero-layout { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+    .overview-hero-mascot { width: 64px; height: 64px; }
+    .exam-banner-layout { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+    .default-groups-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .cg-form-row { display: flex; flex-direction: column; gap: 8px; }
+    .sticker-grid-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .fc-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .fc-big-layout { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+
+    @container app (min-width: 541px) {
+      .app-header { padding: 10px 16px; }
+      .hdr-brand-sub { display: block; }
+      .hdr-label-opt { display: inline; }
+      .hdr-brand-title { font-size: 1.15rem; }
+      .hdr-brand-icon { width: 42px; height: 42px; }
+      .overview-hero-layout { flex-direction: row; align-items: center; justify-content: space-between; }
+      .overview-hero-mascot { width: 80px; height: 80px; }
+      .exam-banner-layout { flex-direction: row; align-items: center; justify-content: space-between; }
+      .default-groups-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .cg-form-row { flex-direction: row; align-items: center; }
+      .sticker-grid-layout { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .fc-cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+      .fc-big-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; text-align: left; }
+    }
+
+    /* Full Mode Cards */
+    .cards-full-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .game-card-full {
+      display: flex; flex-direction: row; align-items: center; gap: 12px;
+      text-align: left; padding: 12px; border-radius: 22px; background: #ffffff;
+    }
+    .game-card-full .gc-art { width: 92px; height: 70px; flex: 0 0 92px; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .game-card-full .gc-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .game-card-full .gc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .game-card-full .gc-title { font-size: 0.96rem; font-weight: 800; line-height: 1.2; }
+    .game-card-full .gc-desc { font-size: 0.78rem; font-weight: 700; color: #5b728c; line-height: 1.3; margin: 0; }
+    .game-card-full .gc-foot { display: flex; align-items: center; justify-content: space-between; font-size: 0.74rem; font-weight: 800; margin-top: 2px; }
+
+    @container app (min-width: 541px) {
+      .cards-full-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .game-card-full { flex-direction: column; align-items: stretch; }
+      .game-card-full .gc-art { width: 100%; height: 86px; flex: none; }
+    }
+    @container app (min-width: 820px) {
+      .cards-full-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    }
+
+    /* Kid Mode Cards */
+    .cards-kid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .game-card-kid {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 8px; padding: 12px 10px; border-radius: 24px; background: #ffffff;
+    }
+    .game-card-kid .gc-art { width: 100%; height: 82px; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    @container app (min-width: 541px) { .cards-kid-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+    @container app (min-width: 820px) { .cards-kid-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+
+    /* ---------- Horizontal Scrollable Large Unit Rail ---------- */
+    .unit-rail-wrap { position: relative; display: flex; align-items: center; gap: 6px; }
+    .unit-rail {
+      display: flex; align-items: stretch; gap: 10px; overflow-x: auto;
+      scroll-snap-type: x proximity; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+      padding: 6px 26px 10px 4px; flex: 1; min-width: 0;
+      mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
+    }
+    .unit-rail::-webkit-scrollbar { height: 6px; }
+    .unit-rail::-webkit-scrollbar-track { background: rgba(186, 230, 253, 0.35); border-radius: 999px; }
+    .unit-rail::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.65); border-radius: 999px; }
+    .unit-rail > button { scroll-snap-align: start; flex-shrink: 0; }
+    .rail-arrow {
+      width: 32px; height: 32px; border-radius: 999px; background: rgba(255,255,255,0.94);
+      border: 2px solid #bae6fd; box-shadow: 0 3px 0 #7dd3fc; color: #0369a1;
+      font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* Floating Glass Bottom Tab Bar (3 tabs!) */
+    .bottom-dock {
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 6px 0 rgba(125, 211, 252, 0.35), 0 14px 30px rgba(15, 23, 42, 0.14);
+    }
+    .dock-item.active {
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+      color: #0369a1; border: 2px solid #7dd3fc; box-shadow: 0 3px 0 #38bdf8;
+    }
+
+    .device-shell { transition: max-width 0.28s ease; }
+    .device-shell.vp-phone { max-width: 395px; }
+    .device-shell.vp-ipad-portrait { max-width: 760px; }
+    .device-shell.vp-ipad-landscape { max-width: 960px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-4 py-4 space-y-3.5">
+    <!-- Outer Prototype Controls -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="hcm-display text-lg sm:text-xl font-extrabold text-[var(--foreground)] m-0">
+            ☁️ Mẫu v7 (Chốt): Học Cùng Mây — UI v2
+          </h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5 mb-0">
+            3 Bottom Tab • Mặc định chế độ <b>Đầy đủ</b> • 9 SVG động • Sửa hoàn toàn bằng <code>@container</code> • Modal phóng to Sticker.
+          </p>
+        </div>
+
+        <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-semibold">
+          <button type="button" data-vp="phone" class="vp-btn px-2.5 py-1.5 rounded-lg transition">📲 Điện thoại</button>
+          <button type="button" data-vp="ipad-portrait" class="vp-btn px-2.5 py-1.5 rounded-lg transition">📱 iPad Dọc</button>
+          <button type="button" data-vp="ipad-landscape" class="vp-btn px-2.5 py-1.5 rounded-lg transition">💻 iPad Ngang</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+        <div id="design-note"></div>
+        <span class="shrink-0 px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] font-semibold">
+          Tài liệu chốt: docs/ui-v2-implementation-spec.md
+        </span>
+      </div>
+    </div>
+
+    <!-- Simulated Device Frame -->
+    <div class="flex justify-center pb-4">
+      <div id="device-shell" class="device-shell vp-phone w-full rounded-[34px] p-2.5 bg-slate-800 shadow-2xl border-4 border-slate-700">
+        <div id="screen-mount" class="hcm-font hcm-sky rounded-[24px] relative select-none">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Reused SVG Mascot Bé Mây from js/illustrations.js
+    function mascotSvg(mood = 'cheering', sizeClass = 'w-14 h-14') {
+      let eyes = `<path d="M54,80 Q62,70 70,80" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/><path d="M90,80 Q98,70 106,80" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>`;
+      let mouth = `<path d="M68,88 Q80,106 92,88 Z" fill="#fb7185" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>`;
+      let extra = '';
+      if (mood === 'cheering') {
+        extra = `<text x="20" y="42" font-size="22" fill="#f59e0b">✦</text><text x="122" y="40" font-size="20" fill="#ec4899">✦</text><polygon points="80,8 85,20 98,20 87,28 91,40 80,33 69,40 73,28 62,20 75,20" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>`;
+      } else if (mood === 'oops') {
+        eyes = `<circle cx="62" cy="78" r="5" fill="#1e293b"/><circle cx="98" cy="78" r="5" fill="#1e293b"/><path d="M54,68 L68,72 M106,68 L92,72" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>`;
+        mouth = `<path d="M72,97 Q80,90 88,97" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>`;
+      }
+      const id = `mg_${mood}_${Math.floor(Math.random() * 100000)}`;
+      return `<svg class="${sizeClass}" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient></defs>${extra}<path d="M40,114 C20,114 10,98 14,82 C16,70 26,62 38,62 C40,42 58,28 80,28 C102,28 120,42 122,62 C134,62 144,72 146,84 C148,100 136,114 118,114 Z" fill="url(#${id})" stroke="#38bdf8" stroke-width="5" stroke-linejoin="round"/><ellipse cx="48" cy="88" rx="9" ry="5.5" fill="#fda4af" opacity="0.72"/><ellipse cx="112" cy="88" rx="9" ry="5.5" fill="#fda4af" opacity="0.72"/>${eyes}${mouth}</svg>`;
+    }
+
+    // 9 Custom Animated SVG Activity Illustrations
+    function getGameArtSvg(key) {
+      const arts = {
+        flashcard: `<svg viewBox="0 0 120 76" class="w-full h-full">
+          <g class="svg-card-fan">
+            <rect x="20" y="14" width="38" height="48" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.5"/>
+            <text x="39" y="45" text-anchor="middle" font-size="18" font-weight="900" fill="#1d4ed8">Aa</text>
+          </g>
+          <rect x="44" y="10" width="44" height="54" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+          <circle cx="66" cy="30" r="11" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="57" y="29" width="18" height="8" rx="2" fill="#f9a8d4"/>
+          <rect x="53" y="48" width="26" height="6" rx="3" fill="#3b82f6"/>
+          <path d="M95 28 Q101 34 95 40" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" class="svg-wave"/>
+          <path d="M101 23 Q110 34 101 45" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" class="svg-wave-d2"/>
+        </svg>`,
+        'listen-tick': `<svg viewBox="0 0 120 76" class="w-full h-full">
+          <circle cx="24" cy="38" r="14" fill="#0ea5e9"/>
+          <path d="M19 34 L24 34 L29 29 L29 47 L24 42 L19 42 Z" fill="#fff"/>
+          <path d="M41 31 Q46 38 41 45" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" class="svg-wave"/>
+          <path d="M47 25 Q54 38 47 51" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" class="svg-wave-d2"/>
+          <rect x="60" y="10" width="24" height="54" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+          <text x="72" y="26" text-anchor="middle" font-size="11" font-weight="900" fill="#15803d">A</text>
+          <circle cx="72" cy="45" r="9" fill="#22c55e" class="svg-ring-pop"/>
+          <path d="M68 45 L71 48 L77 41" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-ring-pop"/>
+          <rect x="90" y="10" width="24" height="54" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+          <text x="102" y="26" text-anchor="middle" font-size="11" font-weight="900" fill="#64748b">B</text>
+          <circle cx="102" cy="45" r="8" fill="#fde68a"/>
+        </svg>`,
+        'listen-circle': `<svg viewBox="0 0 120 76" class="w-full h-full">
+          <circle cx="24" cy="40" r="15" fill="#fff" stroke="#c4b5fd" stroke-width="2.5"/>
+          <text x="24" y="46" text-anchor="middle" font-size="18" font-weight="900" fill="#7c3aed">a</text>
+          <circle cx="60" cy="38" r="17" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+          <circle cx="60" cy="38" r="22" fill="none" stroke="#db2777" stroke-width="3" stroke-dasharray="5 3" class="svg-ring-pop"/>
+          <text x="60" y="45" text-anchor="middle" font-size="21" font-weight="900" fill="#5b21b6">b</text>
+          <circle cx="96" cy="40" r="15" fill="#fff" stroke="#c4b5fd" stroke-width="2.5"/>
+          <text x="96" y="46" text-anchor="middle" font-size="18" font-weight="900" fill="#7c3aed">c</text>
+        </svg>`,
+        'listen-tf': `<svg viewBox="0 0 120 76" class="w-full h-full">
+          <rect x="12" y="12" width="44" height="52" rx="10" fill="#fff" stroke="#5eead4" stroke-width="2.5"/>
+          <circle cx="34" cy="32" r="11" fill="#fbbf24"/>
+          <path d="M24 52 L44 52" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M60 22 Q65 28 60 34" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" class="svg-wave"/>
+          <rect x="74" y="12" width="34" height="23" rx="8" fill="#16a34a" class="svg-ring-pop"/>
+          <path d="M85 24 L89 28 L97 19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="74" y="41" width="34" height="23" rx="8" fill="#ffe4e6" stroke="#fb7185" stroke-width="2"/>
+          <path d="M86 48 L96 58 M96 48 L86 58" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+        'read-circle': `<svg viewBox="0 0 120 76" class="w-full h-full">
+          <circle cx="28" cy="38" r="18" fill="#fff" stroke="#334155" stroke-width="3"/>
+          <polygon points="28,28 36,34 33,44 23,44 20,34" fill="#334155"/>
+          <rect x="58" y="13" width="52" height="22" rx="8" fill="#fce7f3" stroke="#ec4899" stroke-width="2.5"/>
+          <circle cx="69" cy="24" r="7" fill="none" stroke="#db2777" stroke-width="2.5" class="svg-ring-pop"/>
+          <text x="69" y="28" text-anchor="middle" font-size="11" font-weight="900" fill="#be185d">a</text>
+          <text x="91" y="28" text-anchor="middle" font-size="12" font-weight="900" fill="#1e293b">ball</text>
+          <rect x="58" y="41" width="52" height="22" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="69" y="56" text-anchor="middle" font-size="11" font-weight="900" fill="#64748b">b</text>
+          <text x="91" y="56" text-anchor="middle" font-size="12" font-weight="900" fill="#64748b">bell</text>
+        </svg>`,
+        'read-match': `<svg viewBox="0 0 120 76" class="w-full h-full">
+          <rect x="8" y="13" width="34" height="20" rx="6" fill="#fff" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="25" y="27" text-anchor="middle" font-size="10" font-weight="900" fill="#78350f">cake</text>
+          <rect x="8" y="43" width="34" height="20" rx="6" fill="#fff" stroke="#60a5fa" stroke-width="2.5"/>
+          <text x="25" y="57" text-anchor="middle" font-size="10" font-weight="900" fill="#1e3a8a">car</text>
+          <path d="M42 23 C60 23, 60 53, 78 53" fill="none" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round" class="svg-dash-line"/>
+          <path d="M42 53 C60 53, 60 23, 78 23" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round" class="svg-dash-line-2"/>
+          <rect x="78" y="11" width="34" height="24" rx="7" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+          <rect x="85" y="20" width="20" height="8" rx="3" fill="#ef4444"/>
+          <rect x="78" y="41" width="34" height="24" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="86" y="49" width="18" height="10" rx="2" fill="#f9a8d4"/>
+        </svg>`,
+        'missing-letter': `<svg viewBox="0 0 120 76" class="w-full h-full">
+          <rect x="14" y="26" width="26" height="32" rx="8" fill="#fff" stroke="#fda4af" stroke-width="2.5"/>
+          <text x="27" y="49" text-anchor="middle" font-size="22" font-weight="900" fill="#1e293b">c</text>
+          <rect x="47" y="26" width="26" height="32" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <g class="svg-float-tile">
+            <rect x="50" y="12" width="20" height="22" rx="6" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+            <text x="60" y="28" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">a</text>
+          </g>
+          <rect x="80" y="26" width="26" height="32" rx="8" fill="#fff" stroke="#fda4af" stroke-width="2.5"/>
+          <text x="93" y="49" text-anchor="middle" font-size="22" font-weight="900" fill="#1e293b">t</text>
+        </svg>`,
+        'read-tf': `<svg viewBox="0 0 120 76" class="w-full h-full">
+          <rect x="10" y="12" width="44" height="52" rx="10" fill="#fff" stroke="#86efac" stroke-width="2.5"/>
+          <circle cx="32" cy="30" r="10" fill="#fbbf24"/>
+          <polygon points="24,23 22,15 29,20" fill="#fbbf24"/>
+          <polygon points="40,23 42,15 35,20" fill="#fbbf24"/>
+          <text x="32" y="56" text-anchor="middle" font-size="12" font-weight="900" fill="#15803d">cat</text>
+          <circle cx="84" cy="28" r="14" fill="#22c55e" class="svg-ring-pop"/>
+          <path d="M78 28 L82 32 L90 23" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="84" cy="54" r="11" fill="#ffe4e6" stroke="#fb7185" stroke-width="2"/>
+          <path d="M80 50 L88 58 M88 50 L80 58" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+        'word-bank': `<svg viewBox="0 0 120 76" class="w-full h-full">
+          <rect x="12" y="8" width="96" height="24" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+          <g class="svg-drop-word">
+            <rect x="20" y="12" width="36" height="16" rx="5" fill="#2563eb"/>
+            <text x="38" y="23" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">book</text>
+          </g>
+          <rect x="64" y="12" width="36" height="16" rx="5" fill="#fff" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="82" y="23" text-anchor="middle" font-size="9" font-weight="900" fill="#1d4ed8">ball</text>
+          <rect x="12" y="42" width="96" height="26" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+          <text x="32" y="59" text-anchor="middle" font-size="10" font-weight="900" fill="#334155">It's a</text>
+          <rect x="52" y="47" width="42" height="16" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" stroke-dasharray="3 2"/>
+        </svg>`
+      };
+      return arts[key] || arts.flashcard;
+    }
+
+    const SVG_MAP = {
+      ball: `<svg viewBox="0 0 160 160" class="w-full h-full"><rect width="160" height="160" rx="22" fill="#f0f9ff"/><ellipse cx="80" cy="138" rx="40" ry="8" fill="#cbd5e1" opacity="0.6"/><circle cx="80" cy="78" r="54" fill="#ffffff" stroke="#1e293b" stroke-width="5"/><polygon points="80,48 103,64 94,91 66,91 57,64" fill="#1e293b"/><path d="M80,48 L80,24 M103,64 L126,56 M94,91 L108,116 M66,91 L52,116 M57,64 L34,56" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><path d="M64,27 L80,24 L96,27 L90,34 L70,34 Z" fill="#1e293b"/><path d="M126,42 L132,57 L124,70 L118,62 L120,48 Z" fill="#1e293b"/><path d="M34,42 L28,57 L36,70 L42,62 L40,48 Z" fill="#1e293b"/><path d="M40,114 L52,116 L60,129 L46,125 Z" fill="#1e293b"/><path d="M120,114 L108,116 L100,129 L114,125 Z" fill="#1e293b"/></svg>`,
+      cake: `<svg viewBox="0 0 160 160" class="w-full h-full"><rect width="160" height="160" rx="22" fill="#fffbeb"/><ellipse cx="80" cy="134" rx="58" ry="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/><rect x="30" y="84" width="100" height="46" rx="10" fill="#fde68a" stroke="#d97706" stroke-width="3.5"/><path d="M30,96 Q42,108 55,96 Q68,108 80,96 Q92,108 105,96 Q118,108 130,96 L130,84 Q130,76 120,76 L40,76 Q30,76 30,84 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="3"/><rect x="48" y="54" width="64" height="28" rx="8" fill="#ffffff" stroke="#f472b6" stroke-width="3"/><rect x="75" y="28" width="10" height="28" rx="3" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2.5"/><path d="M80,10 Q89,20 80,28 Q71,20 80,10 Z" fill="#fbbf24" stroke="#f97316" stroke-width="2"/></svg>`,
+      car: `<svg viewBox="0 0 160 160" class="w-full h-full"><rect width="160" height="160" rx="22" fill="#fef2f2"/><path d="M40,78 L56,44 Q62,36 74,36 L104,36 Q116,36 122,46 L132,78 Z" fill="#ef4444" stroke="#991b1b" stroke-width="4"/><path d="M52,74 L63,48 L84,48 L84,74 Z" fill="#bae6fd" stroke="#1e3a8a" stroke-width="3"/><path d="M90,48 L112,48 L122,74 L90,74 Z" fill="#bae6fd" stroke="#1e3a8a" stroke-width="3"/><rect x="18" y="74" width="124" height="38" rx="14" fill="#f87171" stroke="#991b1b" stroke-width="4"/><circle cx="48" cy="112" r="18" fill="#1e293b"/><circle cx="48" cy="112" r="8" fill="#e2e8f0"/><circle cx="112" cy="112" r="18" fill="#1e293b"/><circle cx="112" cy="112" r="8" fill="#e2e8f0"/></svg>`,
+      cat: `<svg viewBox="0 0 160 160" class="w-full h-full"><rect width="160" height="160" rx="22" fill="#fffbeb"/><ellipse cx="80" cy="108" rx="34" ry="29" fill="#fbbf24" stroke="#b45309" stroke-width="3.5"/><polygon points="48,54 44,24 68,40" fill="#fbbf24" stroke="#b45309" stroke-width="3.5"/><polygon points="112,54 116,24 92,40" fill="#fbbf24" stroke="#b45309" stroke-width="3.5"/><circle cx="80" cy="64" r="32" fill="#fbbf24" stroke="#b45309" stroke-width="3.5"/><circle cx="67" cy="62" r="5" fill="#1e293b"/><circle cx="93" cy="62" r="5" fill="#1e293b"/><polygon points="75,70 85,70 80,76" fill="#fb7185"/><path d="M72,78 Q76,84 80,77 Q84,84 88,78" fill="none" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      cup: `<svg viewBox="0 0 160 160" class="w-full h-full"><rect width="160" height="160" rx="22" fill="#f0f9ff"/><ellipse cx="76" cy="126" rx="50" ry="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="3.5"/><path d="M108,68 C136,68 136,104 106,104" fill="none" stroke="#0ea5e9" stroke-width="11" stroke-linecap="round"/><path d="M40,56 L112,56 L106,114 Q104,126 76,126 Q48,126 46,114 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="4"/><ellipse cx="76" cy="56" rx="36" ry="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="3.5"/><path d="M76,102 C62,92 62,80 71,80 C74,80 76,83 76,85 C76,83 78,80 81,80 C90,80 90,92 76,102 Z" fill="#ffffff"/></svg>`
+    };
+
+    function stickerSvg(icon, color) {
+      const g = {
+        cloud: `<path d="M24,62 C14,62 10,54 12,46 C13,40 18,36 24,36 C26,24 36,18 46,18 C57,18 66,26 67,38 C74,38 79,44 79,50 C79,57 73,62 66,62 Z" fill="#fff" stroke="${color}" stroke-width="4"/><circle cx="38" cy="48" r="2.5" fill="#334155"/><circle cx="52" cy="48" r="2.5" fill="#334155"/>`,
+        star: `<polygon points="45,10 55,32 79,34 61,50 66,74 45,62 24,74 29,50 11,34 35,32" fill="${color}" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>`,
+        sun: `<circle cx="45" cy="45" r="20" fill="${color}" stroke="#b45309" stroke-width="3"/><g stroke="${color}" stroke-width="5" stroke-linecap="round"><line x1="45" y1="8" x2="45" y2="18"/><line x1="45" y1="72" x2="45" y2="82"/><line x1="8" y1="45" x2="18" y2="45"/><line x1="72" y1="45" x2="82" y2="45"/></g>`,
+        rainbow: `<path d="M12,64 A33,33 0 0 1 78,64" fill="none" stroke="#ef4444" stroke-width="6"/><path d="M19,64 A26,26 0 0 1 71,64" fill="none" stroke="#fbbf24" stroke-width="6"/><path d="M26,64 A19,19 0 0 1 64,64" fill="none" stroke="#22c55e" stroke-width="6"/><path d="M33,64 A12,12 0 0 1 57,64" fill="none" stroke="#3b82f6" stroke-width="6"/>`,
+        crown: `<polygon points="14,62 18,24 34,42 45,16 56,42 72,24 76,62" fill="#fbbf24" stroke="#b45309" stroke-width="3.5" stroke-linejoin="round"/><rect x="14" y="60" width="62" height="10" rx="4" fill="${color}"/>`,
+        trophy: `<path d="M24,18 H66 V36 C66,52 56,58 45,58 C34,58 24,52 24,36 Z" fill="#fbbf24" stroke="#b45309" stroke-width="3.5"/><rect x="40" y="58" width="10" height="12" fill="#d97706"/><rect x="28" y="68" width="34" height="10" rx="4" fill="#b45309"/>`
+      };
+      return `<svg viewBox="0 0 90 90" class="w-full h-full">${g[icon] || g.star}</svg>`;
+    }
+
+    const UNITS = [
+      { num: 1,  sem: 1, icon: '⚽', letter: 'B', stars: 3, color: '#3b82f6', soft: '#dbeafe', dark: '#1d4ed8', vi: 'Ở sân trường',         title: 'In the school playground' },
+      { num: 2,  sem: 1, icon: '🎂', letter: 'C', stars: 2, color: '#f59e0b', soft: '#fef3c7', dark: '#b45309', vi: 'Ở phòng ăn',           title: 'In the dining room' },
+      { num: 3,  sem: 1, icon: '🍎', letter: 'A', stars: 1, color: '#ef4444', soft: '#fee2e2', dark: '#b91c1c', vi: 'Ở chợ phố',            title: 'At the street market' },
+      { num: 4,  sem: 1, icon: '🐶', letter: 'D', stars: 0, color: '#8b5cf6', soft: '#ede9fe', dark: '#6d28d9', vi: 'Ở phòng ngủ',          title: 'In the bedroom' },
+      { num: 5,  sem: 1, icon: '🐟', letter: 'I', stars: 0, color: '#06b6d4', soft: '#cffafe', dark: '#0e7490', vi: 'Quán cá & khoai tây',  title: 'Fish & chip shop' },
+      { num: 6,  sem: 1, icon: '✏️', letter: 'E', stars: 0, color: '#ec4899', soft: '#fce7f3', dark: '#be185d', vi: 'Trong phòng học',      title: 'In the classroom' },
+      { num: 7,  sem: 1, icon: '🐐', letter: 'G', stars: 0, color: '#22c55e', soft: '#dcfce7', dark: '#15803d', vi: 'Trong vườn',           title: 'In the garden' },
+      { num: 8,  sem: 1, icon: '🐴', letter: 'H', stars: 0, color: '#f97316', soft: '#ffedd5', dark: '#c2410c', vi: 'Trong công viên',      title: 'In the park' },
+      { num: 9,  sem: 2, icon: '🔓', letter: 'O', stars: 0, color: '#0ea5e9', soft: '#e0f2fe', dark: '#0369a1', vi: 'Ở cửa hàng (mẫu HK2)', title: 'In the shop' },
+      { num: 10, sem: 2, icon: '🐵', letter: 'M', stars: 0, color: '#10b981', soft: '#d1fae5', dark: '#047857', vi: 'Ở sở thú (mẫu HK2)',   title: 'At the zoo' },
+      { num: 11, sem: 2, icon: '🚌', letter: 'U', stars: 0, color: '#a855f7', soft: '#f3e8ff', dark: '#7e22ce', vi: 'Trạm xe buýt (HK2)',   title: 'At the bus stop' },
+      { num: 12, sem: 2, icon: '🍋', letter: 'L', stars: 0, color: '#eab308', soft: '#fef9c3', dark: '#a16207', vi: 'Ở bờ hồ (HK2)',        title: 'At the lake' }
+    ];
+
+    const CARDS_U2 = [
+      { id: 'cake', word: 'cake', letter: 'c', vi: 'bánh ngọt', sentence: 'I have a cake.' },
+      { id: 'car',  word: 'car',  letter: 'c', vi: 'ô tô',      sentence: 'I have a car.' },
+      { id: 'cat',  word: 'cat',  letter: 'c', vi: 'con mèo',   sentence: 'I have a cat.' },
+      { id: 'cup',  word: 'cup',  letter: 'c', vi: 'cái cốc',   sentence: 'I have a cup.' }
+    ];
+
+    const GAMES_LISTEN = [
+      { key: 'listen-tick',   vi: 'Nghe chọn',    en: 'Listen & Tick',        tag: 'Nghe',    desc: 'Nghe từ/câu rồi chọn đúng tranh A hoặc B.',      count: '8 câu', done: '✓ 2 lần', bg: '#e0f2fe', border: '#7dd3fc', ink: '#0369a1' },
+      { key: 'listen-circle', vi: 'Tìm chữ cái',  en: 'Listen & Circle',      tag: 'Phonics', desc: 'Nghe từ và khoanh tròn chữ cái âm trọng tâm.',   count: '8 câu', done: '',        bg: '#ede9fe', border: '#c4b5fd', ink: '#6d28d9' },
+      { key: 'listen-tf',     vi: 'Nghe Đ/S',     en: 'Listen & Tick / Cross',tag: 'Nghe',    desc: 'Nghe và đối chiếu tranh: ✓ Đúng hay ✗ Sai.',     count: '8 câu', done: '✓ 1 lần', bg: '#ccfbf1', border: '#5eead4', ink: '#0f766e' }
+    ];
+    const GAMES_READ = [
+      { key: 'read-circle',    vi: 'Khoanh từ',  en: 'Look, Read & Circle',   tag: 'Dạng 1', desc: 'Nhìn tranh, khoanh đáp án đúng a / b.',           count: '8 câu',   done: '✓ 1 lần', bg: '#fce7f3', border: '#f9a8d4', ink: '#be185d' },
+      { key: 'read-match',     vi: 'Nối tranh',  en: 'Read & Match',          tag: 'Dạng 2', desc: 'Đọc câu mẫu và nối đường màu với đúng tranh.',    count: '2 vòng',  done: '',        bg: '#fef3c7', border: '#fcd34d', ink: '#b45309' },
+      { key: 'missing-letter', vi: 'Điền chữ',   en: 'Fill Missing Letter',   tag: 'Dạng 3', desc: 'Chạm thẻ điền chữ cái còn thiếu vào từ.',         count: '8 câu',   done: '',        bg: '#ffe4e6', border: '#fda4af', ink: '#be123c' },
+      { key: 'read-tf',        vi: 'Đọc Đ/S',    en: 'Read & Tick / Cross',   tag: 'Dạng 4', desc: 'Nhìn tranh và từ: chọn ✓ Đúng hay ✗ Sai.',        count: '8 câu',   done: '',        bg: '#dcfce7', border: '#86efac', ink: '#15803d' },
+      { key: 'word-bank',      vi: 'Điền câu',   en: 'Look, Read & Complete', tag: 'Dạng 5', desc: 'Chọn từ trong khung điền vào câu theo tranh.',    count: '5 phiếu', done: '',        bg: '#dbeafe', border: '#93c5fd', ink: '#1d4ed8' }
+    ];
+
+    const STICKERS = [
+      { icon: 'cloud',   color: '#38bdf8', name: 'Mây Xinh',     desc: 'Hoàn thành ván đầu tiên', hint: 'Đã mở khóa!', unlocked: true },
+      { icon: 'star',    color: '#fbbf24', name: 'Sao Sáng',     desc: 'Tích lũy đủ 10 ngôi sao', hint: 'Đã mở khóa!', unlocked: true },
+      { icon: 'sun',     color: '#f59e0b', name: 'Mặt Trời',     desc: 'Hoàn thành trọn 1 Unit',  hint: 'Đã mở khóa!', unlocked: true },
+      { icon: 'rainbow', color: '#ec4899', name: 'Cầu Vồng',     desc: 'Tích lũy đủ 30 ngôi sao', hint: 'Cần thêm 16 sao nữa nhé!', unlocked: false },
+      { icon: 'crown',   color: '#8b5cf6', name: 'Vương Miện',   desc: 'Đạt điểm 10 tuyệt đối',   hint: 'Thử làm 1 bài Thi Thử đạt 10/10 nha!', unlocked: false },
+      { icon: 'trophy',  color: '#f59e0b', name: 'Cúp Vàng HK1', desc: 'Thi thử đạt từ 9.0/10',   hint: 'Vào mục Ôn & Thi để chinh phục nhé!', unlocked: false }
+    ];
+
+    // State
+    let viewportMode = 'phone';
+    let activeTab = 'study'; // 'overview' | 'study' | 'exam'
+    let subView = null; // null | 'flashcards' | 'game' | 'stickers' | 'parent'
+    let studyUnit = 2;
+    let studyMulti = false;
+    let studyUnits = [2];
+    let studyUiMode = 'full'; // DEFAULT: 'full' (agreed!)
+    let examSemester = 'hk1'; // 'hk1' | 'hk2' | 'all'
+    let cardMode = 'grid';
+    let bigCardIdx = 0;
+    let showVi = true;
+    let slowSpeech = true;
+    let muted = false;
+    let layoutPref = 'tab';
+    let customGroups = [{ id: 'cg_1', name: 'Ôn tuần này', units: [1, 2, 3] }];
+    let newGroupPicked = [1, 2, 3, 4];
+    let newGroupName = '';
+    let gameState = { stars: 14, answered: false, ok: null };
+    let stickerModalIdx = null;
+    let stickerHintMsg = '';
+    const savedScroll = {};
+
+    function speak(txt) {
+      if (muted || !window.speechSynthesis) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'en-US';
+        u.rate = slowSpeech ? 0.78 : 1.0;
+        window.speechSynthesis.speak(u);
+      } catch (_e) {}
+    }
+
+    function phonics(word, letter) {
+      const i = word.toLowerCase().indexOf(letter.toLowerCase());
+      if (i === -1) return word;
+      return `${word.slice(0, i)}<span class="text-rose-600 underline decoration-4 underline-offset-4">${word[i]}</span>${word.slice(i + 1)}`;
+    }
+
+    function renderDeco() {
+      return `<div class="deco-layer" aria-hidden="true"><div class="deco-cloud c1"></div><div class="deco-cloud c2"></div><div class="deco-cloud c3"></div><div class="deco-cloud c4"></div><div class="deco-sparkle s1">✦</div><div class="deco-sparkle s2">✧</div><div class="deco-sparkle s3">✦</div></div>`;
+    }
+
+    function renderHeader() {
+      return `
+        <header class="relative z-10 app-header">
+          <button type="button" id="hdr-brand" class="tactile flex items-center gap-1.5 min-w-0">
+            <span class="hdr-brand-icon shrink-0 flex items-center justify-center">${mascotSvg('happy', 'w-full h-full')}</span>
+            <span class="leading-tight text-left min-w-0">
+              <strong class="hcm-display hdr-brand-title block font-extrabold text-sky-600">Học Cùng Mây</strong>
+              <small class="hdr-brand-sub text-[11px] font-extrabold text-slate-500">Tiếng Anh 1 • HK1</small>
+            </span>
+          </button>
+
+          <div class="flex items-center gap-1 shrink-0">
+            <span class="px-2 h-8 rounded-full bg-amber-100 border-2 border-amber-300 text-amber-900 font-black text-xs shadow-[0_2px_0_#f59e0b] flex items-center">⭐ ${gameState.stars}</span>
+            <button type="button" id="hdr-stickers" class="tactile px-2 h-8 rounded-full bg-pink-50 border-2 border-pink-300 text-pink-800 font-black text-xs shadow-[0_2px_0_#f472b6] flex items-center gap-0.5" title="Sổ Sticker">
+              <span>🌟</span><span class="hdr-label-opt">3/12</span>
+            </button>
+            <button type="button" id="hdr-speed" class="tactile px-2 h-8 rounded-full bg-slate-100 border-2 border-slate-200 shadow-[0_2px_0_#cbd5e1] text-xs font-extrabold flex items-center gap-1" title="Đổi tốc độ đọc">
+              <span>${slowSpeech ? '🐢' : '🐇'}</span><span class="hdr-label-opt">${slowSpeech ? 'Chậm' : 'Vừa'}</span>
+            </button>
+            <button type="button" id="hdr-mute" class="tactile w-8 h-8 rounded-full bg-slate-100 border-2 border-slate-200 shadow-[0_2px_0_#cbd5e1] flex items-center justify-center text-sm" title="Âm thanh">${muted ? '🔇' : '🔊'}</button>
+            <button type="button" id="hdr-parent" class="tactile w-8 h-8 rounded-full bg-sky-50 border-2 border-sky-300 shadow-[0_2px_0_#7dd3fc] flex items-center justify-center text-sm" title="Cài đặt & Phụ huynh">⚙️</button>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderBottomDock() {
+      const items = [
+        { id: 'overview', icon: '🏠', label: 'Tổng quan' },
+        { id: 'study',    icon: '📚', label: 'Học bài' },
+        { id: 'exam',     icon: '🏆', label: 'Ôn & Thi' }
+      ];
+      return `
+        <div class="relative z-20 px-3 pt-1.5 pb-2.5">
+          <nav class="bottom-dock max-w-md mx-auto rounded-3xl p-1.5 grid grid-cols-3 gap-1.5" aria-label="Điều hướng chính">
+            ${items.map(it => {
+              const active = activeTab === it.id;
+              return `
+                <button type="button" data-tab="${it.id}"
+                  class="dock-item tactile rounded-2xl py-2 min-h-[54px] flex flex-col items-center justify-center gap-0.5 font-extrabold text-xs ${active ? 'active' : 'text-slate-600 hover:bg-sky-50'}">
+                  <span class="text-xl leading-none">${it.icon}</span>
+                  <span>${it.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </nav>
+        </div>
+      `;
+    }
+
+    function renderUnitRail(railId, { activeNums, showTick, btnAttr }) {
+      return `
+        <div class="unit-rail-wrap">
+          <button type="button" class="rail-arrow tactile" data-scroll-rail="${railId}" data-dir="-1" aria-label="Cuộn trái">◀</button>
+          <div class="unit-rail" id="${railId}">
+            ${UNITS.map(u => {
+              const active = activeNums.includes(u.num);
+              return `
+                <button type="button" ${btnAttr}="${u.num}" data-rail-unit="${u.num}"
+                  class="tactile relative w-[86px] h-[78px] rounded-[20px] flex flex-col items-center justify-center leading-tight border-2 px-1"
+                  style="background:${active ? u.color : '#fff'}; color:${active ? '#fff' : '#1e293b'}; border-color:${active ? u.color : '#dbeafe'}; box-shadow: 0 5px 0 ${active ? u.dark : '#cbd5e1'};">
+                  ${u.sem === 2 ? `<span class="absolute top-1 left-1.5 text-[9px] font-black px-1 rounded-full ${active ? 'bg-white/25 text-white' : 'bg-sky-100 text-sky-700'}">HK2</span>` : ''}
+                  ${showTick && active ? `<span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white text-white text-[10px] font-black flex items-center justify-center shadow">✓</span>` : ''}
+                  <span class="text-[11px] font-extrabold">Unit ${u.num}</span>
+                  <span class="text-xl leading-none my-0.5">${u.icon}</span>
+                  <span class="text-[11px] font-black" style="color:${active ? '#fef9c3' : u.color}">Chữ ${u.letter}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <button type="button" class="rail-arrow tactile" data-scroll-rail="${railId}" data-dir="1" aria-label="Cuộn phải">▶</button>
+        </div>
+      `;
+    }
+
+    // ==================== TAB 1: TỔNG QUAN (FIXED WITH @container!) ====================
+    function renderOverview() {
+      return `
+        <div class="p-3.5 space-y-3.5">
+          <div class="hcm-hero rounded-3xl p-4 overview-hero-layout">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="overview-hero-mascot shrink-0 anim-bob">${mascotSvg('cheering', 'w-full h-full')}</div>
+              <div class="min-w-0">
+                <span class="inline-block bg-sky-100 text-sky-700 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full mb-1">🇬🇧 Tiếng Anh 1 • Global Success</span>
+                <h2 class="hcm-display m-0 text-2xl font-extrabold text-[#1e3a5f] leading-tight">Chào bé <span class="hcm-rainbow-text">Mây</span>!</h2>
+                <p class="m-0 text-xs font-bold text-slate-500">Hôm nay mình tiếp tục bài trên lớp nhé! 🌈</p>
+              </div>
+            </div>
+            <button type="button" id="ov-continue" class="tactile shrink-0 px-5 py-3 rounded-2xl bg-gradient-to-b from-emerald-400 to-green-500 text-white font-extrabold text-sm border-2 border-green-600 shadow-[0_5px_0_#15803d] flex items-center justify-center gap-2">
+              <span>▶ Học tiếp Unit 2 (C)</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="bg-white/95 rounded-2xl p-3 border-2 border-amber-200 text-center shadow-[0_4px_0_#fde68a]">
+              <div class="hcm-display text-xl font-extrabold text-amber-600">⭐ ${gameState.stars}</div>
+              <div class="text-[11px] font-bold text-slate-500">Số sao</div>
+            </div>
+            <div class="bg-white/95 rounded-2xl p-3 border-2 border-sky-200 text-center shadow-[0_4px_0_#bae6fd]">
+              <div class="hcm-display text-xl font-extrabold text-sky-600">18/32</div>
+              <div class="text-[11px] font-bold text-slate-500">Từ đã quen</div>
+            </div>
+            <button type="button" id="ov-stickers" class="tactile bg-white/95 rounded-2xl p-3 border-2 border-pink-200 text-center shadow-[0_4px_0_#f9a8d4]">
+              <div class="hcm-display text-xl font-extrabold text-pink-600">3/12</div>
+              <div class="text-[11px] font-bold text-slate-500">🌟 Sticker</div>
+            </button>
+          </div>
+
+          <div class="bg-white/92 rounded-3xl p-3.5 border-2 border-sky-200 shadow-[0_5px_0_#bae6fd] space-y-2">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="hcm-display m-0 text-base font-extrabold text-[#1e3a5f]">🗺️ Tiến độ các Unit</h3>
+              <span class="text-[11px] font-bold text-slate-400">Chạm bài để học</span>
+            </div>
+            <div class="unit-rail-wrap">
+              <div class="unit-rail" id="ov-rail">
+                ${UNITS.slice(0, 8).map(u => `
+                  <button type="button" data-ov-u="${u.num}" class="ov-u-btn tactile w-[86px] py-2.5 px-1.5 rounded-2xl bg-white border-2 flex flex-col items-center gap-1"
+                    style="border-color:${u.stars > 0 ? u.color : '#e2e8f0'}; box-shadow: 0 4px 0 ${u.stars > 0 ? u.soft : '#e2e8f0'};">
+                    <span class="text-xl leading-none">${u.icon}</span>
+                    <span class="text-xs font-extrabold text-[#1e3a5f]">Unit ${u.num}</span>
+                    <span class="text-[10px] tracking-tight">${'⭐'.repeat(u.stars)}${'<span class="opacity-25">⭐</span>'.repeat(3 - u.stars)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white/75 rounded-2xl px-3.5 py-2.5 border-2 border-dashed border-sky-300 text-xs font-bold text-slate-500">
+            🚀 Sau này khi thêm <b>Toán 1, Tiếng Việt 1</b> sẽ tách cổng chọn môn riêng ở ngoài (mỗi môn một layout riêng phù hợp).
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== TAB 2: HỌC BÀI ====================
+    function renderStudy() {
+      const isKid = studyUiMode === 'kid';
+      const u = UNITS.find(x => x.num === studyUnit) || UNITS[1];
+      const scopeTxt = studyMulti ? studyUnits.sort((a,b)=>a-b).map(n=>`U${n}`).join(', ') : `Unit ${u.num} (${u.letter})`;
+
+      function renderCard(g) {
+        if (isKid) {
+          return `
+            <button type="button" class="open-game-btn game-card-kid tactile"
+              style="border: 2.5px solid ${g.border}; box-shadow: 0 6px 0 ${g.border}, 0 10px 18px rgba(36,59,83,0.06);">
+              <div class="gc-art" style="background:${g.bg}">${getGameArtSvg(g.key)}</div>
+              <span class="hcm-display text-base font-extrabold leading-tight" style="color:${g.ink}">${g.vi}</span>
+            </button>
+          `;
+        }
+        return `
+          <button type="button" class="open-game-btn game-card-full tactile"
+            style="border: 2.5px solid ${g.border}; box-shadow: 0 5px 0 ${g.border}, 0 10px 18px rgba(36,59,83,0.06);">
+            <div class="gc-art" style="background:${g.bg}">${getGameArtSvg(g.key)}</div>
+            <div class="gc-body">
+              <div class="gc-head">
+                <span class="gc-title hcm-display" style="color:${g.ink}">${g.en}</span>
+                <span class="shrink-0 text-[10px] font-black px-2 py-0.5 rounded-full" style="background:${g.bg}; color:${g.ink}">${g.tag}</span>
+              </div>
+              <p class="gc-desc">${g.desc}</p>
+              <div class="gc-foot">
+                <span class="text-slate-400">${g.count}</span>
+                <span class="text-emerald-600">${g.done}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }
+
+      return `
+        <div class="p-3.5 space-y-3.5">
+          <div class="bg-white/95 rounded-3xl p-3 border-2 border-sky-200 shadow-[0_5px_0_#bae6fd] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 px-0.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-black text-sky-800">📖 ${scopeTxt}</span>
+                <button type="button" id="st-multi" class="tactile px-2.5 h-7 rounded-full text-[11px] font-extrabold border-2 ${studyMulti ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-slate-600 border-sky-200'}">
+                  ${studyMulti ? '☑️ Đang ghép' : '☐ Chọn nhiều'}
+                </button>
+                <button type="button" data-jump-u="9" class="st-jump tactile px-2.5 h-7 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">HK2 ▸</button>
+              </div>
+              <div class="inline-flex p-0.5 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-extrabold">
+                <button type="button" data-sm="full" class="sm-btn px-2.5 py-1 rounded-full ${!isKid ? 'bg-slate-700 text-white' : 'text-slate-500'}">👨‍👩‍👧 Đầy đủ</button>
+                <button type="button" data-sm="kid" class="sm-btn px-2.5 py-1 rounded-full ${isKid ? 'bg-sky-500 text-white' : 'text-slate-500'}">🧒 Cho bé</button>
+              </div>
+            </div>
+            ${renderUnitRail('study-rail', { activeNums: studyMulti ? studyUnits : [studyUnit], showTick: studyMulti, btnAttr: 'data-stu' })}
+          </div>
+
+          <button type="button" id="open-flashcards" class="tactile w-full rounded-3xl bg-gradient-to-r from-white to-blue-50 border-2 border-blue-300 shadow-[0_6px_0_#93c5fd] p-3 flex items-center gap-3 text-left">
+            <div class="w-[88px] h-[64px] shrink-0 rounded-2xl bg-blue-100/70 p-1">${getGameArtSvg('flashcard')}</div>
+            <div class="flex-1 min-w-0">
+              <div class="hcm-display text-base font-extrabold text-blue-700 leading-tight">
+                ${isKid ? 'Thẻ từ vựng' : `Thẻ Từ Vựng & Mẫu Câu • Unit ${u.num} (${u.letter})`}
+              </div>
+              <div class="text-xs font-bold text-slate-500 truncate mt-0.5">
+                ${isKid ? 'Nghe & nhìn hình 4 từ mới' : `${u.vi} • Nghe phát âm chuẩn & nổi bật Phonics`}
+              </div>
+            </div>
+            <span class="shrink-0 px-3.5 py-2 rounded-full bg-blue-600 text-white text-xs font-extrabold shadow-[0_3px_0_#1e40af]">Mở ➜</span>
+          </button>
+
+          <div class="space-y-2">
+            <h3 class="hcm-display m-0 text-base font-extrabold text-[#1e3a5f] px-1">${isKid ? '🎧 Nghe' : '🎧 Kỹ Năng Nghe (3 trò)'}</h3>
+            <div class="${isKid ? 'cards-kid-grid' : 'cards-full-grid'}">${GAMES_LISTEN.map(renderCard).join('')}</div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="hcm-display m-0 text-base font-extrabold text-[#1e3a5f] px-1">${isKid ? '✏️ Đọc & Viết' : '✏️ Kỹ Năng Đọc & Viết (5 dạng)'}</h3>
+            <div class="${isKid ? 'cards-kid-grid' : 'cards-full-grid'}">${GAMES_READ.map(renderCard).join('')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== TAB 3: ÔN & THI (HK1/HK2 + CUSTOM GROUPS) ====================
+    function renderExam() {
+      const sortedNew = [...newGroupPicked].sort((a, b) => a - b);
+      const semInfo = {
+        hk1: { title: 'Thi Thử Học Kỳ 1 (U1–8)', sub: '16 câu Nghe + Đọc & Viết • Có báo cáo cho bố mẹ', g1: ['📘 Nửa đầu HK1', 'Unit 1 – Unit 4 • 16 từ'], g2: ['📗 Nửa cuối HK1', 'Unit 5 – Unit 8 • 16 từ'] },
+        hk2: { title: 'Thi Thử Học Kỳ 2 (U9–12 mẫu)', sub: 'Tự động highlight khi đến lịch học kỳ 2!', g1: ['📘 Nửa đầu HK2', 'Unit 9 – Unit 10 (mẫu)'], g2: ['📗 Nửa cuối HK2', 'Unit 11 – Unit 12 (mẫu)'] },
+        all: { title: 'Ôn Thi Cả Năm (U1–12 mẫu)', sub: 'Tổng hợp toàn bộ các bài đã mở', g1: ['📘 Toàn bộ HK1', 'Unit 1 – Unit 8 • 32 từ'], g2: ['📗 Toàn bộ HK2', 'Unit 9 – Unit 12 (mẫu)'] }
+      }[examSemester];
+
+      return `
+        <div class="p-3.5 space-y-3.5">
+          <!-- Dynamic Semester Switcher (shown when >1 semester has data) -->
+          <div class="flex justify-center">
+            <div class="inline-flex p-1 rounded-full bg-white/90 border-2 border-sky-200 shadow-sm text-xs font-extrabold">
+              <button type="button" data-sem="hk1" class="sem-btn px-3.5 py-1.5 rounded-full transition ${examSemester==='hk1'?'bg-amber-400 text-amber-950 shadow-sm':'text-slate-500'}">HK1 (U1–8)</button>
+              <button type="button" data-sem="hk2" class="sem-btn px-3.5 py-1.5 rounded-full transition ${examSemester==='hk2'?'bg-emerald-500 text-white shadow-sm':'text-slate-500'}">HK2 (mẫu)</button>
+              <button type="button" data-sem="all" class="sem-btn px-3.5 py-1.5 rounded-full transition ${examSemester==='all'?'bg-sky-500 text-white shadow-sm':'text-slate-500'}">Cả năm</button>
+            </div>
+          </div>
+
+          <button type="button" class="open-game-btn tactile hcm-exam-banner w-full rounded-3xl p-4 exam-banner-layout text-left">
+            <div class="flex items-center gap-3">
+              <span class="text-4xl">🏆</span>
+              <div>
+                <span class="inline-block text-[10px] font-black bg-white/85 text-amber-800 px-2.5 py-0.5 rounded-full mb-1">MẶC ĐỊNH • THANG ĐIỂM 10</span>
+                <div class="hcm-display text-xl font-extrabold text-[#3b1708] leading-tight">${semInfo.title}</div>
+                <div class="text-xs font-bold text-[#5c250e]">${semInfo.sub}</div>
+              </div>
+            </div>
+            <span class="shrink-0 px-5 py-2.5 rounded-full bg-white text-orange-600 font-extrabold text-sm text-center shadow-[0_3px_0_rgba(194,65,12,0.24)]">Vào thi ➜</span>
+          </button>
+
+          <div class="default-groups-grid">
+            <button type="button" class="open-game-btn tactile bg-white/95 rounded-2xl p-3.5 border-2 border-violet-300 shadow-[0_5px_0_#c4b5fd] flex items-center justify-between gap-2 text-left">
+              <div>
+                <div class="hcm-display text-base font-extrabold text-violet-800">${semInfo.g1[0]}</div>
+                <div class="text-xs font-bold text-slate-500">${semInfo.g1[1]}</div>
+              </div>
+              <span class="px-3 py-1.5 rounded-full bg-violet-100 text-violet-800 text-xs font-black">Ôn ➜</span>
+            </button>
+            <button type="button" class="open-game-btn tactile bg-white/95 rounded-2xl p-3.5 border-2 border-emerald-300 shadow-[0_5px_0_#86efac] flex items-center justify-between gap-2 text-left">
+              <div>
+                <div class="hcm-display text-base font-extrabold text-emerald-800">${semInfo.g2[0]}</div>
+                <div class="text-xs font-bold text-slate-500">${semInfo.g2[1]}</div>
+              </div>
+              <span class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">Ôn ➜</span>
+            </button>
+          </div>
+
+          <div class="bg-white/95 rounded-3xl p-4 border-2 border-sky-200 shadow-[0_5px_0_#bae6fd] space-y-2.5">
+            <div class="hcm-display text-base font-extrabold text-[#1e3a5f]">⭐ Nhóm ba mẹ đã lưu (${customGroups.length})</div>
+            ${customGroups.length === 0 ? `<div class="text-xs font-bold text-slate-400">Chưa có nhóm nào — hãy tạo bên dưới nhé!</div>` : customGroups.map(cg => `
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-sky-50 border border-sky-200 rounded-2xl px-3 py-2">
+                <div class="min-w-0">
+                  <div class="text-sm font-extrabold text-sky-900 truncate">${cg.name}</div>
+                  <div class="text-[11px] font-bold text-slate-500">${cg.units.map(n=>`U${n}`).join(', ')} (${cg.units.length * 4} từ)</div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" class="open-game-btn tactile px-3 h-8 rounded-full bg-amber-400 text-amber-950 font-black text-xs">Thi</button>
+                  <button type="button" data-del-cg="${cg.id}" class="del-cg-btn tactile w-8 h-8 rounded-full bg-white border border-rose-200 text-rose-500 font-bold text-xs">✕</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-white/95 rounded-3xl p-4 border-2 border-dashed border-sky-300 space-y-2.5">
+            <div class="hcm-display text-base font-extrabold text-[#1e3a5f]">➕ Tự tạo nhóm ôn tập mới</div>
+            ${renderUnitRail('exam-rail', { activeNums: newGroupPicked, showTick: true, btnAttr: 'data-eu' })}
+            <div class="cg-form-row">
+              <input id="cg-name-input" type="text" maxlength="24" value="${newGroupName}" placeholder="Tên nhóm (VD: Ôn giữa kỳ...)"
+                class="flex-1 h-10 px-3.5 rounded-full border-2 border-sky-200 bg-white text-xs sm:text-sm font-bold text-slate-700 outline-none focus:border-sky-500" />
+              <div class="flex gap-2">
+                <button type="button" id="btn-save-cg" class="tactile flex-1 px-4 h-10 rounded-full bg-sky-500 text-white font-extrabold text-xs shadow-[0_3px_0_#0369a1] whitespace-nowrap">💾 Lưu nhóm</button>
+                <button type="button" class="open-game-btn tactile flex-1 px-4 h-10 rounded-full bg-emerald-500 text-white font-extrabold text-xs shadow-[0_3px_0_#15803d] whitespace-nowrap">▶ Thi (${sortedNew.length})</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== SUB-VIEW: FLASHCARDS ====================
+    function renderFlashcards() {
+      const u = UNITS.find(x => x.num === studyUnit) || UNITS[1];
+      const big = CARDS_U2[bigCardIdx];
+      return `
+        <div class="p-3.5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="close-sub" class="tactile px-3.5 h-10 rounded-full bg-white border-2 border-slate-200 shadow-[0_3px_0_#cbd5e1] text-xs font-extrabold">← Học bài</button>
+            <span class="hcm-display text-base font-extrabold text-[#1e3a5f]">🃏 Unit ${u.num} (${u.letter})</span>
+            <div class="flex gap-1">
+              <button type="button" id="fc-vi" class="tactile px-2.5 h-9 rounded-full text-xs font-extrabold border-2 ${showVi ? 'bg-sky-100 border-sky-300 text-sky-800' : 'bg-white border-slate-200 text-slate-500'}">${showVi ? '👁️' : '🙈'}</button>
+              <button type="button" id="fc-mode" class="tactile px-2.5 h-9 rounded-full bg-white border-2 border-slate-200 text-xs font-extrabold">${cardMode === 'grid' ? '🃏' : '⊞'}</button>
+            </div>
+          </div>
+          ${cardMode === 'grid' ? `
+            <div class="fc-cards-grid">
+              ${CARDS_U2.map(c => `
+                <div class="bg-white rounded-3xl p-3 flex flex-col items-center text-center relative" style="border:2.5px solid ${u.color}; box-shadow:0 6px 0 ${u.soft};">
+                  <button type="button" data-spk="${c.word}" class="spk-btn tactile absolute top-2 right-2 w-8 h-8 rounded-full bg-sky-50 border border-sky-300 text-sm">🔊</button>
+                  <div class="w-24 h-24">${SVG_MAP[c.id]}</div>
+                  <div class="hcm-display text-xl font-extrabold text-[#1e3a5f] mt-1">${phonics(c.word, c.letter)}</div>
+                  ${showVi ? `<div class="text-xs font-extrabold text-sky-600">${c.vi}</div>` : `<div class="h-4"></div>`}
+                  <button type="button" data-spk="${c.sentence}" class="spk-btn mt-1.5 w-full py-1 px-2 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-extrabold">${c.sentence}</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="bg-white rounded-3xl p-5 fc-big-layout" style="border:3px solid ${u.color}; box-shadow:0 7px 0 ${u.soft};">
+              <div class="w-48 h-48 mx-auto">${SVG_MAP[big.id]}</div>
+              <div class="flex flex-col items-center gap-2">
+                <div class="hcm-display text-5xl font-extrabold text-[#1e3a5f]">${phonics(big.word, big.letter)}</div>
+                ${showVi ? `<div class="text-xl font-extrabold text-sky-600">${big.vi}</div>` : ''}
+                <button type="button" data-spk="${big.word}" class="spk-btn tactile px-7 h-12 rounded-full bg-blue-600 text-white font-extrabold shadow-[0_4px_0_#1e40af]">🔊 Nghe: "${big.word}"</button>
+                <div class="flex items-center gap-2 mt-1">
+                  <button type="button" id="big-prev" class="tactile w-10 h-10 rounded-full bg-slate-100 border font-black">◀</button>
+                  <span class="text-xs font-extrabold">${bigCardIdx + 1}/4</span>
+                  <button type="button" id="big-next" class="tactile w-10 h-10 rounded-full bg-slate-100 border font-black">▶</button>
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // ==================== SUB-VIEW: STICKERS + SHOWCASE MODAL ====================
+    function renderStickers() {
+      return `
+        <div class="p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <button type="button" id="close-sub" class="tactile px-3.5 h-10 rounded-full bg-white border-2 border-slate-200 shadow-[0_3px_0_#cbd5e1] text-xs font-extrabold">← Quay lại</button>
+            <h3 class="hcm-display m-0 text-lg font-extrabold text-[#1e3a5f]">🌟 Sổ Sticker Của Mây</h3>
+            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">3/12</span>
+          </div>
+          ${stickerHintMsg ? `<div class="bg-sky-50 border-2 border-sky-200 rounded-2xl px-3.5 py-2 text-xs font-extrabold text-sky-800 text-center anim-pop">${stickerHintMsg}</div>` : `<div class="text-xs font-bold text-slate-500 text-center">Chạm vào Sticker đã mở để phóng to xem nhé! ✨</div>`}
+          <div class="sticker-grid-layout">
+            ${STICKERS.map((s, idx) => `
+              <button type="button" data-st-idx="${idx}" class="st-open-btn tactile rounded-2xl p-3 flex flex-col items-center text-center ${s.unlocked ? 'sticker-tile-unlocked bg-gradient-to-b from-white to-amber-50 border-2 border-amber-300 shadow-[0_4px_0_#f59e0b]' : 'bg-white/80 border-2 border-slate-200 shadow-[0_3px_0_#e2e8f0]'}">
+                <div class="w-16 h-16 mb-1 ${s.unlocked ? '' : 'grayscale opacity-35'}">${stickerSvg(s.icon, s.color)}</div>
+                <div class="hcm-display text-base font-extrabold text-[#1e3a5f]">${s.unlocked ? s.name : '???'}</div>
+                <div class="text-[11px] font-bold text-slate-400">${s.desc}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStickerModal() {
+      if (stickerModalIdx === null) return '';
+      const s = STICKERS[stickerModalIdx];
+      return `
+        <div id="sticker-modal-bg" class="absolute inset-0 z-40 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+          <div class="relative bg-gradient-to-b from-white to-amber-50 border-4 border-white rounded-[32px] p-5 max-w-xs w-full text-center shadow-2xl anim-pop space-y-3 overflow-hidden">
+            <button type="button" id="close-st-modal" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-100 text-slate-600 font-black text-sm">✕</button>
+            <div class="relative flex items-center justify-center h-[190px]">
+              ${s.unlocked ? `<div class="sticker-sunburst"></div>` : ''}
+              <button type="button" id="tap-big-sticker" class="relative z-10 w-36 h-36 bg-transparent border-0 cursor-pointer ${s.unlocked ? '' : 'grayscale opacity-40'}">
+                ${stickerSvg(s.icon, s.color)}
+              </button>
+            </div>
+            <div>
+              <h4 class="hcm-display m-0 text-2xl font-extrabold text-[#1e3a5f]">${s.unlocked ? s.name : 'Chưa mở khóa'}</h4>
+              <p class="m-0 text-xs font-bold text-slate-500 mt-1">${s.unlocked ? s.desc : s.hint}</p>
+            </div>
+            <div class="flex items-center justify-center gap-3 pt-1">
+              <button type="button" id="st-prev" class="tactile w-10 h-10 rounded-full bg-white border-2 border-amber-300 shadow-[0_3px_0_#f59e0b] font-black">◀</button>
+              <span class="text-xs font-extrabold text-slate-500">${stickerModalIdx + 1} / ${STICKERS.length}</span>
+              <button type="button" id="st-next" class="tactile w-10 h-10 rounded-full bg-white border-2 border-amber-300 shadow-[0_3px_0_#f59e0b] font-black">▶</button>
+            </div>
+            ${s.unlocked ? `<div class="text-[11px] font-bold text-amber-700">👆 Chạm vào Sticker để nhảy vui nhộn!</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== SUB-VIEW: PARENT SETTINGS ====================
+    function renderParent() {
+      return `
+        <div class="p-3.5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <button type="button" id="close-sub" class="tactile px-3.5 h-10 rounded-full bg-white border-2 border-slate-200 shadow-[0_3px_0_#cbd5e1] text-xs font-extrabold">← Quay lại</button>
+            <h3 class="hcm-display m-0 text-lg font-extrabold text-[#1e3a5f]">⚙️ Phụ Huynh &amp; Cài Đặt</h3>
+            <span class="w-10"></span>
+          </div>
+
+          <div class="bg-white/95 rounded-3xl p-4 border-2 border-sky-200 shadow-[0_5px_0_#bae6fd] space-y-3">
+            <div class="hcm-display text-base font-extrabold text-[#1e3a5f]">👦 Hồ sơ &amp; Chia sẻ</div>
+            <div class="flex items-center justify-between bg-sky-50 px-3.5 py-2.5 rounded-2xl text-xs font-bold">
+              <span>Bé đang học: <b class="text-sky-700">Mây</b></span>
+              <span class="px-3 py-1 rounded-full bg-white border border-sky-300 text-sky-700">✏️ Đổi tên</span>
+            </div>
+            <div class="flex items-center justify-between bg-slate-50 px-3.5 py-2.5 rounded-2xl text-xs font-bold">
+              <span class="truncate pr-2">🎁 Chia sẻ link (<code>?ten=...</code>)</span>
+              <span class="shrink-0 px-3 py-1 rounded-full bg-blue-600 text-white">📋 Copy</span>
+            </div>
+          </div>
+
+          <div class="bg-white/95 rounded-3xl p-4 border-2 border-slate-200 shadow-[0_5px_0_#e2e8f0] space-y-2.5">
+            <div class="hcm-display text-base font-extrabold text-[#1e3a5f]">🎨 Chế độ giao diện (gắn GA4 ẩn danh)</div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+              <span>Trang Học bài mặc định</span>
+              <div class="inline-flex p-0.5 rounded-full bg-slate-100 border">
+                <button type="button" data-p-sm="full" class="p-sm-btn px-2.5 py-1 rounded-full ${studyUiMode==='full'?'bg-slate-700 text-white':'text-slate-500'}">👨‍👩‍👧 Đầy đủ</button>
+                <button type="button" data-p-sm="kid" class="p-sm-btn px-2.5 py-1 rounded-full ${studyUiMode==='kid'?'bg-sky-500 text-white':'text-slate-500'}">🧒 Cho bé</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+              <span>Kiểu điều hướng (A/B test)</span>
+              <div class="inline-flex p-0.5 rounded-full bg-slate-100 border">
+                <button type="button" data-ly="tab" class="ly-btn px-2.5 py-1 rounded-full ${layoutPref==='tab'?'bg-sky-500 text-white':'text-slate-500'}">3 Bottom Tab</button>
+                <button type="button" data-ly="classic" class="ly-btn px-2.5 py-1 rounded-full ${layoutPref==='classic'?'bg-slate-700 text-white':'text-slate-500'}">Cổ điển 1 trang</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white/95 rounded-3xl p-4 border-2 border-slate-200 shadow-[0_5px_0_#e2e8f0] space-y-2">
+            <div class="hcm-display text-base font-extrabold text-[#1e3a5f]">📊 Tiến độ &amp; Từ bé hay sai</div>
+            <div class="flex flex-wrap gap-2 text-xs font-extrabold">
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800">🏆 Thi cao nhất: 9.4/10</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-800">📚 18/32 từ quen</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold">chicken • sai 2 lần</span>
+              <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold">garden • sai 1 lần</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== SUB-VIEW: FOCUS GAME ====================
+    function renderGame() {
+      return `
+        <div class="min-h-[560px] flex flex-col justify-between p-3.5 gap-2.5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" id="close-sub" class="tactile px-3.5 h-10 rounded-full bg-white border-2 border-slate-200 shadow-[0_3px_0_#cbd5e1] text-xs font-extrabold">← Quay lại</button>
+              <span class="hcm-display text-base font-extrabold text-[#1e3a5f]">👂 Listen &amp; Tick</span>
+              <span class="px-3 h-9 rounded-full bg-amber-100 border-2 border-amber-300 text-amber-900 font-black text-xs flex items-center">3 / 8</span>
+            </div>
+            <div class="h-3 bg-white/90 border border-sky-200 rounded-full overflow-hidden">
+              <div class="h-full hcm-progress-grad rounded-full" style="width:38%"></div>
+            </div>
+          </div>
+
+          <div class="flex-1 bg-white/95 rounded-3xl border-3 border-white shadow-[0_8px_0_rgba(148,163,184,0.22)] p-4 flex flex-col justify-center gap-3.5">
+            <div class="flex flex-col items-center gap-2.5">
+              <div class="flex items-center gap-2 bg-sky-50 px-3.5 py-1.5 rounded-full border-2 border-sky-200">
+                ${mascotSvg(gameState.answered && !gameState.ok ? 'oops' : 'cheering', 'w-9 h-9')}
+                <span class="text-xs sm:text-sm font-extrabold">${!gameState.answered ? 'Nghe loa rồi chọn nhé!' : (gameState.ok ? 'Giỏi quá! +1 ⭐ 🎉' : 'Thử tranh kia nhé!')}</span>
+              </div>
+              <button type="button" data-spk="ball" class="spk-btn tactile anim-pulse px-7 py-2.5 rounded-full bg-gradient-to-b from-blue-400 to-blue-600 text-white font-extrabold text-lg shadow-[0_5px_0_#1e40af]">
+                🔊 Nghe: "ball"
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-3 max-w-xl w-full mx-auto">
+              <button type="button" data-ans="ball" class="gp-btn tactile relative rounded-3xl p-3 bg-white border-4 flex flex-col items-center gap-1 ${gameState.answered && gameState.ok ? 'border-emerald-500 bg-emerald-50 shadow-[0_7px_0_#16a34a]' : 'border-slate-200 shadow-[0_7px_0_#cbd5e1]'}">
+                <span class="absolute top-2 left-2 w-8 h-8 rounded-full bg-sky-100 text-sky-800 font-black text-sm flex items-center justify-center">A</span>
+                <div class="w-28 h-28 sm:w-36 sm:h-36">${SVG_MAP.ball}</div>
+                <span class="hcm-display text-base font-extrabold ${gameState.answered && gameState.ok ? 'text-emerald-700' : 'text-transparent'}">ball</span>
+              </button>
+              <button type="button" data-ans="cat" class="gp-btn tactile relative rounded-3xl p-3 bg-white border-4 flex flex-col items-center gap-1 ${gameState.answered && gameState.ok === false ? 'border-rose-400 bg-rose-50 anim-shake shadow-[0_7px_0_#e11d48]' : 'border-slate-200 shadow-[0_7px_0_#cbd5e1]'}">
+                <span class="absolute top-2 left-2 w-8 h-8 rounded-full bg-sky-100 text-sky-800 font-black text-sm flex items-center justify-center">B</span>
+                <div class="w-28 h-28 sm:w-36 sm:h-36">${SVG_MAP.cat}</div>
+                <span class="hcm-display text-base font-extrabold text-transparent">cat</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex justify-center min-h-[50px] items-center">
+            ${gameState.answered && gameState.ok ? `<button type="button" id="next-q" class="tactile anim-pop px-10 py-2.5 rounded-full bg-sky-500 text-white font-extrabold text-lg shadow-[0_4px_0_#0369a1]">Câu tiếp theo ➜</button>` : `<span class="text-xs font-bold text-slate-500">Chạm tranh Quả bóng (A) để xem hiệu ứng đúng!</span>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function saveScrolls() { document.querySelectorAll('.unit-rail').forEach(el => { savedScroll[el.id] = el.scrollLeft; }); }
+    function restoreScrolls() {
+      document.querySelectorAll('.unit-rail').forEach(el => {
+        if (typeof savedScroll[el.id] === 'number') el.scrollLeft = savedScroll[el.id];
+        el.addEventListener('scroll', () => { savedScroll[el.id] = el.scrollLeft; }, { passive: true });
+      });
+    }
+    function scrollToUnit(railId, unitNum) {
+      const rail = document.getElementById(railId);
+      if (!rail) return;
+      const t = rail.querySelector(`[data-rail-unit="${unitNum}"]`);
+      if (t) rail.scrollTo({ left: Math.max(0, t.offsetLeft - rail.clientWidth / 2 + t.clientWidth / 2), behavior: 'smooth' });
+    }
+
+    function render(focusRail) {
+      saveScrolls();
+      document.getElementById('device-shell').className = `device-shell vp-${viewportMode} w-full rounded-[34px] p-2.5 bg-slate-800 shadow-2xl border-4 border-slate-700`;
+      document.querySelectorAll('.vp-btn').forEach(b => {
+        const on = b.dataset.vp === viewportMode;
+        b.className = `vp-btn px-2.5 py-1.5 rounded-lg transition ${on ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+
+      const noteMap = {
+        overview: '<strong>Tab 🏠 Tổng quan:</strong> Header &amp; Hero đã sửa bằng <code>@container app</code> theo độ rộng thật — không bao giờ cắt chữ <i>Học …</i> hay vỡ dòng <i>Chào / bé / Mây!</i>.',
+        study: '<strong>Tab 📚 Học bài:</strong> Mặc định mở <b>👨‍👩‍👧 Đầy đủ</b> với <b>9 SVG động</b> + thẻ ngang 1 cột trên điện thoại.',
+        exam: '<strong>Tab 🏆 Ôn &amp; Thi:</strong> Thanh chuyển <b>HK1 | HK2 | Cả năm</b> (chỉ hiện khi có dữ liệu HK2) + nhóm mặc định + tự lưu nhóm Custom.',
+        flashcards: '<strong>Thẻ từ vựng (Unit 2):</strong> Bấm <code>⊞ / 🃏</code> đổi giữa lưới 4 thẻ và 1 thẻ lớn.',
+        stickers: '<strong>Sổ Sticker:</strong> Thẻ đã mở có hiệu ứng shimmer — bấm vào để mở <b>Modal Phóng To có hào quang sunburst xoay chậm</b>!',
+        parent: '<strong>Trang Phụ Huynh (⚙️):</strong> Gom đổi tên, chia sẻ link, đổi Layout (GA4 ẩn danh) &amp; báo cáo tiến độ.',
+        game: '<strong>Màn chơi Focus Mode:</strong> Ẩn Bottom Tab, 2 tranh A/B luôn cạnh nhau kể cả trên điện thoại 375px.'
+      };
+      document.getElementById('design-note').innerHTML = noteMap[subView || activeTab];
+
+      const mount = document.getElementById('screen-mount');
+      if (subView) {
+        const body =
+          subView === 'flashcards' ? renderFlashcards() :
+          subView === 'stickers' ? renderStickers() :
+          subView === 'parent' ? renderParent() : renderGame();
+        mount.innerHTML = `${renderDeco()}<div class="relative z-10 min-h-[580px] flex flex-col">${subView === 'game' ? '' : renderHeader()}<div class="flex-1">${body}</div></div>${renderStickerModal()}`;
+      } else {
+        const body = activeTab === 'overview' ? renderOverview() : activeTab === 'study' ? renderStudy() : renderExam();
+        mount.innerHTML = `${renderDeco()}<div class="relative z-10 min-h-[640px] flex flex-col justify-between">${renderHeader()}<main class="flex-1">${body}</main>${renderBottomDock()}</div>`;
+      }
+      restoreScrolls();
+      bindEvents();
+      if (focusRail) setTimeout(() => scrollToUnit(focusRail.railId, focusRail.unitNum), 30);
+    }
+
+    function bindEvents() {
+      const hb = document.getElementById('hdr-brand');
+      if (hb) hb.addEventListener('click', () => { subView = null; activeTab = 'overview'; render(); });
+      const hs = document.getElementById('hdr-stickers');
+      if (hs) hs.addEventListener('click', () => { stickerHintMsg = ''; subView = 'stickers'; render(); });
+      const hsp = document.getElementById('hdr-speed');
+      if (hsp) hsp.addEventListener('click', () => { slowSpeech = !slowSpeech; render(); });
+      const hm = document.getElementById('hdr-mute');
+      if (hm) hm.addEventListener('click', () => { muted = !muted; render(); });
+      const hp = document.getElementById('hdr-parent');
+      if (hp) hp.addEventListener('click', () => { subView = 'parent'; render(); });
+
+      document.querySelectorAll('.dock-item').forEach(b => {
+        b.addEventListener('click', () => { subView = null; activeTab = b.dataset.tab; render(); });
+      });
+
+      document.querySelectorAll('[data-scroll-rail]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const r = document.getElementById(btn.dataset.scrollRail);
+          if (r) r.scrollBy({ left: Number(btn.dataset.dir) * 240, behavior: 'smooth' });
+        });
+      });
+
+      // Overview
+      const oc = document.getElementById('ov-continue');
+      if (oc) oc.addEventListener('click', () => { studyUnit = 2; studyUnits = [2]; activeTab = 'study'; render({ railId: 'study-rail', unitNum: 2 }); });
+      const os = document.getElementById('ov-stickers');
+      if (os) os.addEventListener('click', () => { stickerHintMsg = ''; subView = 'stickers'; render(); });
+      document.querySelectorAll('.ov-u-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const n = Number(b.dataset.ovU);
+          studyUnit = n; studyMulti = false; studyUnits = [n]; activeTab = 'study';
+          render({ railId: 'study-rail', unitNum: n });
+        });
+      });
+
+      // Study
+      document.querySelectorAll('.sm-btn').forEach(b => { b.addEventListener('click', () => { studyUiMode = b.dataset.sm; render(); }); });
+      const smulti = document.getElementById('st-multi');
+      if (smulti) smulti.addEventListener('click', () => {
+        studyMulti = !studyMulti;
+        if (studyMulti && studyUnits.length === 1) studyUnits = [studyUnit, studyUnit === 8 ? 7 : studyUnit + 1];
+        if (!studyMulti) studyUnit = studyUnits[0] || 2;
+        render();
+      });
+      document.querySelectorAll('.st-jump').forEach(b => {
+        b.addEventListener('click', () => {
+          const n = Number(b.dataset.jumpU);
+          studyUnit = n; if (!studyMulti) studyUnits = [n];
+          render({ railId: 'study-rail', unitNum: n });
+        });
+      });
+      document.querySelectorAll('[data-stu]').forEach(b => {
+        b.addEventListener('click', () => {
+          const n = Number(b.dataset.stu);
+          if (!studyMulti) { studyUnit = n; studyUnits = [n]; }
+          else if (studyUnits.includes(n)) { if (studyUnits.length > 1) studyUnits = studyUnits.filter(x => x !== n); }
+          else studyUnits = [...studyUnits, n];
+          render({ railId: 'study-rail', unitNum: n });
+        });
+      });
+      const ofc = document.getElementById('open-flashcards');
+      if (ofc) ofc.addEventListener('click', () => { subView = 'flashcards'; render(); });
+
+      // Exam & Custom Groups
+      document.querySelectorAll('.sem-btn').forEach(b => { b.addEventListener('click', () => { examSemester = b.dataset.sem; render(); }); });
+      document.querySelectorAll('[data-eu]').forEach(b => {
+        b.addEventListener('click', () => {
+          const n = Number(b.dataset.eu);
+          if (newGroupPicked.includes(n)) { if (newGroupPicked.length > 1) newGroupPicked = newGroupPicked.filter(x => x !== n); }
+          else newGroupPicked = [...newGroupPicked, n];
+          render();
+        });
+      });
+      const cgin = document.getElementById('cg-name-input');
+      if (cgin) cgin.addEventListener('input', () => { newGroupName = cgin.value; });
+      const bscg = document.getElementById('btn-save-cg');
+      if (bscg) bscg.addEventListener('click', () => {
+        const sorted = [...newGroupPicked].sort((a, b) => a - b);
+        const label = (newGroupName || '').trim() || `Bộ tự chọn (${sorted.map(n=>`U${n}`).join(', ')})`;
+        customGroups.push({ id: `cg_${Date.now()}`, name: label, units: sorted });
+        newGroupName = '';
+        render();
+      });
+      document.querySelectorAll('.del-cg-btn').forEach(b => {
+        b.addEventListener('click', () => { customGroups = customGroups.filter(x => x.id !== b.dataset.delCg); render(); });
+      });
+
+      // Stickers & Showcase Modal
+      document.querySelectorAll('.st-open-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const idx = Number(b.dataset.stIdx);
+          const s = STICKERS[idx];
+          if (s.unlocked) { stickerHintMsg = ''; stickerModalIdx = idx; render(); }
+          else {
+            b.classList.remove('anim-shake');
+            void b.offsetWidth;
+            b.classList.add('anim-shake');
+            stickerHintMsg = `☁️ Bé Mây nhắn: "${s.hint}"`;
+            render();
+          }
+        });
+      });
+      const csm = document.getElementById('close-st-modal');
+      if (csm) csm.addEventListener('click', () => { stickerModalIdx = null; render(); });
+      const smbg = document.getElementById('sticker-modal-bg');
+      if (smbg) smbg.addEventListener('click', (e) => { if (e.target === smbg) { stickerModalIdx = null; render(); } });
+      const stp = document.getElementById('st-prev');
+      if (stp) stp.addEventListener('click', () => { stickerModalIdx = (stickerModalIdx + STICKERS.length - 1) % STICKERS.length; render(); });
+      const stn = document.getElementById('st-next');
+      if (stn) stn.addEventListener('click', () => { stickerModalIdx = (stickerModalIdx + 1) % STICKERS.length; render(); });
+      const tbs = document.getElementById('tap-big-sticker');
+      if (tbs) tbs.addEventListener('click', () => {
+        tbs.classList.remove('sticker-jump');
+        void tbs.offsetWidth;
+        tbs.classList.add('sticker-jump');
+      });
+
+      // Open Game / Close Subview
+      document.querySelectorAll('.open-game-btn').forEach(b => {
+        b.addEventListener('click', () => { subView = 'game'; gameState.answered = false; gameState.ok = null; render(); });
+      });
+      const cs = document.getElementById('close-sub');
+      if (cs) cs.addEventListener('click', () => { subView = null; stickerModalIdx = null; render(); });
+
+      // Flashcards
+      const fvi = document.getElementById('fc-vi');
+      if (fvi) fvi.addEventListener('click', () => { showVi = !showVi; render(); });
+      const fm = document.getElementById('fc-mode');
+      if (fm) fm.addEventListener('click', () => { cardMode = cardMode === 'grid' ? 'big' : 'grid'; render(); });
+      const bp = document.getElementById('big-prev');
+      if (bp) bp.addEventListener('click', () => { bigCardIdx = (bigCardIdx + 3) % 4; render(); });
+      const bn = document.getElementById('big-next');
+      if (bn) bn.addEventListener('click', () => { bigCardIdx = (bigCardIdx + 1) % 4; render(); });
+
+      // Parent toggles
+      document.querySelectorAll('.p-sm-btn').forEach(b => { b.addEventListener('click', () => { studyUiMode = b.dataset.pSm; render(); }); });
+      document.querySelectorAll('.ly-btn').forEach(b => { b.addEventListener('click', () => { layoutPref = b.dataset.ly; render(); }); });
+
+      // Speech & Game choices
+      document.querySelectorAll('.spk-btn').forEach(b => { b.addEventListener('click', () => speak(b.dataset.spk)); });
+      document.querySelectorAll('.gp-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          if (b.dataset.ans === 'ball') { if (!gameState.ok) gameState.stars += 1; gameState.answered = true; gameState.ok = true; }
+          else { gameState.answered = true; gameState.ok = false; }
+          render();
+        });
+      });
+      const nq = document.getElementById('next-q');
+      if (nq) nq.addEventListener('click', () => { gameState.answered = false; gameState.ok = null; render(); });
+    }
+
+    document.querySelectorAll('.vp-btn').forEach(b => {
+      b.addEventListener('click', () => { viewportMode = b.dataset.vp; render(); });
+    });
+
+    render();
+  </script>
+</body>
+</html>

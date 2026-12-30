@@ -29,13 +29,17 @@
   <!-- Sticky Top Bar -->
   <header class="topbar">
     <div class="topbar-inner">
+      <div class="brand-wrap">
       <button type="button" class="brand-btn" id="btn-brand" aria-label="Về trang chủ Học Cùng Mây">
         <span class="brand-icon" id="brand-cloud-icon" aria-hidden="true"></span>
         <span class="brand-text">
           <strong>Học Cùng Mây</strong>
-          <small>Tiếng Anh 1 • Global Success</small>
         </span>
       </button>
+      <button type="button" class="semester-tag" data-open-semester aria-haspopup="dialog" title="Đổi học kỳ bé đang học">
+        <span data-semester-label>Học kỳ 1</span> <span aria-hidden="true">▾</span>
+      </button>
+      </div>
 
       <div class="topbar-actions">
         <button type="button" class="stat-pill star-pill" id="header-stars-pill" title="Số sao của Mây" aria-haspopup="dialog">
@@ -78,7 +82,7 @@
             <h1>Chào bé <span class="rainbow-text" id="hero-child-name">Mây</span>!</h1>
             <button type="button" class="btn-edit-name" id="btn-open-name-modal" title="Đổi tên bé đang học trên trình duyệt này">✏️ Đổi tên</button>
           </div>
-          <p class="hero-sub">Cùng ôn <strong>Unit 1 → Unit 16</strong> thật vui để đi thi đạt điểm 10 tròn xoe nhé! 🌈</p>
+          <p class="hero-sub">Cùng ôn <strong id="hero-unit-range">Unit 1 → Unit 16</strong> thật vui để đi thi đạt điểm 10 tròn xoe nhé! 🌈</p>
           <div class="hero-quick-stats">
             <span id="hero-words-mastered">📚 0/64 từ đã quen</span>
             <span id="hero-games-played">🎮 0 lượt chơi</span>
@@ -319,7 +323,6 @@
 
     <!-- ÔN & THI -->
     <section id="view-exam" class="view stack" aria-label="Ôn và thi">
-      <div class="semester-bar" id="exam-semester-bar"></div>
 
       <button type="button" class="exam-banner exam-main" id="btn-exam-default">
         <div class="exam-banner-left">
@@ -423,8 +426,16 @@
       <div class="panel">
         <h3 class="panel-title">👦 Hồ sơ &amp; Chia sẻ</h3>
         <div class="parent-profile-bar">
-          <span>Bé đang học: <strong id="parent-current-name">Mây</strong></span>
+          <span>Tên bé: <strong id="parent-current-name">Mây</strong></span>
           <button type="button" class="btn-soft-pill btn-sm" id="btn-parent-edit-name">✏️ Đổi tên bé</button>
+        </div>
+        <div class="setting-row">
+          <span>Bé đang học</span>
+          <div class="segmented" role="group" aria-label="Học kỳ bé đang học">
+            <button type="button" data-semester="hk1">Học kỳ 1</button>
+            <button type="button" data-semester="hk2">Học kỳ 2</button>
+            <button type="button" data-semester="all">Cả năm</button>
+          </div>
         </div>
         <div class="parent-share-box">
           <div class="share-box-title">🎁 Chia sẻ cho bé khác (tự điền tên bé trên link)</div>
@@ -519,6 +530,22 @@
       <div class="confirm-actions">
         <button type="button" class="btn-soft-pill" id="btn-stars-close">Đóng</button>
         <button type="button" class="btn-primary" id="btn-stars-stickers">🌟 Xem Sổ Sticker</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Đổi nhanh học kỳ -->
+  <div class="overlay hidden" id="semester-overlay" role="dialog" aria-modal="true" aria-labelledby="semester-title">
+    <div class="confirm-modal">
+      <h3 id="semester-title">📅 Bé đang học</h3>
+      <div class="segmented" role="group" aria-label="Học kỳ bé đang học">
+        <button type="button" data-semester="hk1">Học kỳ 1</button>
+        <button type="button" data-semester="hk2">Học kỳ 2</button>
+        <button type="button" data-semester="all">Cả năm</button>
+      </div>
+      <p>Sao và sticker của bé vẫn giữ nguyên khi đổi.</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-soft-pill" id="btn-semester-close">Đóng</button>
       </div>
     </div>
   </div>

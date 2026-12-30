@@ -1088,7 +1088,7 @@ window.HCM = window.HCM || {};
     if (available.includes(savedSemesterId)) return savedSemesterId;
     if (savedSemesterId === 'all' && available.length > 1) return 'all';
     const month = new Date().getMonth() + 1;
-    return (month >= 2 && month <= 8 && available.includes('hk2')) ? 'hk2' : 'hk1';
+    return (month <= 5 && available.includes('hk2')) ? 'hk2' : 'hk1';
   }
 
   HCM.DATA = {

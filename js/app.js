@@ -68,6 +68,7 @@ window.HCM = window.HCM || {};
     els.heroChildName = document.getElementById('hero-child-name');
     els.btnOpenNameModal = document.getElementById('btn-open-name-modal');
     els.rwSectionNote = document.getElementById('rw-section-note');
+    els.heroUnitRange = document.getElementById('hero-unit-range');
     els.heroWordsMastered = document.getElementById('hero-words-mastered');
     els.heroGamesPlayed = document.getElementById('hero-games-played');
     els.unitFilterBar = document.getElementById('unit-filter-bar');
@@ -130,7 +131,6 @@ window.HCM = window.HCM || {};
     els.studyListenGrid = byId('study-listen-grid');
     els.studyReadTitle = byId('study-read-title');
     els.studyReadGrid = byId('study-read-grid');
-    els.examSemesterBar = byId('exam-semester-bar');
     els.examMainTitle = byId('exam-main-title');
     els.examDefaultGroups = byId('exam-default-groups');
     els.examCustomGroups = byId('exam-custom-groups');
@@ -205,8 +205,10 @@ window.HCM = window.HCM || {};
   function renderRail(rail, activeNums, options) {
     const opts = options || {};
     const scroll = rail.scrollLeft;
-    const multiSemester = HCM.DATA.getAvailableSemesters().length > 1;
-    rail.innerHTML = HCM.DATA.UNITS.map(u => {
+    const scope = examSemesterUnits();
+    const units = HCM.DATA.UNITS.filter(u => scope.includes(u.num) || activeNums.includes(u.num));
+    const multiSemester = new Set(units.map(u => u.semester)).size > 1;
+    rail.innerHTML = units.map(u => {
       const active = activeNums.includes(u.num);
       const progress = opts.stars ? HCM.STORAGE.getUnitProgress(u.num) : null;
       const semester = HCM.DATA.SEMESTERS.find(x => x.id === u.semester);
@@ -256,9 +258,70 @@ window.HCM = window.HCM || {};
     HCM.STORAGE.updateSettings({ lastUnit: num });
   }
 
+  // Số từ đã quen trong học kỳ đang học, dạng "x/y"
+  function scopeWordProgress() {
+    let mastered = 0;
+    let total = 0;
+    examSemesterUnits().forEach(num => {
+      const p = HCM.STORAGE.getUnitProgress(num);
+      mastered += p.masteredWords;
+      total += p.totalWords;
+    });
+    return `${mastered}/${total}`;
+  }
+
+  // Đặt lại các lựa chọn Unit theo học kỳ đang học
+  function applySemesterScope() {
+    const num = lastUnitObj().num;
+    studyUnits = [num];
+    studyMulti = false;
+    builderUnits = [num];
+    classicFilter = examSemesterId();
+    els.activeFilterHint.textContent = `Đang chọn: ${HCM.DATA.getFilterLabel(classicFilter)}`;
+    const units = examSemesterUnits();
+    els.heroUnitRange.textContent = `Unit ${units[0]} → Unit ${units[units.length - 1]}`;
+    renderClassicPills();
+    refreshHomeStats();
+    const semesterId = examSemesterId();
+    const semester = HCM.DATA.SEMESTERS.find(s => s.id === semesterId);
+    document.querySelectorAll('[data-semester-label]').forEach(el => {
+      el.textContent = semester ? semester.label : 'Cả năm';
+    });
+  }
+
+  function renderClassicPills() {
+    renderFilterPills(els.unitFilterBar, classicFilter, (id) => {
+      classicFilter = id;
+      els.activeFilterHint.textContent = `Đang chọn: ${HCM.DATA.getFilterLabel(id)}`;
+    });
+  }
+
+  function openSemesterModal() {
+    HCM.AUDIO.playPop();
+    syncSegmented();
+    document.getElementById('semester-overlay').classList.remove('hidden');
+    document.querySelector('#semester-overlay [aria-pressed="true"]').focus();
+  }
+
+  function closeSemesterModal() {
+    document.getElementById('semester-overlay').classList.add('hidden');
+  }
+
+  function setSemester(id) {
+    closeSemesterModal();
+    if (examSemesterId() === id && HCM.STORAGE.getSettings().activeSemester === id) return;
+    HCM.STORAGE.updateSettings({ activeSemester: id });
+    HCM.AUDIO.playPop();
+    applySemesterScope();
+    // Vẽ lại màn hình đang xem theo học kỳ mới
+    showView(Object.keys(els.views).find(k => els.views[k].classList.contains('active')));
+  }
+
   // -------------------- Tổng quan --------------------
   function lastUnitObj() {
-    const num = HCM.STORAGE.getSettings().lastUnit;
+    const scope = examSemesterUnits();
+    const last = HCM.STORAGE.getSettings().lastUnit;
+    const num = scope.includes(last) ? last : scope[0];
     return HCM.DATA.UNITS.find(u => u.num === num) || HCM.DATA.UNITS[0];
   }
 
@@ -267,7 +330,7 @@ window.HCM = window.HCM || {};
     const u = lastUnitObj();
     els.ovContinue.textContent = `▶ Học tiếp Unit ${u.num} (${u.letter})`;
     els.ovStars.textContent = st.stars;
-    els.ovWords.textContent = `${HCM.STORAGE.getMasteredWordCount()}/${Object.keys(HCM.DATA.VOCAB).length}`;
+    els.ovWords.textContent = scopeWordProgress();
     els.ovStickers.textContent = `${st.unlockedStickers.length}/${HCM.DATA.STICKERS.length}`;
     renderRail(els.ovRail, [], { stars: true });
   }
@@ -295,7 +358,8 @@ window.HCM = window.HCM || {};
     const current = {
       'data-study-mode': settings.studyUiMode,
       'data-layout': settings.uiLayout,
-      'data-speed': settings.slowSpeech !== false ? 'slow' : 'normal'
+      'data-speed': settings.slowSpeech !== false ? 'slow' : 'normal',
+      'data-semester': examSemesterId()
     };
     Object.entries(current).forEach(([attr, value]) => {
       document.querySelectorAll(`[${attr}]`).forEach(b => {
@@ -313,7 +377,7 @@ window.HCM = window.HCM || {};
     els.studyMultiBtn.textContent = studyMulti ? '☑️ Đang ghép' : '☐ Chọn nhiều';
     els.studyMultiBtn.setAttribute('aria-pressed', String(studyMulti));
 
-    const semesters = HCM.DATA.getAvailableSemesters();
+    const semesters = examSemesterId() === 'all' ? HCM.DATA.getAvailableSemesters() : [];
     els.studyJump.innerHTML = semesters.length > 1
       ? semesters.map(s => `<button type="button" class="chip-btn" data-jump="${HCM.DATA.getUnitsBySemester(s.id)[0].num}">${s.shortLabel} ▸</button>`).join(' ')
       : '';
@@ -361,13 +425,6 @@ window.HCM = window.HCM || {};
     const semesters = HCM.DATA.getAvailableSemesters();
     const id = examSemesterId();
     const semester = semesters.find(s => s.id === id);
-
-    els.examSemesterBar.classList.toggle('hidden', semesters.length <= 1);
-    els.examSemesterBar.innerHTML = semesters.length > 1 ? `
-      <div class="segmented" role="group" aria-label="Chọn học kỳ">
-        ${semesters.concat({ id: 'all', label: 'Cả năm' }).map(s => `<button type="button" data-semester="${s.id}" aria-pressed="${s.id === id}">${s.shortLabel || s.label}</button>`).join('')}
-      </div>
-    ` : '';
 
     const units = examSemesterUnits();
     els.examMainTitle.textContent = `${semester ? `Thi Thử ${semester.label}` : 'Ôn Thi Cả Năm'} (U${units[0]}–${units[units.length - 1]})`;
@@ -445,8 +502,7 @@ window.HCM = window.HCM || {};
 
   function refreshHomeStats() {
     const st = HCM.STORAGE.getState();
-    const mastered = HCM.STORAGE.getMasteredWordCount();
-    els.heroWordsMastered.textContent = `📚 ${mastered}/${Object.keys(HCM.DATA.VOCAB).length} từ đã quen`;
+    els.heroWordsMastered.textContent = `📚 ${scopeWordProgress()} từ đã quen`;
     els.heroGamesPlayed.textContent = `🎮 ${st.gamesPlayed} lượt chơi`;
 
     document.querySelectorAll('[data-done-badge]').forEach(el => {
@@ -457,14 +513,19 @@ window.HCM = window.HCM || {};
   }
 
   function renderFilterPills(container, current, onSelect) {
+    const semesterId = examSemesterId();
+    const scope = examSemesterUnits();
+    const semesters = HCM.DATA.getAvailableSemesters()
+      .filter(s => semesterId === 'all' || s.id === semesterId);
     const pills = [
-      { id: 'all', label: 'Cả năm', color: '#0284c7' },
-      ...HCM.DATA.getAvailableSemesters().map(s => ({
+      ...(semesterId === 'all' ? [{ id: 'all', label: 'Cả năm', color: '#0284c7' }] : []),
+      ...semesters.map(s => ({
         id: s.id, label: `${s.label} (U${s.unitRange[0]}–${s.unitRange[1]})`, color: '#0369a1'
       })),
-      ...HCM.DATA.UNITS.map(u => ({ id: u.id, label: `U${u.num} (${u.letter})`, color: u.color })),
-      { id: 'r1', label: 'Nửa đầu HK1 (U1–4)', color: '#7c3aed' },
-      { id: 'r2', label: 'Nửa cuối HK1 (U5–8)', color: '#10b981' }
+      ...HCM.DATA.UNITS.filter(u => scope.includes(u.num))
+        .map(u => ({ id: u.id, label: `U${u.num} (${u.letter})`, color: u.color })),
+      ...semesters.flatMap(s => s.defaultGroups)
+        .map(g => ({ id: `units:${g.units.join(',')}`, label: `${g.label} (U${g.units[0]}–${g.units[g.units.length - 1]})`, color: '#7c3aed' }))
     ];
     if (Array.isArray(current)) {
       pills.unshift({ id: current, label: `Đang chọn: ${current.map(n => `U${n}`).join(', ')}`, color: '#0284c7' });
@@ -652,16 +713,16 @@ window.HCM = window.HCM || {};
     updateShareLinkPreview();
     syncSegmented();
 
-    const mastered = HCM.STORAGE.getMasteredWordCount();
     const best = st.bestExamScore !== null ? `${st.bestExamScore.toFixed(1)}/10` : 'Chưa thi';
     els.parentStatsRow.innerHTML = `
       <span class="p-stat-chip">🎮 Lượt chơi: ${st.gamesPlayed}</span>
-      <span class="p-stat-chip">📚 Từ đã trả lời đúng: ${mastered}/${Object.keys(HCM.DATA.VOCAB).length}</span>
+      <span class="p-stat-chip">📚 Từ đã trả lời đúng: ${scopeWordProgress()}</span>
       <span class="p-stat-chip">🏆 Điểm thi thử cao nhất: ${best}</span>
       <span class="p-stat-chip">🌟 Sticker: ${st.unlockedStickers.length}/${HCM.DATA.STICKERS.length}</span>
     `;
 
-    els.parentUnitProgress.innerHTML = HCM.DATA.UNITS.map(u => {
+    const scope = examSemesterUnits();
+    els.parentUnitProgress.innerHTML = HCM.DATA.UNITS.filter(u => scope.includes(u.num)).map(u => {
       const p = HCM.STORAGE.getUnitProgress(u.num);
       return `<div class="unit-progress-item"><span>${u.icon} Unit ${u.num}</span><span>${p.masteredWords}/${p.totalWords} từ ${'⭐'.repeat(p.stars)}</span></div>`;
     }).join('');
@@ -945,13 +1006,6 @@ window.HCM = window.HCM || {};
     });
 
     // Ôn & Thi
-    els.examSemesterBar.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-semester]');
-      if (!btn) return;
-      HCM.STORAGE.updateSettings({ activeSemester: btn.getAttribute('data-semester') });
-      HCM.AUDIO.playPop();
-      renderExam();
-    });
     document.getElementById('btn-exam-default').addEventListener('click', () => launchMode('mock-exam', examSemesterUnits(), 'exam'));
     els.examDefaultGroups.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-group-units]');
@@ -1019,6 +1073,14 @@ window.HCM = window.HCM || {};
     document.querySelectorAll('[data-layout]').forEach(b => {
       b.addEventListener('click', () => changeLayout(b.getAttribute('data-layout')));
     });
+    document.querySelectorAll('[data-open-semester]').forEach(b => b.addEventListener('click', openSemesterModal));
+    document.getElementById('btn-semester-close').addEventListener('click', closeSemesterModal);
+    document.getElementById('semester-overlay').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeSemesterModal();
+    });
+    document.querySelectorAll('[data-semester]').forEach(b => {
+      b.addEventListener('click', () => setSemester(b.getAttribute('data-semester')));
+    });
     document.querySelectorAll('[data-speed]').forEach(b => {
       b.addEventListener('click', () => setSlowSpeech(b.getAttribute('data-speed') === 'slow'));
     });
@@ -1032,20 +1094,9 @@ window.HCM = window.HCM || {};
     document.getElementById('overview-mascot').innerHTML = HCM.getMascot('cheering');
     els.gameMascot.innerHTML = HCM.getMascot('idle');
 
-    studyUnits = [lastUnitObj().num];
-    // Giao diện cổ điển mặc định lọc theo học kỳ hiện tại
-    classicFilter = examSemesterId();
-    els.activeFilterHint.textContent = `Đang chọn: ${HCM.DATA.getFilterLabel(classicFilter)}`;
-    builderUnits = [lastUnitObj().num];
-
+    applySemesterScope();
     refreshHeader();
-    refreshHomeStats();
     applyChildNameUI();
-
-    renderFilterPills(els.unitFilterBar, classicFilter, (id) => {
-      classicFilter = id;
-      els.activeFilterHint.textContent = `Đang chọn: ${HCM.DATA.getFilterLabel(id)}`;
-    });
 
     // Navigation bindings
     document.getElementById('btn-brand').addEventListener('click', () => {
@@ -1136,6 +1187,7 @@ window.HCM = window.HCM || {};
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeStarsModal();
+        closeSemesterModal();
         if (!els.nameOverlay.classList.contains('hidden')) els.nameOverlay.classList.add('hidden');
         if (!els.confirmOverlay.classList.contains('hidden')) els.confirmOverlay.classList.add('hidden');
       }

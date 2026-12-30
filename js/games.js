@@ -730,6 +730,7 @@ window.HCM = window.HCM || {};
     let totalMatched = 0;
 
     ui.setHeader('read-match', MODE_META['read-match']);
+    ui.onStart('read-match');
 
     function renderRound() {
       clearActiveCleanup();
@@ -847,6 +848,11 @@ window.HCM = window.HCM || {};
               ui.showNext('Xem kết quả 🎉', () => {
                 const stars = Math.max(4, 8 - Math.min(4, totalMistakes));
                 const res = HCM.STORAGE.completeMode('read-match', stars);
+                ui.onComplete({
+                  modeId: 'read-match',
+                  starsEarned: stars,
+                  accuracyPct: Math.round((totalMatched / (totalMatched + totalMistakes)) * 100)
+                });
                 ui.showSummary({
                   title: `Tuyệt vời! Bé ${getChildName()} nối hết rồi!`,
                   scoreText: `${totalMatched} / 8 cặp`,
@@ -910,9 +916,11 @@ window.HCM = window.HCM || {};
   function startWordBank(ui, filterId) {
     clearActiveCleanup();
     let sets = HCM.DATA.WORD_BANK_SETS.slice();
-    // If single unit filter active, prepend a custom 4-item set for that unit
-    if (filterId && filterId.startsWith('u')) {
-      const unitWords = HCM.DATA.getWordsByFilter(filterId);
+    // Khi đang lọc theo Unit, thêm một bộ riêng (tối đa 6 câu) lên đầu
+    const filterUnits = HCM.DATA.parseFilterUnits(filterId);
+    if (filterUnits && filterUnits.length < HCM.DATA.UNITS.length) {
+      const allUnitWords = HCM.DATA.getWordsByFilter(filterId);
+      const unitWords = allUnitWords.length > 6 ? shuffle(allUnitWords).slice(0, 6) : allUnitWords;
       const customItems = unitWords.map(w => {
         if (w.id === 'bill') {
           return { imgId: 'bill_hi', before: '', after: ", I'm Bill.", answer: 'Hi', unit: 1 };
@@ -928,8 +936,8 @@ window.HCM = window.HCM || {};
         return { imgId: w.id, before, after, answer: w.word, unit: w.unit };
       });
       sets = [{
-        id: `custom_${filterId}`,
-        name: `Luyện riêng ${HCM.DATA.getFilterLabel(filterId).split('•')[0].trim()}`,
+        id: `custom_${filterUnits.join('_')}`,
+        name: `Luyện riêng ${filterUnits.length > 2 ? `${filterUnits.length} Unit` : filterUnits.map(n => `Unit ${n}`).join(' + ')}`,
         words: shuffle(customItems.map(x => x.answer)),
         items: customItems
       }].concat(sets);
@@ -955,6 +963,7 @@ window.HCM = window.HCM || {};
       ui.setFeedback('', '');
       ui.hideNext();
       ui.setMascot('idle', 'Chạm 1 từ trong khung xanh rồi chạm ô trống để điền nhé!');
+      ui.onStart('word-bank');
       render();
     }
 
@@ -1078,6 +1087,11 @@ window.HCM = window.HCM || {};
           });
           const stars = Math.max(2, rightCount);
           const res = HCM.STORAGE.completeMode('word-bank', stars);
+          ui.onComplete({
+            modeId: 'word-bank',
+            starsEarned: stars,
+            accuracyPct: Math.round((rightCount / set.items.length) * 100)
+          });
           if (rightCount === set.items.length) {
             HCM.AUDIO.playFanfare();
             ui.confetti();
@@ -1125,6 +1139,7 @@ window.HCM = window.HCM || {};
     const wrongList = [];
 
     ui.setHeader(modeId, MODE_META[modeId] || MODE_META['listen-tick']);
+    ui.onStart(modeId);
 
     const session = {
       mode: modeId,
@@ -1159,6 +1174,12 @@ window.HCM = window.HCM || {};
             const stars = isExam ? Math.max(3, correctCount) : Math.max(2, correctCount);
             const examScore10 = isExam ? Number(((correctCount / total) * 10).toFixed(1)) : undefined;
             const res = HCM.STORAGE.completeMode(isExam ? 'mock-exam' : modeId, stars, examScore10);
+            ui.onComplete({
+              modeId,
+              starsEarned: stars,
+              accuracyPct: Math.round((correctCount / total) * 100),
+              examScore10
+            });
             ui.showSummary({
               isExam,
               examScore10,
@@ -1193,9 +1214,81 @@ window.HCM = window.HCM || {};
   }
 
   // -------------------- FLASHCARDS --------------------
-  function renderFlashcards(container, bannerEl, filterId, showVi) {
+  let bigIndex = 0;
+  let bigKey = '';
+
+  function unitOfWord(w) {
+    return HCM.DATA.UNITS.find(x => x.num === w.unit) || HCM.DATA.UNITS[0];
+  }
+
+  function fcStyle(u) {
+    return `--unit-color:${u.color};--unit-soft:${u.soft};--unit-dark:${u.dark}`;
+  }
+
+  function fcSentenceBtn(w) {
+    return `<button type="button" class="fc-sentence-btn" data-fc-speak="${escapeHtml(w.sentence)}">
+      🔊 "${escapeHtml(w.sentence)}"
+    </button>`;
+  }
+
+  function bindFlashcardSpeak(container) {
+    container.querySelectorAll('[data-fc-speak]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = el.closest('.fc-card');
+        const txt = el.getAttribute('data-fc-speak');
+        document.querySelectorAll('.fc-card.playing').forEach(c => c.classList.remove('playing'));
+        if (card) card.classList.add('playing');
+        HCM.AUDIO.speak(txt, {
+          onEnd: () => { if (card) card.classList.remove('playing'); }
+        });
+      });
+    });
+  }
+
+  function renderBigCard(container, words, showVi) {
+    bigIndex = (bigIndex + words.length) % words.length;
+    const w = words[bigIndex];
+    const u = unitOfWord(w);
+    container.innerHTML = `
+      <article class="fc-card fc-big" style="${fcStyle(u)}">
+        <span class="fc-unit-tag">U${w.unit} • ${u.letter}</span>
+        <div class="illu-box" data-fc-speak="${escapeHtml(w.word)}">${HCM.getIllustration(w.id)}</div>
+        <div class="fc-big-info">
+          <div class="fc-word">${highlightPhonics(w.word, w.letter)}</div>
+          <div class="fc-ipa">Âm ${escapeHtml(u.phonetic)} • ${escapeHtml(w.ipa)}</div>
+          <div class="fc-vi">${showVi ? escapeHtml(w.vi) : '• • •'}</div>
+          <button type="button" class="speak-btn" data-fc-speak="${escapeHtml(w.word)}">🔊 Nghe từ</button>
+          ${fcSentenceBtn(w)}
+          <div class="fc-big-nav">
+            <button type="button" class="btn-soft-pill btn-sm" data-fc-step="-1" aria-label="Thẻ trước">◀</button>
+            <div class="fc-dots">
+              ${words.map((x, i) => `<button type="button" class="fc-dot${i === bigIndex ? ' active' : ''}" data-fc-go="${i}" aria-label="Thẻ ${i + 1}: ${escapeHtml(x.word)}"></button>`).join('')}
+            </div>
+            <button type="button" class="btn-soft-pill btn-sm" data-fc-step="1" aria-label="Thẻ sau">▶</button>
+          </div>
+          <div class="fc-ipa">${bigIndex + 1} / ${words.length}</div>
+        </div>
+      </article>
+    `;
+    bindFlashcardSpeak(container);
+    const go = (i) => {
+      bigIndex = i;
+      HCM.AUDIO.playPop();
+      renderBigCard(container, words, showVi);
+    };
+    container.querySelectorAll('[data-fc-step]').forEach(b => {
+      b.addEventListener('click', () => go(bigIndex + Number(b.getAttribute('data-fc-step'))));
+    });
+    container.querySelectorAll('[data-fc-go]').forEach(b => {
+      b.addEventListener('click', () => go(Number(b.getAttribute('data-fc-go'))));
+    });
+  }
+
+  function renderFlashcards(container, bannerEl, filterId, showVi, viewMode) {
     const words = HCM.DATA.getWordsByFilter(filterId);
-    const unitObj = HCM.DATA.UNITS.find(u => u.id === filterId);
+    const units = HCM.DATA.parseFilterUnits(filterId);
+    const unitObj = units && units.length === 1 ? HCM.DATA.UNITS.find(u => u.num === units[0]) : null;
 
     if (unitObj) {
       bannerEl.innerHTML = `
@@ -1216,35 +1309,33 @@ window.HCM = window.HCM || {};
       `;
     }
 
+    const big = viewMode === 'big';
+    container.classList.toggle('is-big', big);
+    const key = JSON.stringify(filterId);
+    if (key !== bigKey) {
+      bigKey = key;
+      bigIndex = 0;
+    }
+    if (big) {
+      renderBigCard(container, words, showVi);
+      return;
+    }
+
     container.innerHTML = words.map(w => {
-      const u = HCM.DATA.UNITS.find(x => x.num === w.unit) || HCM.DATA.UNITS[0];
+      const u = unitOfWord(w);
       return `
-        <article class="fc-card" style="--unit-color:${u.color};--unit-soft:${u.soft};--unit-dark:${u.dark}">
+        <article class="fc-card" style="${fcStyle(u)}">
           <span class="fc-unit-tag">U${w.unit} • ${u.letter}</span>
           <button type="button" class="fc-sound-btn" data-fc-speak="${escapeHtml(w.word)}" aria-label="Nghe từ ${escapeHtml(w.word)}">🔊</button>
           <div class="illu-box sm" data-fc-speak="${escapeHtml(w.word)}" style="cursor:pointer;margin-top:16px;">${HCM.getIllustration(w.id)}</div>
           <div class="fc-word">${highlightPhonics(w.word, w.letter)}</div>
           <div class="fc-ipa">${escapeHtml(w.ipa)}</div>
           <div class="fc-vi">${showVi ? escapeHtml(w.vi) : '• • •'}</div>
-          <button type="button" class="fc-sentence-btn" data-fc-speak="${escapeHtml(w.sentence)}">
-            🔊 "${escapeHtml(w.sentence)}"
-          </button>
+          ${fcSentenceBtn(w)}
         </article>
       `;
     }).join('');
-
-    container.querySelectorAll('[data-fc-speak]').forEach(el => {
-      el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const card = el.closest('.fc-card');
-        const txt = el.getAttribute('data-fc-speak');
-        document.querySelectorAll('.fc-card.playing').forEach(c => c.classList.remove('playing'));
-        if (card) card.classList.add('playing');
-        HCM.AUDIO.speak(txt, {
-          onEnd: () => { if (card) card.classList.remove('playing'); }
-        });
-      });
-    });
+    bindFlashcardSpeak(container);
   }
 
   HCM.GAMES = {

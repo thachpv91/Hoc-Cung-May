@@ -858,7 +858,117 @@ window.HCM = window.HCM || {};
     return `<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">${glyphs[icon] || glyphs.star}</svg>`;
   }
 
+  // 9 minh họa động cho thẻ hoạt động (class .svg-* định nghĩa trong styles.css)
+  const ACTIVITY_ART = {
+    flashcard: `<svg viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <g class="svg-card-fan">
+        <rect x="20" y="14" width="38" height="48" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.5"/>
+        <text x="39" y="45" text-anchor="middle" font-size="18" font-weight="900" fill="#1d4ed8">Aa</text>
+      </g>
+      <rect x="44" y="10" width="44" height="54" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+      <circle cx="66" cy="30" r="11" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="57" y="29" width="18" height="8" rx="2" fill="#f9a8d4"/>
+      <rect x="53" y="48" width="26" height="6" rx="3" fill="#3b82f6"/>
+      <path d="M95 28 Q101 34 95 40" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" class="svg-wave"/>
+      <path d="M101 23 Q110 34 101 45" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" class="svg-wave-d2"/>
+    </svg>`,
+    'listen-tick': `<svg viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <circle cx="24" cy="38" r="14" fill="#0ea5e9"/>
+      <path d="M19 34 L24 34 L29 29 L29 47 L24 42 L19 42 Z" fill="#fff"/>
+      <path d="M41 31 Q46 38 41 45" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" class="svg-wave"/>
+      <path d="M47 25 Q54 38 47 51" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" class="svg-wave-d2"/>
+      <rect x="60" y="10" width="24" height="54" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+      <text x="72" y="26" text-anchor="middle" font-size="11" font-weight="900" fill="#15803d">A</text>
+      <circle cx="72" cy="45" r="9" fill="#22c55e" class="svg-ring-pop"/>
+      <path d="M68 45 L71 48 L77 41" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-ring-pop"/>
+      <rect x="90" y="10" width="24" height="54" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+      <text x="102" y="26" text-anchor="middle" font-size="11" font-weight="900" fill="#64748b">B</text>
+      <circle cx="102" cy="45" r="8" fill="#fde68a"/>
+    </svg>`,
+    'listen-circle': `<svg viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <circle cx="24" cy="40" r="15" fill="#fff" stroke="#c4b5fd" stroke-width="2.5"/>
+      <text x="24" y="46" text-anchor="middle" font-size="18" font-weight="900" fill="#7c3aed">a</text>
+      <circle cx="60" cy="38" r="17" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+      <circle cx="60" cy="38" r="22" fill="none" stroke="#db2777" stroke-width="3" stroke-dasharray="5 3" class="svg-ring-pop"/>
+      <text x="60" y="45" text-anchor="middle" font-size="21" font-weight="900" fill="#5b21b6">b</text>
+      <circle cx="96" cy="40" r="15" fill="#fff" stroke="#c4b5fd" stroke-width="2.5"/>
+      <text x="96" y="46" text-anchor="middle" font-size="18" font-weight="900" fill="#7c3aed">c</text>
+    </svg>`,
+    'listen-tf': `<svg viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <rect x="12" y="12" width="44" height="52" rx="10" fill="#fff" stroke="#5eead4" stroke-width="2.5"/>
+      <circle cx="34" cy="32" r="11" fill="#fbbf24"/>
+      <path d="M24 52 L44 52" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M60 22 Q65 28 60 34" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" class="svg-wave"/>
+      <rect x="74" y="12" width="34" height="23" rx="8" fill="#16a34a" class="svg-ring-pop"/>
+      <path d="M85 24 L89 28 L97 19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="74" y="41" width="34" height="23" rx="8" fill="#ffe4e6" stroke="#fb7185" stroke-width="2"/>
+      <path d="M86 48 L96 58 M96 48 L86 58" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+    </svg>`,
+    'read-circle': `<svg viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <circle cx="28" cy="38" r="18" fill="#fff" stroke="#334155" stroke-width="3"/>
+      <polygon points="28,28 36,34 33,44 23,44 20,34" fill="#334155"/>
+      <rect x="58" y="13" width="52" height="22" rx="8" fill="#fce7f3" stroke="#ec4899" stroke-width="2.5"/>
+      <circle cx="69" cy="24" r="7" fill="none" stroke="#db2777" stroke-width="2.5" class="svg-ring-pop"/>
+      <text x="69" y="28" text-anchor="middle" font-size="11" font-weight="900" fill="#be185d">a</text>
+      <text x="91" y="28" text-anchor="middle" font-size="12" font-weight="900" fill="#1e293b">ball</text>
+      <rect x="58" y="41" width="52" height="22" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="69" y="56" text-anchor="middle" font-size="11" font-weight="900" fill="#64748b">b</text>
+      <text x="91" y="56" text-anchor="middle" font-size="12" font-weight="900" fill="#64748b">bell</text>
+    </svg>`,
+    'read-match': `<svg viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <rect x="8" y="13" width="34" height="20" rx="6" fill="#fff" stroke="#fbbf24" stroke-width="2.5"/>
+      <text x="25" y="27" text-anchor="middle" font-size="10" font-weight="900" fill="#78350f">cake</text>
+      <rect x="8" y="43" width="34" height="20" rx="6" fill="#fff" stroke="#60a5fa" stroke-width="2.5"/>
+      <text x="25" y="57" text-anchor="middle" font-size="10" font-weight="900" fill="#1e3a8a">car</text>
+      <path d="M42 23 C60 23, 60 53, 78 53" fill="none" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round" class="svg-dash-line"/>
+      <path d="M42 53 C60 53, 60 23, 78 23" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round" class="svg-dash-line-2"/>
+      <rect x="78" y="11" width="34" height="24" rx="7" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+      <rect x="85" y="20" width="20" height="8" rx="3" fill="#ef4444"/>
+      <rect x="78" y="41" width="34" height="24" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="86" y="49" width="18" height="10" rx="2" fill="#f9a8d4"/>
+    </svg>`,
+    'missing-letter': `<svg viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <rect x="14" y="26" width="26" height="32" rx="8" fill="#fff" stroke="#fda4af" stroke-width="2.5"/>
+      <text x="27" y="49" text-anchor="middle" font-size="22" font-weight="900" fill="#1e293b">c</text>
+      <rect x="47" y="26" width="26" height="32" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <g class="svg-float-tile">
+        <rect x="50" y="12" width="20" height="22" rx="6" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+        <text x="60" y="28" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">a</text>
+      </g>
+      <rect x="80" y="26" width="26" height="32" rx="8" fill="#fff" stroke="#fda4af" stroke-width="2.5"/>
+      <text x="93" y="49" text-anchor="middle" font-size="22" font-weight="900" fill="#1e293b">t</text>
+    </svg>`,
+    'read-tf': `<svg viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <rect x="10" y="12" width="44" height="52" rx="10" fill="#fff" stroke="#86efac" stroke-width="2.5"/>
+      <circle cx="32" cy="30" r="10" fill="#fbbf24"/>
+      <polygon points="24,23 22,15 29,20" fill="#fbbf24"/>
+      <polygon points="40,23 42,15 35,20" fill="#fbbf24"/>
+      <text x="32" y="56" text-anchor="middle" font-size="12" font-weight="900" fill="#15803d">cat</text>
+      <circle cx="84" cy="28" r="14" fill="#22c55e" class="svg-ring-pop"/>
+      <path d="M78 28 L82 32 L90 23" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="84" cy="54" r="11" fill="#ffe4e6" stroke="#fb7185" stroke-width="2"/>
+      <path d="M80 50 L88 58 M88 50 L80 58" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`,
+    'word-bank': `<svg viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <rect x="12" y="8" width="96" height="24" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+      <g class="svg-drop-word">
+        <rect x="20" y="12" width="36" height="16" rx="5" fill="#2563eb"/>
+        <text x="38" y="23" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">book</text>
+      </g>
+      <rect x="64" y="12" width="36" height="16" rx="5" fill="#fff" stroke="#60a5fa" stroke-width="1.5"/>
+      <text x="82" y="23" text-anchor="middle" font-size="9" font-weight="900" fill="#1d4ed8">ball</text>
+      <rect x="12" y="42" width="96" height="26" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+      <text x="32" y="59" text-anchor="middle" font-size="10" font-weight="900" fill="#334155">It's a</text>
+      <rect x="52" y="47" width="42" height="16" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" stroke-dasharray="3 2"/>
+    </svg>`
+  };
+
+  function getActivityArt(key) {
+    return ACTIVITY_ART[key] || ACTIVITY_ART.flashcard;
+  }
+
   HCM.ILLUSTRATIONS = ILLUSTRATIONS;
+  HCM.getActivityArt = getActivityArt;
   HCM.getIllustration = getIllustration;
   HCM.getMascot = getMascot;
   HCM.getStickerSvg = getStickerSvg;

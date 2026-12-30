@@ -17,6 +17,11 @@ Web game HTML5 ôn tập **Tiếng Anh 1 – Global Success (Kết nối tri th�
 - **Thi Thử Học Kỳ 1 (16 câu):** Chấm thang điểm 10, cấp giấy khen ảo cho bé và **Báo cáo cho Bố Mẹ** liệt kê các câu cần ôn lại.
 - **Sổ Sticker (12 huy hiệu)** lưu tiến trình trên trình duyệt (`localStorage`).
 
+## Giao diện
+- **3 Bottom Tab** (mặc định): `Tổng quan` / `Học bài` (chế độ `Đầy đủ` hoặc `Cho bé`) / `Ôn & Thi` (kèm nhóm ôn tập ba mẹ tự lưu).
+- **Cổ điển 1 trang:** chuyển trong `⚙️` hoặc mở với `?ui=classic` (quay lại bằng `?ui=tab`).
+- **Google Analytics 4 (tùy chọn):** điền `GA_MEASUREMENT_ID` trong `js/analytics.js`. Để trống thì không tải script ngoài; không gửi tên bé hay query string.
+
 ## Đặc điểm kỹ thuật
 - Thuần HTML / CSS / JavaScript tĩnh — **không cần build step**, mở trực tiếp `index.html` hoặc host trên GitHub Pages đều chạy mượt.
 - Toàn bộ hình minh họa là **SVG tự vẽ** trong repo (không dùng ảnh bản quyền SGK, không lo lỗi link).

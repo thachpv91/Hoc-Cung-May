@@ -10,6 +10,8 @@ window.HCM = window.HCM || {};
     {
       id: 'u1',
       num: 1,
+      icon: '⚽',
+      semester: 'hk1',
       title: 'In the school playground',
       vi: 'Ở sân trường',
       letter: 'B',
@@ -24,6 +26,8 @@ window.HCM = window.HCM || {};
     {
       id: 'u2',
       num: 2,
+      icon: '🎂',
+      semester: 'hk1',
       title: 'In the dining room',
       vi: 'Ở phòng ăn',
       letter: 'C',
@@ -38,6 +42,8 @@ window.HCM = window.HCM || {};
     {
       id: 'u3',
       num: 3,
+      icon: '🍎',
+      semester: 'hk1',
       title: 'At the street market',
       vi: 'Ở chợ phố',
       letter: 'A',
@@ -52,6 +58,8 @@ window.HCM = window.HCM || {};
     {
       id: 'u4',
       num: 4,
+      icon: '🐶',
+      semester: 'hk1',
       title: 'In the bedroom',
       vi: 'Ở phòng ngủ',
       letter: 'D',
@@ -66,6 +74,8 @@ window.HCM = window.HCM || {};
     {
       id: 'u5',
       num: 5,
+      icon: '🐟',
+      semester: 'hk1',
       title: 'At the fish and chip shop',
       vi: 'Ở quán cá và khoai tây chiên',
       letter: 'I',
@@ -80,6 +90,8 @@ window.HCM = window.HCM || {};
     {
       id: 'u6',
       num: 6,
+      icon: '✏️',
+      semester: 'hk1',
       title: 'In the classroom',
       vi: 'Trong phòng học',
       letter: 'E',
@@ -94,6 +106,8 @@ window.HCM = window.HCM || {};
     {
       id: 'u7',
       num: 7,
+      icon: '🐐',
+      semester: 'hk1',
       title: 'In the garden',
       vi: 'Trong vườn',
       letter: 'G',
@@ -108,6 +122,8 @@ window.HCM = window.HCM || {};
     {
       id: 'u8',
       num: 8,
+      icon: '🐴',
+      semester: 'hk1',
       title: 'In the park',
       vi: 'Trong công viên',
       letter: 'H',
@@ -118,6 +134,21 @@ window.HCM = window.HCM || {};
       soft: '#ffedd5',
       dark: '#c2410c',
       words: ['hair', 'hand', 'head', 'horse']
+    }
+  ];
+
+  // Học kỳ. Khi có dữ liệu HK2 (Unit 9–16), thêm UNITS/VOCAB và entry
+  // { id: 'hk2', label: 'Học kỳ 2', shortLabel: 'HK2', unitRange: [9, 16], defaultGroups: [...] }
+  const SEMESTERS = [
+    {
+      id: 'hk1',
+      label: 'Học kỳ 1',
+      shortLabel: 'HK1',
+      unitRange: [1, 8],
+      defaultGroups: [
+        { id: 'hk1_first', label: 'Nửa đầu HK1', desc: 'Unit 1 – Unit 4', icon: '📘', color: 'violet', units: [1, 2, 3, 4] },
+        { id: 'hk1_second', label: 'Nửa cuối HK1', desc: 'Unit 5 – Unit 8', icon: '📗', color: 'green', units: [5, 6, 7, 8] }
+      ]
     }
   ];
 
@@ -508,52 +539,103 @@ window.HCM = window.HCM || {};
     { id: 'exam_champ', name: 'Quán Quân HK1', desc: 'Đạt từ 9.0 trở lên bài Thi Thử', color: '#f97316', icon: 'trophy' }
   ];
 
-  // Classic Photo 4/1/2/3 order helpers for filtering
-  function getWordsByFilter(filterId) {
+  // -------------------- Unit filters --------------------
+  // filterSpec: 'all' | 'r1' | 'r2' | 'u1'..'u16' | 'units:1,2,3' | number[]
+  function normalizeUnits(units) {
+    const known = new Set(UNITS.map(u => u.num));
+    return [...new Set((Array.isArray(units) ? units : []).map(Number))]
+      .filter(n => known.has(n))
+      .sort((a, b) => a - b);
+  }
+
+  // null nghĩa là "tất cả Unit"
+  function parseFilterUnits(filterSpec) {
+    let raw = null;
+    if (Array.isArray(filterSpec)) raw = filterSpec;
+    else if (filterSpec === 'r1') raw = [1, 2, 3, 4];
+    else if (filterSpec === 'r2') raw = [5, 6, 7, 8];
+    else if (typeof filterSpec === 'string') {
+      if (filterSpec.startsWith('units:')) raw = filterSpec.slice(6).split(',');
+      else if (/^u\d+$/.test(filterSpec)) raw = [filterSpec.slice(1)];
+    }
+    if (!raw) return null;
+    const units = normalizeUnits(raw);
+    return units.length ? units : null;
+  }
+
+  function getWordsByFilter(filterSpec) {
     const all = Object.values(VOCAB);
-    if (!filterId || filterId === 'all') return all;
-    if (filterId === 'r1') return all.filter(w => w.unit >= 1 && w.unit <= 4);
-    if (filterId === 'r2') return all.filter(w => w.unit >= 5 && w.unit <= 8);
-    if (filterId.startsWith('u')) {
-      const n = parseInt(filterId.slice(1), 10);
-      return all.filter(w => w.unit === n);
-    }
-    return all;
+    const units = parseFilterUnits(filterSpec);
+    return units ? all.filter(w => units.includes(w.unit)) : all;
   }
 
-  function getMatchItemsByFilter(filterId) {
-    if (!filterId || filterId === 'all') return MATCH_ITEMS.slice();
-    if (filterId === 'r1') return MATCH_ITEMS.filter(m => m.unit >= 1 && m.unit <= 4);
-    if (filterId === 'r2') return MATCH_ITEMS.filter(m => m.unit >= 5 && m.unit <= 8);
-    if (filterId.startsWith('u')) {
-      const n = parseInt(filterId.slice(1), 10);
-      const exact = MATCH_ITEMS.filter(m => m.unit === n);
-      if (exact.length >= 4) return exact;
-      // Pad slightly if a unit has 3 entries
-      const pool = MATCH_ITEMS.filter(m => m.unit !== n);
-      return exact.concat(pool.slice(0, 4 - exact.length));
-    }
-    return MATCH_ITEMS.slice();
+  function getMatchItemsByFilter(filterSpec) {
+    const units = parseFilterUnits(filterSpec);
+    if (!units) return MATCH_ITEMS.slice();
+    const exact = MATCH_ITEMS.filter(m => units.includes(m.unit));
+    if (exact.length >= 4) return exact;
+    // Pad slightly if a unit has 3 entries
+    const pool = MATCH_ITEMS.filter(m => !units.includes(m.unit));
+    return exact.concat(pool.slice(0, 4 - exact.length));
   }
 
-  function getFilterLabel(filterId) {
-    if (!filterId || filterId === 'all') return 'Tất cả Unit 1–8';
-    if (filterId === 'r1') return 'Review 1 (Unit 1–4)';
-    if (filterId === 'r2') return 'Review 2 (Unit 5–8)';
-    const unit = UNITS.find(u => u.id === filterId);
-    return unit ? `Unit ${unit.num} (${unit.letter}/${unit.lower}) • ${unit.vi}` : 'Tất cả Unit 1–8';
+  function allUnitsLabel() {
+    const nums = UNITS.map(u => u.num);
+    return `Tất cả Unit ${Math.min(...nums)}–${Math.max(...nums)}`;
+  }
+
+  function getFilterLabel(filterSpec) {
+    if (filterSpec === 'r1') return 'Nửa đầu HK1 (U1–4)';
+    if (filterSpec === 'r2') return 'Nửa cuối HK1 (U5–8)';
+    const units = parseFilterUnits(filterSpec);
+    if (!units) return allUnitsLabel();
+    if (units.length === 1) {
+      const u = UNITS.find(x => x.num === units[0]);
+      return `Unit ${u.num} (${u.letter}/${u.lower}) • ${u.vi}`;
+    }
+    const key = units.join(',');
+    for (const sem of SEMESTERS) {
+      const semUnits = getUnitsBySemester(sem.id).map(u => u.num);
+      if (semUnits.join(',') === key) return `${sem.label} (U${semUnits[0]}–${semUnits[semUnits.length - 1]})`;
+      const group = sem.defaultGroups.find(g => g.units.join(',') === key);
+      if (group) return `${group.label} (U${units[0]}–${units[units.length - 1]})`;
+    }
+    return `${units.map(n => `U${n}`).join(', ')} (${getWordsByFilter(units).length} từ)`;
+  }
+
+  // -------------------- Semesters --------------------
+  function getUnitsBySemester(semesterId) {
+    return UNITS.filter(u => u.semester === semesterId);
+  }
+
+  function getAvailableSemesters() {
+    return SEMESTERS.filter(s => getUnitsBySemester(s.id).length > 0);
+  }
+
+  function getDefaultSemesterId(savedSemesterId) {
+    const available = getAvailableSemesters().map(s => s.id);
+    if (available.includes(savedSemesterId)) return savedSemesterId;
+    if (savedSemesterId === 'all' && available.length > 1) return 'all';
+    const month = new Date().getMonth() + 1;
+    return (month >= 2 && month <= 8 && available.includes('hk2')) ? 'hk2' : 'hk1';
   }
 
   HCM.DATA = {
     UNITS,
+    SEMESTERS,
     VOCAB,
     EXTRAS,
     MATCH_ITEMS,
     WORD_BANK_SETS,
     STICKERS,
     PHONICS_POOL: ['a', 'b', 'c', 'd', 'e', 'g', 'h', 'i', 'f', 'm', 'p', 't'],
+    normalizeUnits,
+    parseFilterUnits,
     getWordsByFilter,
     getMatchItemsByFilter,
-    getFilterLabel
+    getFilterLabel,
+    getUnitsBySemester,
+    getAvailableSemesters,
+    getDefaultSemesterId
   };
 })();

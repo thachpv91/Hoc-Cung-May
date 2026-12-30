@@ -8,6 +8,10 @@ window.HCM = window.HCM || {};
   const STORAGE_KEY = 'hoc_cung_may_v1';
   const DEFAULT_CHILD_NAME = 'Mây';
   const MAX_NAME_LENGTH = 20;
+  const MAX_GROUP_NAME_LENGTH = 24;
+  const MAX_GROUPS = 20;
+  const LAYOUTS = ['tab', 'classic'];
+  const STUDY_MODES = ['full', 'kid'];
 
   function sanitizeName(raw) {
     if (typeof raw !== 'string') return '';
@@ -30,25 +34,64 @@ window.HCM = window.HCM || {};
       settings: {
         slowSpeech: true,
         muted: false,
-        childName: DEFAULT_CHILD_NAME
-      }
+        childName: DEFAULT_CHILD_NAME,
+        uiLayout: 'tab',
+        studyUiMode: 'full',
+        lastUnit: 1,
+        activeSemester: null
+      },
+      customReviewGroups: []
     };
   }
 
   let state = load();
   applyNameFromUrl();
+  applyLayoutFromUrl();
 
   function load() {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
-      return Object.assign(defaultState(), parsed, {
+      return normalize(Object.assign(defaultState(), parsed, {
         settings: Object.assign(defaultState().settings, (parsed && parsed.settings) || {})
-      });
+      }));
     } catch (_e) {
       return defaultState();
     }
+  }
+
+  function sanitizeGroupName(raw) {
+    if (typeof raw !== 'string') return '';
+    return raw
+      .replace(/[\u0000-\u001f\u007f]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, MAX_GROUP_NAME_LENGTH);
+  }
+
+  function cleanUnits(units) {
+    if (HCM.DATA && HCM.DATA.normalizeUnits) return HCM.DATA.normalizeUnits(units);
+    return [...new Set((Array.isArray(units) ? units : []).map(Number))]
+      .filter(n => Number.isInteger(n) && n > 0)
+      .sort((a, b) => a - b);
+  }
+
+  function normalize(next) {
+    const s = next.settings;
+    if (!LAYOUTS.includes(s.uiLayout)) s.uiLayout = 'tab';
+    if (!STUDY_MODES.includes(s.studyUiMode)) s.studyUiMode = 'full';
+    if (!Number.isInteger(s.lastUnit) || s.lastUnit < 1) s.lastUnit = 1;
+    next.customReviewGroups = (Array.isArray(next.customReviewGroups) ? next.customReviewGroups : [])
+      .map(g => g && {
+        id: String(g.id || ''),
+        name: sanitizeGroupName(g.name),
+        units: cleanUnits(g.units),
+        createdAt: Number(g.createdAt) || 0
+      })
+      .filter(g => g && g.id && g.name && g.units.length)
+      .slice(0, MAX_GROUPS);
+    return next;
   }
 
   function save() {
@@ -70,6 +113,30 @@ window.HCM = window.HCM || {};
     } catch (_e) {}
   }
 
+  function applyLayoutFromUrl() {
+    try {
+      if (!window.location || !window.location.search) return;
+      const ui = new URLSearchParams(window.location.search).get('ui');
+      if (LAYOUTS.includes(ui)) {
+        state.settings.uiLayout = ui;
+        save();
+      }
+    } catch (_e) {}
+  }
+
+  // Bỏ tham số URL đã được thay bằng lựa chọn trong app, để tải lại không ghi đè
+  function dropUrlParams(names) {
+    try {
+      if (window.history && typeof window.history.replaceState === 'function' && window.location.search) {
+        const url = new URL(window.location.href);
+        if (names.some(n => url.searchParams.has(n))) {
+          names.forEach(n => url.searchParams.delete(n));
+          window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+        }
+      }
+    } catch (_e) {}
+  }
+
   function getChildName() {
     return sanitizeName(state.settings && state.settings.childName) || DEFAULT_CHILD_NAME;
   }
@@ -78,16 +145,7 @@ window.HCM = window.HCM || {};
     const next = sanitizeName(rawName) || DEFAULT_CHILD_NAME;
     state.settings.childName = next;
     save();
-    try {
-      if (window.history && typeof window.history.replaceState === 'function' && window.location.search) {
-        const url = new URL(window.location.href);
-        if (url.searchParams.has('ten') || url.searchParams.has('name')) {
-          url.searchParams.delete('ten');
-          url.searchParams.delete('name');
-          window.history.replaceState({}, '', url.pathname + url.search + url.hash);
-        }
-      }
-    } catch (_e) {}
+    dropUrlParams(['ten', 'name']);
     return next;
   }
 
@@ -102,6 +160,7 @@ window.HCM = window.HCM || {};
   function updateSettings(patch) {
     state.settings = Object.assign({}, state.settings, patch);
     save();
+    if (patch && patch.uiLayout) dropUrlParams(['ui']);
     return state.settings;
   }
 
@@ -186,10 +245,47 @@ window.HCM = window.HCM || {};
       .map(([id, s]) => ({ vocab: HCM.DATA.VOCAB[id], right: s.right, wrong: s.wrong }));
   }
 
-  function resetAll() {
+  function getCustomGroups() {
+    return state.customReviewGroups.map(g => Object.assign({}, g, { units: g.units.slice() }));
+  }
+
+  // Trả về null nếu không có Unit hợp lệ hoặc đã đủ số nhóm tối đa
+  function addCustomGroup(name, units) {
+    const list = cleanUnits(units);
+    if (!list.length || state.customReviewGroups.length >= MAX_GROUPS) return null;
+    const now = Date.now();
+    const group = {
+      id: 'cg_' + now,
+      name: sanitizeGroupName(name) || sanitizeGroupName(`Bộ ${list.map(n => `U${n}`).join(' ')}`),
+      units: list,
+      createdAt: now
+    };
+    state.customReviewGroups.push(group);
+    save();
+    return Object.assign({}, group, { units: list.slice() });
+  }
+
+  function removeCustomGroup(id) {
+    state.customReviewGroups = state.customReviewGroups.filter(g => g.id !== id);
+    save();
+  }
+
+  function getUnitProgress(unitNum) {
+    const ids = Object.keys(HCM.DATA.VOCAB).filter(id => HCM.DATA.VOCAB[id].unit === unitNum);
+    const mastered = ids.filter(id => state.wordStats[id] && state.wordStats[id].right >= 1).length;
+    let stars = 0;
+    if (mastered >= 1) stars = 1;
+    if (mastered >= 1 && mastered >= Math.ceil(ids.length / 2)) stars = 2;
+    if (ids.length && mastered === ids.length) stars = 3;
+    return { unitNum, totalWords: ids.length, masteredWords: mastered, stars };
+  }
+
+  function resetAll(options) {
     const keptSettings = Object.assign({}, state.settings);
+    const keptGroups = (options && options.clearCustomGroups) ? [] : state.customReviewGroups;
     state = defaultState();
     state.settings = keptSettings;
+    state.customReviewGroups = keptGroups;
     save();
     return state;
   }
@@ -206,6 +302,10 @@ window.HCM = window.HCM || {};
     completeMode,
     getMasteredWordCount,
     getWeakWords,
+    getCustomGroups,
+    addCustomGroup,
+    removeCustomGroup,
+    getUnitProgress,
     resetAll
   };
 })();

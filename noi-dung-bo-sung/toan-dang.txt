@@ -82,11 +82,11 @@ a: 6 | 9 | *2
 kt: 2
 ! Đếm từ 0 lên, gặp số nào trước thì số đó bé nhất.
 
-? Cần thêm mấy cái thìa để mỗi cái bát có một cái thìa?
-hinh: 🥣*5 + 🥄*3
+? Cần thêm mấy quả chuối để mỗi con khỉ có một quả?
+hinh: 🐵*5 + 🍌*3
 a: 1 | *2 | 3
 kt: 2
-! Ghép mỗi bát với một thìa, đếm số bát còn chưa có thìa.
+! Ghép mỗi con khỉ với một quả chuối, đếm số con khỉ chưa có chuối.
 
 ? Em xếp các số từ bé đến lớn.
 xep: 1 ; 4 ; 7 ; 10
@@ -97,7 +97,7 @@ dien: [7]
 kt: 7
 ! Đếm sáu, bảy, tám. Số đứng giữa 6 và 8 là số cần tìm.
 
-== toan-dang-thutu | Thứ tự số, số liền trước, liền sau | toan | dang | 4 | 2,4,6
+== toan-dang-thutu | Thứ tự số, số liền trước, liền sau | toan | dang | 4 | 2,4
 ? Số nào đứng ngay sau số 3?
 a: 2 | *4 | 5
 kt: 4
@@ -229,7 +229,7 @@ noi: Cái đĩa = Hình tròn ; Viên gạch hoa bốn cạnh bằng nhau = Hìn
 a: *Bánh xe | Quyển vở | *Mặt đồng hồ tròn | Cái ê ke
 ! Đồ vật hình tròn không có góc nhọn nào.
 
-? Em điền số hình có trong tranh.
+? Trong tranh có tất cả mấy hình?
 hinh: [chunhat]*3 + [tron]*2 + [vuong]*4
 dien: [9]
 kt: hinh
@@ -333,7 +333,7 @@ a: *5 - 3 | 8 - 5 | *9 - 7 | *10 - 8 | 6 - 3
 dien: 10 - 4 - 3 = [3]
 ! Tính 10 trừ 4 được 6 trước, rồi lấy 6 trừ 3.
 
-? Phép cộng 3 + 5 = 8. Vậy 8 - 5 bằng mấy?
+? Biết 3 + 5 = 8. Vậy 8 - 5 bằng mấy?
 a: 2 | *3 | 5
 kt: 8 - 5
 ! 8 gồm 3 và 5, bớt 5 đi thì còn 3.
@@ -478,7 +478,7 @@ a: *Khối lập phương | Khối hộp chữ nhật | Hình tròn
 ? Đây là khối gì?
 hinh: [hop]
 a: Khối lập phương | *Khối hộp chữ nhật | Hình tam giác
-! Khối này dài hơn một chiều, có mặt là hình chữ nhật.
+! Khối này dài, có mặt là hình chữ nhật.
 
 ? Con xúc xắc có dạng khối lập phương. Đúng hay sai?
 ds: Đ

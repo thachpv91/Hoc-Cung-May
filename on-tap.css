@@ -1,0 +1,64 @@
+/* Trang ôn tập bổ sung (Toán, Tiếng Việt). Màu, chữ lấy từ styles.css. */
+.ot { max-width: 860px; margin: 0 auto; padding: 16px 16px 48px; font-family: var(--font-body); color: var(--ink); }
+.ot button { font-family: var(--font-display); color: inherit; cursor: pointer; touch-action: manipulation; }
+.ot button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.ot h1 { font: 700 1.7rem/1.2 var(--font-display); margin: 0; }
+.ot h2 { font: 700 1.2rem/1.3 var(--font-display); margin: 28px 0 10px; }
+.ot-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ot-back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-pill); background: var(--card); color: var(--ink); font: 600 1rem var(--font-display); text-decoration: none; box-shadow: var(--shadow-soft); white-space: nowrap; }
+.ot-mon { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ot-mon button { min-height: 56px; border: 3px solid var(--line); border-radius: var(--radius-md); background: var(--card); font-size: 1.2rem; font-weight: 700; }
+.ot-mon button[aria-pressed=true] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+.ot-loc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.ot-loc select { min-height: 44px; max-width: 100%; padding: 0 12px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font: 600 1rem var(--font-body); }
+.ot-ds { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.ot-bo { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 2px solid var(--line); border-radius: var(--radius-md); background: var(--card); text-align: left; }
+.ot-bo:hover { border-color: var(--blue); }
+.ot-bo strong { font-size: 1.08rem; }
+.ot-bo span { color: var(--ink-muted); font: 500 .95rem var(--font-body); }
+.ot-bo .ot-diem { color: var(--green-dark); font-weight: 700; }
+.ot-trong { color: var(--ink-muted); }
+
+.ot-tien { flex: 1; height: 12px; border-radius: 9px; background: var(--blue-soft); overflow: hidden; }
+.ot-tien i { display: block; height: 100%; background: var(--green); transition: width .25s; }
+.ot-the { padding: 22px 20px; border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-soft); }
+.ot-de { font: 600 1.35rem/1.4 var(--font-display); margin: 0 0 14px; }
+.ot-doc { margin: 0 0 16px; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--gold-soft); font-size: 1.3rem; line-height: 1.75; }
+.ot-hinh { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 0 18px; }
+.ot-nhom { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 290px; padding: 10px 12px; border: 2px dashed var(--line); border-radius: var(--radius-sm); font-size: 2.3rem; line-height: 1.2; }
+.ot-nhom svg { width: 46px; height: 46px; }
+.ot-gach { position: relative; opacity: .5; }
+.ot-gach::after { content: ''; position: absolute; left: -2px; right: -2px; top: 48%; height: 4px; border-radius: 2px; background: var(--coral); transform: rotate(-35deg); }
+.ot-chon { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.ot-o { min-height: 60px; padding: 8px 14px; border: 3px solid var(--line); border-radius: var(--radius-sm); background: var(--card-soft); font-size: 1.3rem; font-weight: 600; }
+.ot-o[aria-pressed=true], .ot-o.dang { border-color: var(--blue); background: var(--blue-soft); }
+.ot-o.dung { border-color: var(--green); background: var(--green-soft); }
+.ot-o.sai { border-color: var(--coral); background: var(--coral-soft); }
+.ot-o:disabled { cursor: default; opacity: 1; }
+.ot-o small { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 6px; border-radius: 50%; background: var(--violet); color: #fff; font-size: .95rem; }
+.ot-dong { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.ot-dong > div { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font: 600 1.7rem var(--font-display); }
+.ot-dong .ot-o { min-width: 60px; padding: 4px 8px; font-size: 1.6rem; }
+.ot-phim { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px auto 0; max-width: 420px; }
+.ot-phim button { width: 60px; height: 54px; border: 0; border-radius: var(--radius-sm); background: var(--violet-soft); color: var(--violet-dark); font-size: 1.4rem; font-weight: 700; }
+.ot-noi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; }
+.ot-noi > div { display: grid; gap: 12px; }
+.ot-khay { display: flex; flex-wrap: wrap; gap: 8px; min-height: 76px; margin-bottom: 14px; padding: 8px; border: 3px dashed var(--line); border-radius: var(--radius-sm); }
+.ot-kho { display: flex; flex-wrap: wrap; gap: 8px; min-height: 60px; }
+.ot-loi { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-sm); font-size: 1.1rem; line-height: 1.5; }
+.ot-loi.tot { background: var(--green-soft); }
+.ot-loi.lai { background: var(--gold-soft); }
+.ot-loi.sai { background: var(--coral-soft); }
+.ot-loi p { margin: 4px 0 0; }
+.ot-nut { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+.ot .ot-chinh, .ot .ot-phu { min-height: 54px; padding: 0 28px; border: 0; border-radius: var(--radius-pill); font-size: 1.15rem; font-weight: 700; }
+.ot .ot-chinh { background: var(--green-dark); color: #fff; }
+.ot .ot-chinh:disabled { background: #cbd5e1; color: #475569; cursor: default; }
+.ot .ot-phu { background: var(--blue-soft); color: var(--blue-dark); }
+.ot-kq { text-align: center; }
+.ot-kq b { display: block; font: 800 3.4rem/1.1 var(--font-display); color: var(--green-dark); }
+.ot-xem { margin-top: 14px; }
+@media (max-width: 420px) { .ot-noi { gap: 10px 10px; } .ot-noi .ot-o { font-size: 1.08rem; padding: 6px 8px; } .ot h1 { font-size: 1.35rem; } }
+@media (prefers-reduced-motion: reduce) { .ot-tien i { transition: none; } }
+.ot-hinhnho { display: inline-flex; vertical-align: middle; margin: 0 4px; }
+.ot-hinhnho svg { width: 48px; height: 48px; }

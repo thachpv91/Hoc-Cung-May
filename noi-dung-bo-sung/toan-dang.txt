@@ -1,0 +1,195 @@
+== toan-dang-dem | Đếm và chọn số | toan | dang | 2 | 1,2
+? Có mấy con gà con?
+hinh: 🐥*3
+kt: hinh
+a: 2 | *3 | 4
+! Chỉ vào từng con và đếm: một, hai, ba. Số cuối cùng em đọc là số con gà.
+
+? Có mấy quả cam?
+hinh: 🍊*5
+kt: hinh
+a: *5 | 4 | 6
+! Đếm lần lượt từng quả, không bỏ sót và không đếm hai lần.
+
+? Trong đĩa không có cái bánh nào. Em điền số bánh nhé.
+dien: [0]
+kt: 0
+! Không có cái nào thì ta viết số 0.
+
+? Có 6 bông hoa. Đúng hay sai?
+hinh: 🌷*6
+ds: Đ
+! Đếm được 5 bông rồi đếm tiếp 6, vậy là đúng.
+
+? Nối mỗi nhóm với số của nó.
+noi: 🐟🐟 = 2 ; 🐞🐞🐞🐞 = 4 ; ⭐⭐⭐⭐⭐⭐⭐ = 7
+! Đếm từng nhóm rồi tìm số giống với số em vừa đếm.
+
+? Có mấy quả dâu chưa bị gạch?
+hinh: 🍓*8-2
+kt: hinh
+a: 8 | *6 | 2
+! Chỉ đếm những quả không bị gạch.
+
+? Có tất cả mấy con cá, cả cá ở hai nhóm?
+hinh: 🐠*5 + 🐠*3
+kt: hinh
+a: 7 | *8 | 9
+! Đếm nhóm đầu được 5, rồi đếm tiếp sang nhóm sau: sáu, bảy, tám.
+
+? Em đếm tiếp và điền số còn thiếu.
+dien: 5, 6, [7], 8, [9], 10
+! Đếm thêm từng số một: năm, sáu, bảy, tám, chín, mười.
+
+? Chọn tất cả cách đọc đúng của các số.
+a: *7 đọc là bảy | 9 đọc là sáu | *4 đọc là bốn | 8 đọc là năm
+! Nhìn hình dáng con số rồi đọc to: 7 là bảy, 4 là bốn.
+
+? Em xếp các số từ ít đến nhiều ngón tay giơ lên.
+xep: 1 ; 3 ; 6 ; 9
+! Số nào đếm tới trước thì ít hơn. Giơ ngón tay đếm để kiểm tra.
+
+== toan-dang-sosanh | So sánh: lớn hơn, bé hơn, bằng | toan | dang | 4 | 3,4
+? Bên nào nhiều hơn?
+hinh: 🐰*4 + 🥕*2
+a: *Thỏ | Cà rốt | Bằng nhau
+! Ghép mỗi con thỏ với một củ cà rốt. Thỏ còn thừa nên thỏ nhiều hơn.
+
+? Số bướm bằng số bông hoa. Đúng hay sai?
+hinh: 🦋*3 + 🌼*3
+ds: Đ
+! Ghép mỗi con bướm với một bông hoa, không thừa bên nào là bằng nhau.
+
+? Số nào lớn hơn 5?
+a: 3 | 5 | *8
+kt: 8
+! Khi đếm, số lớn hơn 5 đứng sau số 5.
+
+? Em điền dấu lớn, bé hoặc bằng.
+dau: 2 [<] 6 ; 7 [>] 4
+! Miệng dấu luôn mở về phía số lớn hơn.
+
+? Em điền dấu cho đúng.
+dau: 9 [=] 9 ; 0 [<] 1 ; 10 [>] 8
+! Hai số giống nhau thì bằng nhau. Số đếm sau thì lớn hơn.
+
+? Chọn tất cả số bé hơn 4.
+a: *0 | *2 | 4 | 7 | *3
+! Số bé hơn 4 là số đếm trước số 4. Số 4 không bé hơn chính nó.
+
+? Trong các số 6, 9, 2, số nào bé nhất?
+a: 6 | 9 | *2
+kt: 2
+! Đếm từ 0 lên, gặp số nào trước thì số đó bé nhất.
+
+? Cần thêm mấy cái thìa để mỗi cái bát có một cái thìa?
+hinh: 🥣*5 + 🥄*3
+a: 1 | *2 | 3
+kt: 2
+! Ghép mỗi bát với một thìa, đếm số bát còn chưa có thìa.
+
+? Em xếp các số từ bé đến lớn.
+xep: 1 ; 4 ; 7 ; 10
+! Tìm số bé nhất trước, rồi tìm số bé nhất trong các số còn lại.
+
+? Số nào vừa lớn hơn 6 vừa bé hơn 8?
+dien: [7]
+kt: 7
+! Đếm sáu, bảy, tám. Số đứng giữa 6 và 8 là số cần tìm.
+
+== toan-dang-thutu | Thứ tự số, số liền trước, liền sau | toan | dang | 4 | 2,4,6
+? Số nào đứng ngay sau số 3?
+a: 2 | *4 | 5
+kt: 4
+! Đếm tiếp một bước từ 3: ba, bốn.
+
+? Số nào đứng ngay trước số 6?
+a: *5 | 7 | 4
+kt: 5
+! Đếm lùi một bước từ 6: sáu, năm.
+
+? Em điền số còn thiếu vào dãy.
+dien: 0, 1, [2], 3, [4], 5
+! Đếm to từ 0, đến ô trống thì ghi số em vừa đọc.
+
+? Số liền sau của 8 là 9. Đúng hay sai?
+ds: Đ
+! Liền sau là số đếm ngay tiếp theo: tám, chín.
+
+? Số liền trước của 10 là 8. Đúng hay sai?
+ds: S
+! Đếm lùi một bước từ 10 là 9, không phải 8.
+
+? Nối mỗi ý với số đúng.
+noi: Liền sau số 1 = 2 ; Liền trước số 4 = 3 ; Liền sau số 6 = 7
+! Liền sau thì đếm thêm một, liền trước thì đếm lùi một.
+
+? Em đếm lùi và điền số.
+dien: 9, 8, [7], 6, [5], 4
+! Đếm lùi thì mỗi bước số bé đi một.
+
+? Em xếp các số từ lớn đến bé.
+xep: 8 ; 6 ; 3 ; 0
+! Chọn số lớn nhất trước, rồi đến số lớn nhất còn lại.
+
+? Số nào đứng giữa số 7 và số 9?
+a: 6 | *8 | 10
+kt: 8
+! Đếm bảy, tám, chín. Số ở giữa là tám.
+
+? Số liền sau của một số là 6. Số đó là số mấy?
+a: *5 | 6 | 7
+kt: 5
+! Đi ngược lại: số đứng ngay trước 6 là số cần tìm.
+
+== toan-dang-tachgop | Mấy và mấy: tách và gộp | toan | dang | 6 | 5,6
+? Có 2 quả táo đỏ và 1 quả táo xanh. Tất cả có mấy quả?
+hinh: 🍎*2 + 🍏*1
+kt: hinh
+a: 2 | *3 | 4
+! Gộp hai nhóm lại rồi đếm tất cả.
+
+? Gộp 3 con mèo và 2 con mèo được mấy con?
+hinh: 🐱*3 + 🐱*2
+kt: hinh
+a: 4 | *5 | 6
+! Nhóm đầu có 3 con, đếm tiếp: bốn, năm.
+
+? 4 gồm 1 và mấy?
+hinh: 🟡*1 + 🔵*3
+a: 2 | *3 | 4
+kt: 3
+! Có 4 chấm, che 1 chấm vàng đi rồi đếm số chấm còn lại.
+
+? 5 gồm 2 và 3. Đúng hay sai?
+hinh: 🍬*2 + 🍬*3
+ds: Đ
+! Gộp 2 và 3: đếm tiếp từ 2 thêm ba bước được 5.
+
+? 6 gồm 4 và 1. Đúng hay sai?
+ds: S
+! Gộp 4 và 1 chỉ được 5, chưa đủ 6.
+
+? Có 7 cái bút, trong hộp có 5 cái. Ngoài hộp có mấy cái?
+a: *2 | 3 | 5
+kt: 2
+! 7 gồm 5 và 2. Đếm tiếp từ 5 đến 7 là hai bước.
+
+? Nối hai số gộp lại với kết quả.
+noi: 1 và 1 = 2 ; 3 và 1 = 4 ; 4 và 3 = 7 ; 5 và 4 = 9
+! Nhớ số thứ nhất, đếm tiếp thêm số thứ hai.
+
+? Chọn tất cả cặp số gộp lại được 8.
+a: *5 và 3 | *4 và 4 | 6 và 1 | *7 và 1 | 3 và 4
+! Với mỗi cặp, đếm tiếp từ số lớn xem có đến 8 không.
+
+? Em tách số 9. Cô đã cho một phần, em điền phần còn lại.
+dien: [3]
+doc: 9 gồm 6 và …
+kt: 3
+! Đếm tiếp từ 6 đến 9: bảy, tám, chín là ba bước.
+
+? Gộp mấy với 6 thì được 10?
+a: 3 | *4 | 5
+kt: 4
+! Đếm tiếp từ 6 đến 10, giơ ngón tay xem được mấy bước.

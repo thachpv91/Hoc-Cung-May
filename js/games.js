@@ -43,7 +43,7 @@ window.HCM = window.HCM || {};
     'missing-letter': { title: 'Fill Missing Letter', subtitle: 'Nhìn tranh và điền chữ cái còn thiếu', icon: '🧩' },
     'read-tf':        { title: 'Read & Tick / Cross', subtitle: 'Đọc từ đối chiếu tranh: Đúng ✓ hay Sai ✗', icon: '✅' },
     'word-bank':      { title: 'Look, Read & Complete', subtitle: 'Chọn từ trong khung để hoàn thành câu', icon: '📝' },
-    'mock-exam':      { title: 'Thi Thử Học Kỳ 1', subtitle: 'Đề 16 câu đủ kỹ năng • Chấm thang điểm 10', icon: '🏆' }
+    'mock-exam':      { title: 'Thi Thử', subtitle: 'Đề 16 câu đủ kỹ năng • Chấm thang điểm 10', icon: '🏆' }
   };
 
   function shuffle(arr) {
@@ -120,7 +120,8 @@ window.HCM = window.HCM || {};
   // -------------------- QUESTION BUILDERS --------------------
   function buildListenTickQ(w) {
     const d = getDistractorWord(w);
-    const useSentence = Math.random() < 0.35;
+    // Câu đếm số lượng không đi với tranh chỉ có một đồ vật
+    const useSentence = !w.sentenceImg && Math.random() < 0.35;
     const options = shuffle([w, d]);
     return {
       type: 'listen-tick',
@@ -207,11 +208,11 @@ window.HCM = window.HCM || {};
 
   function buildExamSentenceChoiceQ(w) {
     // Strip word from textbook sentence if possible
-    const cleanWord = w.word;
+    const cleanWord = w.sentenceWord || w.word;
     const re = new RegExp(`\\b${cleanWord}\\b`, 'i');
     let before = 'This is ';
     let after = '.';
-    let imgId = w.id;
+    let imgId = w.sentenceImg || w.id;
     let answer = cleanWord;
 
     if (w.id === 'bill') {
@@ -227,7 +228,7 @@ window.HCM = window.HCM || {};
     }
 
     const d = getDistractorWord(w);
-    const alt = w.id === 'bill' ? (answer === 'Hi' ? 'Bye' : 'Hi') : d.word;
+    const alt = w.id === 'bill' ? (answer === 'Hi' ? 'Bye' : 'Hi') : (w.sentenceWord && d.sentenceWord) || d.word;
     const options = shuffle([answer, alt]);
     return {
       type: 'exam-word-choice',
@@ -245,14 +246,17 @@ window.HCM = window.HCM || {};
   function buildMockExamQuestions(filterId) {
     // 16 questions matching the full Semester 1 paper blueprint
     const words = sampleWords(filterId, 16);
-    return [
+    // Mỗi lần thi xáo thứ tự câu trong từng phần, vẫn giữ phần Nghe trước, Đọc & Viết sau
+    const listening = [
       buildListenTickQ(words[0]),
       buildListenTickQ(words[1]),
       buildListenTickQ(words[2]),
       buildListenCircleQ(words[3]),
       buildListenCircleQ(words[4]),
       buildTFQuestion('listen-tf', words[5]),
-      buildTFQuestion('listen-tf', words[6]),
+      buildTFQuestion('listen-tf', words[6])
+    ];
+    const readingWriting = [
       buildReadCircleQ(words[7]),
       buildReadCircleQ(words[8]),
       buildReadCircleQ(words[9]),
@@ -263,6 +267,7 @@ window.HCM = window.HCM || {};
       buildExamSentenceChoiceQ(words[14]),
       buildExamSentenceChoiceQ(words[15])
     ];
+    return shuffle(listening).concat(shuffle(readingWriting));
   }
 
   // -------------------- QUESTION RENDERERS --------------------
@@ -713,7 +718,8 @@ window.HCM = window.HCM || {};
     const pool = shuffle(HCM.DATA.getMatchItemsByFilter(filterId));
     // Prefer classic worksheet items on Round 1 when viewing all
     let round1Items;
-    if (!filterId || filterId === 'all') {
+    const matchUnits = HCM.DATA.parseFilterUnits(filterId);
+    if (!matchUnits || matchUnits.join(',') === '1,2,3,4,5,6,7,8') {
       const classicIds = ['m_chicken', 'm_chips', 'm_goat', 'm_bell'];
       round1Items = classicIds.map(id => HCM.DATA.MATCH_ITEMS.find(x => x.id === id)).filter(Boolean);
     } else {
@@ -828,7 +834,8 @@ window.HCM = window.HCM || {};
           const matchedItem = items.find(x => x.id === selLeft);
           if (matchedItem) {
             HCM.AUDIO.speak(matchedItem.sentence);
-            if (HCM.DATA.VOCAB[matchedItem.imgId]) HCM.STORAGE.recordWord(matchedItem.imgId, true);
+            const wordId = matchedItem.wordId || matchedItem.imgId;
+          if (HCM.DATA.VOCAB[wordId]) HCM.STORAGE.recordWord(wordId, true);
           }
           HCM.AUDIO.playMatch();
           drawLines();
@@ -918,7 +925,15 @@ window.HCM = window.HCM || {};
     let sets = HCM.DATA.WORD_BANK_SETS.slice();
     // Khi đang lọc theo Unit, thêm một bộ riêng (tối đa 6 câu) lên đầu
     const filterUnits = HCM.DATA.parseFilterUnits(filterId);
-    if (filterUnits && filterUnits.length < HCM.DATA.UNITS.length) {
+    // Chỉ hiện phiếu của học kỳ đang lọc
+    const semesterOf = (num) => (HCM.DATA.UNITS.find(u => u.num === num) || {}).semester;
+    if (filterUnits) {
+      const semesters = new Set(filterUnits.map(semesterOf));
+      sets = sets.filter(s => semesters.has(s.semester || 'hk1'));
+    }
+    const isWholeSemester = !!filterUnits && HCM.DATA.getAvailableSemesters().some(s =>
+      HCM.DATA.getUnitsBySemester(s.id).map(u => u.num).join(',') === filterUnits.join(','));
+    if (filterUnits && !isWholeSemester && filterUnits.length < HCM.DATA.UNITS.length) {
       const allUnitWords = HCM.DATA.getWordsByFilter(filterId);
       const unitWords = allUnitWords.length > 6 ? shuffle(allUnitWords).slice(0, 6) : allUnitWords;
       const customItems = unitWords.map(w => {
@@ -928,6 +943,13 @@ window.HCM = window.HCM || {};
         const re = new RegExp(`\\b${w.word}\\b`, 'i');
         let before = 'This is ';
         let after = '.';
+        if (w.sentenceWord) {
+          const at = w.sentence.indexOf(w.sentenceWord);
+          return {
+            imgId: w.sentenceImg, wordId: w.id, before: w.sentence.slice(0, at),
+            after: w.sentence.slice(at + w.sentenceWord.length), answer: w.sentenceWord, unit: w.unit
+          };
+        }
         if (re.test(w.sentence)) {
           const idx = w.sentence.search(re);
           before = w.sentence.slice(0, idx);
@@ -1083,7 +1105,8 @@ window.HCM = window.HCM || {};
           set.items.forEach((it, idx) => {
             const ok = filled[idx] && filled[idx].word === it.answer;
             if (ok) rightCount += 1;
-            if (HCM.DATA.VOCAB[it.imgId]) HCM.STORAGE.recordWord(it.imgId, ok);
+            const wordId = it.wordId || it.imgId;
+            if (HCM.DATA.VOCAB[wordId]) HCM.STORAGE.recordWord(wordId, ok);
           });
           const stars = Math.max(2, rightCount);
           const res = HCM.STORAGE.completeMode('word-bank', stars);
@@ -1227,6 +1250,7 @@ window.HCM = window.HCM || {};
 
   function fcSentenceBtn(w) {
     return `<button type="button" class="fc-sentence-btn" data-fc-speak="${escapeHtml(w.sentence)}">
+      ${w.sentenceImg ? `<span class="fc-count-art">${HCM.getIllustration(w.sentenceImg)}</span>` : ''}
       🔊 "${escapeHtml(w.sentence)}"
     </button>`;
   }

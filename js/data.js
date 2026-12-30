@@ -1,5 +1,5 @@
 /* =========================================================
-   Học Cùng Mây — Dữ liệu Tiếng Anh 1 Global Success (HK1)
+   Học Cùng Mây — Dữ liệu Tiếng Anh 1 Global Success (HK1 + HK2)
    Bộ sách Kết nối tri thức với cuộc sống • Unit 1 – Unit 8
    ========================================================= */
 
@@ -134,11 +134,138 @@ window.HCM = window.HCM || {};
       soft: '#ffedd5',
       dark: '#c2410c',
       words: ['hair', 'hand', 'head', 'horse']
+    },
+    {
+      id: 'u9',
+      num: 9,
+      icon: '🛒',
+      semester: 'hk2',
+      title: "In the shop",
+      vi: "Ở cửa hàng",
+      letter: 'O',
+      lower: 'o',
+      phonetic: '/ɒ/',
+      pattern: "How many …?",
+      color: '#0ea5e9',
+      soft: '#e0f2fe',
+      dark: '#0369a1',
+      words: ["clock", "lock", "mop", "pot"]
+    },
+    {
+      id: 'u10',
+      num: 10,
+      icon: '🐵',
+      semester: 'hk2',
+      title: "At the zoo",
+      vi: "Ở sở thú",
+      letter: 'M',
+      lower: 'm',
+      phonetic: '/m/',
+      pattern: "That's a …",
+      color: '#10b981',
+      soft: '#d1fae5',
+      dark: '#047857',
+      words: ["mango", "mother", "monkey", "mouse"]
+    },
+    {
+      id: 'u11',
+      num: 11,
+      icon: '🚌',
+      semester: 'hk2',
+      title: "At the bus stop",
+      vi: "Ở trạm xe buýt",
+      letter: 'U',
+      lower: 'u',
+      phonetic: '/ʌ/',
+      pattern: "Look at the …",
+      color: '#a855f7',
+      soft: '#f3e8ff',
+      dark: '#7e22ce',
+      words: ["bus", "truck", "sun", "running"]
+    },
+    {
+      id: 'u12',
+      num: 12,
+      icon: '🍋',
+      semester: 'hk2',
+      title: "At the lake",
+      vi: "Ở bờ hồ",
+      letter: 'L',
+      lower: 'l',
+      phonetic: '/l/',
+      pattern: "Look at …",
+      color: '#eab308',
+      soft: '#fef9c3',
+      dark: '#a16207',
+      words: ["lake", "leaf", "lemons", "lucy"]
+    },
+    {
+      id: 'u13',
+      num: 13,
+      icon: '🍜',
+      semester: 'hk2',
+      title: "In the school canteen",
+      vi: "Ở căng tin trường",
+      letter: 'N',
+      lower: 'n',
+      phonetic: '/n/',
+      pattern: "He's having …",
+      color: '#f43f5e',
+      soft: '#ffe4e6',
+      dark: '#be123c',
+      words: ["bananas", "noodles", "nuts", "nick"]
+    },
+    {
+      id: 'u14',
+      num: 14,
+      icon: '🧸',
+      semester: 'hk2',
+      title: "In the toy shop",
+      vi: "Ở cửa hàng đồ chơi",
+      letter: 'T',
+      lower: 't',
+      phonetic: '/t/',
+      pattern: "I can see a …",
+      color: '#6366f1',
+      soft: '#e0e7ff',
+      dark: '#4338ca',
+      words: ["teddy_bear", "tiger", "top", "turtle"]
+    },
+    {
+      id: 'u15',
+      num: 15,
+      icon: '🏟️',
+      semester: 'hk2',
+      title: "At the football match",
+      vi: "Ở trận bóng đá",
+      letter: 'F',
+      lower: 'f',
+      phonetic: '/f/',
+      pattern: "Point to your …",
+      color: '#14b8a6',
+      soft: '#ccfbf1',
+      dark: '#0f766e',
+      words: ["face", "father", "foot", "football"]
+    },
+    {
+      id: 'u16',
+      num: 16,
+      icon: '🏠',
+      semester: 'hk2',
+      title: "At home",
+      vi: "Ở nhà",
+      letter: 'W',
+      lower: 'w',
+      phonetic: '/w/',
+      pattern: "How many …?",
+      color: '#d946ef',
+      soft: '#fae8ff',
+      dark: '#a21caf',
+      words: ["washing", "water", "window", "wendy"]
     }
   ];
 
-  // Học kỳ. Khi có dữ liệu HK2 (Unit 9–16), thêm UNITS/VOCAB và entry
-  // { id: 'hk2', label: 'Học kỳ 2', shortLabel: 'HK2', unitRange: [9, 16], defaultGroups: [...] }
+  // Học kỳ
   const SEMESTERS = [
     {
       id: 'hk1',
@@ -149,10 +276,20 @@ window.HCM = window.HCM || {};
         { id: 'hk1_first', label: 'Nửa đầu HK1', desc: 'Unit 1 – Unit 4', icon: '📘', color: 'violet', units: [1, 2, 3, 4] },
         { id: 'hk1_second', label: 'Nửa cuối HK1', desc: 'Unit 5 – Unit 8', icon: '📗', color: 'green', units: [5, 6, 7, 8] }
       ]
+    },
+    {
+      id: 'hk2',
+      label: 'Học kỳ 2',
+      shortLabel: 'HK2',
+      unitRange: [9, 16],
+      defaultGroups: [
+        { id: 'hk2_first', label: 'Nửa đầu HK2', desc: 'Unit 9 – Unit 12', icon: '📙', color: 'amber', units: [9, 10, 11, 12] },
+        { id: 'hk2_second', label: 'Nửa cuối HK2', desc: 'Unit 13 – Unit 16', icon: '📕', color: 'pink', units: [13, 14, 15, 16] }
+      ]
     }
   ];
 
-  // 32 Core Vocabulary Words (4 per Unit)
+  // 64 Core Vocabulary Words (4 per Unit)
   const VOCAB = {
     // ---- UNIT 1: B/b ----
     ball: {
@@ -392,6 +529,251 @@ window.HCM = window.HCM || {};
       sentence: "There's a horse.", sentenceVi: 'Có một chú ngựa.',
       confusables: ['hand', 'goat', 'dog'],
       missing: [{ pattern: 'horse', blanks: [0] }, { pattern: 'horse', blanks: [0, 2] }]
+    },
+
+    // ---- UNIT 9: O/o ----
+    clock: {
+      id: 'clock', word: "clock", phrase: "a clock", unit: 9, letter: 'o',
+      ipa: "/klɒk/", vi: "đồng hồ",
+      sentence: "How many clocks? Two.", sentenceVi: "Có mấy cái đồng hồ? Hai cái.",
+      sentenceWord: "clocks", sentenceImg: "clock_x2",
+      confusables: ["lock", "pot", "mop"],
+      missing: [{ pattern: "clock", blanks: [2] }, { pattern: "clock", blanks: [0, 2] }]
+    },
+    lock: {
+      id: 'lock', word: "lock", phrase: "a lock", unit: 9, letter: 'o',
+      ipa: "/lɒk/", vi: "ổ khoá",
+      sentence: "How many locks? Four.", sentenceVi: "Có mấy cái ổ khoá? Bốn cái.",
+      sentenceWord: "locks", sentenceImg: "lock_x4",
+      confusables: ["clock", "pot", "mop"],
+      missing: [{ pattern: "lock", blanks: [1] }, { pattern: "lock", blanks: [0, 1] }]
+    },
+    mop: {
+      id: 'mop', word: "mop", phrase: "a mop", unit: 9, letter: 'o',
+      ipa: "/mɒp/", vi: "cây lau nhà",
+      sentence: "There are three mops.", sentenceVi: "Có ba cây lau nhà.",
+      sentenceWord: "mops", sentenceImg: "mop_x3",
+      confusables: ["pot", "top", "clock"],
+      missing: [{ pattern: "mop", blanks: [1] }, { pattern: "mop", blanks: [0, 1] }]
+    },
+    pot: {
+      id: 'pot', word: "pot", phrase: "a pot", unit: 9, letter: 'o',
+      ipa: "/pɒt/", vi: "cái nồi",
+      sentence: "There are two pots.", sentenceVi: "Có hai cái nồi.",
+      sentenceWord: "pots", sentenceImg: "pot_x2",
+      confusables: ["mop", "top", "lock"],
+      missing: [{ pattern: "pot", blanks: [1] }, { pattern: "pot", blanks: [0, 1] }]
+    },
+
+    // ---- UNIT 10: M/m ----
+    mango: {
+      id: 'mango', word: "mango", phrase: "a mango", unit: 10, letter: 'm',
+      ipa: "/ˈmæŋɡəʊ/", vi: "quả xoài",
+      sentence: "That's a mango.", sentenceVi: "Kia là quả xoài.",
+      confusables: ["monkey", "mouse", "lemons"],
+      missing: [{ pattern: "mango", blanks: [0] }, { pattern: "mango", blanks: [0, 3] }]
+    },
+    mother: {
+      id: 'mother', word: "mother", phrase: "mother", unit: 10, letter: 'm',
+      ipa: "/ˈmʌðə(r)/", vi: "mẹ",
+      sentence: "That's my mother.", sentenceVi: "Kia là mẹ của tớ.",
+      confusables: ["father", "monkey", "mouse"],
+      missing: [{ pattern: "mother", blanks: [0] }, { pattern: "mother", blanks: [0, 1] }]
+    },
+    monkey: {
+      id: 'monkey', word: "monkey", phrase: "a monkey", unit: 10, letter: 'm',
+      ipa: "/ˈmʌŋki/", vi: "con khỉ",
+      sentence: "That's a monkey.", sentenceVi: "Kia là con khỉ.",
+      confusables: ["mouse", "mango", "tiger"],
+      missing: [{ pattern: "monkey", blanks: [0] }, { pattern: "monkey", blanks: [0, 4] }]
+    },
+    mouse: {
+      id: 'mouse', word: "mouse", phrase: "a mouse", unit: 10, letter: 'm',
+      ipa: "/maʊs/", vi: "con chuột",
+      sentence: "That's a mouse.", sentenceVi: "Kia là con chuột.",
+      confusables: ["monkey", "horse", "mango"],
+      missing: [{ pattern: "mouse", blanks: [0] }, { pattern: "mouse", blanks: [0, 3] }]
+    },
+
+    // ---- UNIT 11: U/u ----
+    bus: {
+      id: 'bus', word: "bus", phrase: "a bus", unit: 11, letter: 'u',
+      ipa: "/bʌs/", vi: "xe buýt",
+      sentence: "Look at the bus.", sentenceVi: "Nhìn chiếc xe buýt kìa.",
+      confusables: ["truck", "car", "sun"],
+      missing: [{ pattern: "bus", blanks: [1] }, { pattern: "bus", blanks: [0, 1] }]
+    },
+    truck: {
+      id: 'truck', word: "truck", phrase: "a truck", unit: 11, letter: 'u',
+      ipa: "/trʌk/", vi: "xe tải",
+      sentence: "Look at the truck.", sentenceVi: "Nhìn chiếc xe tải kìa.",
+      confusables: ["bus", "car", "duck"],
+      missing: [{ pattern: "truck", blanks: [2] }, { pattern: "truck", blanks: [0, 2] }]
+    },
+    sun: {
+      id: 'sun', word: "sun", phrase: "the sun", unit: 11, letter: 'u',
+      ipa: "/sʌn/", vi: "mặt trời",
+      sentence: "Look at the sun.", sentenceVi: "Nhìn mặt trời kìa.",
+      confusables: ["bus", "nuts", "top"],
+      missing: [{ pattern: "sun", blanks: [1] }, { pattern: "sun", blanks: [0, 1] }]
+    },
+    running: {
+      id: 'running', word: "running", phrase: "running", unit: 11, letter: 'u',
+      ipa: "/ˈrʌnɪŋ/", vi: "đang chạy",
+      sentence: "He's running.", sentenceVi: "Bạn ấy đang chạy.",
+      confusables: ["washing", "sun", "truck"],
+      missing: [{ pattern: "running", blanks: [1] }, { pattern: "running", blanks: [0, 1] }]
+    },
+
+    // ---- UNIT 12: L/l ----
+    lake: {
+      id: 'lake', word: "lake", phrase: "a lake", unit: 12, letter: 'l',
+      ipa: "/leɪk/", vi: "cái hồ",
+      sentence: "Look at the lake.", sentenceVi: "Nhìn cái hồ kìa.",
+      confusables: ["leaf", "cake", "lemons"],
+      missing: [{ pattern: "lake", blanks: [0] }, { pattern: "lake", blanks: [0, 1] }]
+    },
+    leaf: {
+      id: 'leaf', word: "leaf", phrase: "a leaf", unit: 12, letter: 'l',
+      ipa: "/liːf/", vi: "chiếc lá",
+      sentence: "Look at the leaf.", sentenceVi: "Nhìn chiếc lá kìa.",
+      confusables: ["lake", "lemons", "face"],
+      missing: [{ pattern: "leaf", blanks: [0] }, { pattern: "leaf", blanks: [0, 3] }]
+    },
+    lemons: {
+      id: 'lemons', word: "lemons", phrase: "lemons", unit: 12, letter: 'l',
+      ipa: "/ˈlemənz/", vi: "những quả chanh",
+      sentence: "Look at the lemons.", sentenceVi: "Nhìn mấy quả chanh kìa.",
+      confusables: ["mango", "bananas", "leaf"],
+      missing: [{ pattern: "lemons", blanks: [0] }, { pattern: "lemons", blanks: [0, 3] }]
+    },
+    lucy: {
+      id: 'lucy', word: "Lucy", phrase: "Lucy", unit: 12, letter: 'l',
+      ipa: "/ˈluːsi/", vi: "bạn Lucy",
+      sentence: "Look at Lucy.", sentenceVi: "Nhìn bạn Lucy kìa.",
+      confusables: ["lake", "leaf", "lemons"],
+      missing: [{ pattern: "Lucy", blanks: [0] }, { pattern: "Lucy", blanks: [0, 1] }]
+    },
+
+    // ---- UNIT 13: N/n ----
+    bananas: {
+      id: 'bananas', word: "bananas", phrase: "bananas", unit: 13, letter: 'n',
+      ipa: "/bəˈnɑːnəz/", vi: "những quả chuối",
+      sentence: "He's having bananas.", sentenceVi: "Bạn ấy đang ăn chuối.",
+      confusables: ["noodles", "nuts", "lemons"],
+      missing: [{ pattern: "bananas", blanks: [2] }, { pattern: "bananas", blanks: [0, 2] }]
+    },
+    noodles: {
+      id: 'noodles', word: "noodles", phrase: "noodles", unit: 13, letter: 'n',
+      ipa: "/ˈnuːdlz/", vi: "mì sợi",
+      sentence: "She's having noodles.", sentenceVi: "Bạn ấy đang ăn mì.",
+      confusables: ["nuts", "bananas", "chips"],
+      missing: [{ pattern: "noodles", blanks: [0] }, { pattern: "noodles", blanks: [0, 3] }]
+    },
+    nuts: {
+      id: 'nuts', word: "nuts", phrase: "nuts", unit: 13, letter: 'n',
+      ipa: "/nʌts/", vi: "các loại hạt",
+      sentence: "He's having nuts.", sentenceVi: "Bạn ấy đang ăn hạt.",
+      confusables: ["noodles", "bananas", "sun"],
+      missing: [{ pattern: "nuts", blanks: [0] }, { pattern: "nuts", blanks: [0, 1] }]
+    },
+    nick: {
+      id: 'nick', word: "Nick", phrase: "Nick", unit: 13, letter: 'n',
+      ipa: "/nɪk/", vi: "bạn Nick",
+      sentence: "This is Nick.", sentenceVi: "Đây là bạn Nick.",
+      confusables: ["nuts", "noodles", "mouse"],
+      missing: [{ pattern: "Nick", blanks: [0] }, { pattern: "Nick", blanks: [0, 1] }]
+    },
+
+    // ---- UNIT 14: T/t ----
+    teddy_bear: {
+      id: 'teddy_bear', word: "teddy bear", phrase: "a teddy bear", unit: 14, letter: 't',
+      ipa: "/ˈtedi beə(r)/", vi: "gấu bông",
+      sentence: "I can see a teddy bear.", sentenceVi: "Tớ thấy một chú gấu bông.",
+      confusables: ["tiger", "turtle", "top"],
+      missing: [{ pattern: "teddy bear", blanks: [0] }, { pattern: "teddy bear", blanks: [0, 6] }]
+    },
+    tiger: {
+      id: 'tiger', word: "tiger", phrase: "a tiger", unit: 14, letter: 't',
+      ipa: "/ˈtaɪɡə(r)/", vi: "con hổ",
+      sentence: "I can see a tiger.", sentenceVi: "Tớ thấy một con hổ.",
+      confusables: ["turtle", "teddy_bear", "monkey"],
+      missing: [{ pattern: "tiger", blanks: [0] }, { pattern: "tiger", blanks: [0, 2] }]
+    },
+    top: {
+      id: 'top', word: "top", phrase: "a top", unit: 14, letter: 't',
+      ipa: "/tɒp/", vi: "con quay",
+      sentence: "I can see a top.", sentenceVi: "Tớ thấy một con quay.",
+      confusables: ["mop", "pot", "turtle"],
+      missing: [{ pattern: "top", blanks: [0] }, { pattern: "top", blanks: [0, 2] }]
+    },
+    turtle: {
+      id: 'turtle', word: "turtle", phrase: "a turtle", unit: 14, letter: 't',
+      ipa: "/ˈtɜːtl/", vi: "con rùa",
+      sentence: "I can see a turtle.", sentenceVi: "Tớ thấy một con rùa.",
+      confusables: ["tiger", "top", "duck"],
+      missing: [{ pattern: "turtle", blanks: [0] }, { pattern: "turtle", blanks: [0, 3] }]
+    },
+
+    // ---- UNIT 15: F/f ----
+    face: {
+      id: 'face', word: "face", phrase: "face", unit: 15, letter: 'f',
+      ipa: "/feɪs/", vi: "khuôn mặt",
+      sentence: "Point to your face.", sentenceVi: "Hãy chỉ vào mặt của con.",
+      confusables: ["foot", "head", "leaf"],
+      missing: [{ pattern: "face", blanks: [0] }, { pattern: "face", blanks: [0, 1] }]
+    },
+    father: {
+      id: 'father', word: "father", phrase: "father", unit: 15, letter: 'f',
+      ipa: "/ˈfɑːðə(r)/", vi: "bố",
+      sentence: "That's my father.", sentenceVi: "Kia là bố của tớ.",
+      confusables: ["mother", "face", "foot"],
+      missing: [{ pattern: "father", blanks: [0] }, { pattern: "father", blanks: [0, 1] }]
+    },
+    foot: {
+      id: 'foot', word: "foot", phrase: "a foot", unit: 15, letter: 'f',
+      ipa: "/fʊt/", vi: "bàn chân",
+      sentence: "Point to your foot.", sentenceVi: "Hãy chỉ vào bàn chân của con.",
+      confusables: ["football", "hand", "face"],
+      missing: [{ pattern: "foot", blanks: [0] }, { pattern: "foot", blanks: [0, 3] }]
+    },
+    football: {
+      id: 'football', word: "football", phrase: "a football", unit: 15, letter: 'f',
+      ipa: "/ˈfʊtbɔːl/", vi: "quả bóng đá",
+      sentence: "It's a football.", sentenceVi: "Đó là quả bóng đá.",
+      confusables: ["foot", "top", "father"],
+      missing: [{ pattern: "football", blanks: [0] }, { pattern: "football", blanks: [0, 4] }]
+    },
+
+    // ---- UNIT 16: W/w ----
+    washing: {
+      id: 'washing', word: "washing", phrase: "washing", unit: 16, letter: 'w',
+      ipa: "/ˈwɒʃɪŋ/", vi: "đang giặt rửa",
+      sentence: "She's washing.", sentenceVi: "Bạn ấy đang giặt giũ.",
+      confusables: ["water", "window", "running"],
+      missing: [{ pattern: "washing", blanks: [0] }, { pattern: "washing", blanks: [0, 1] }]
+    },
+    water: {
+      id: 'water', word: "water", phrase: "water", unit: 16, letter: 'w',
+      ipa: "/ˈwɔːtə(r)/", vi: "nước",
+      sentence: "I can see water.", sentenceVi: "Tớ thấy nước.",
+      confusables: ["window", "milk", "washing"],
+      missing: [{ pattern: "water", blanks: [0] }, { pattern: "water", blanks: [0, 1] }]
+    },
+    window: {
+      id: 'window', word: "window", phrase: "a window", unit: 16, letter: 'w',
+      ipa: "/ˈwɪndəʊ/", vi: "cửa sổ",
+      sentence: "How many windows? Six.", sentenceVi: "Có mấy cái cửa sổ? Sáu cái.",
+      sentenceWord: "windows", sentenceImg: "window_x6",
+      confusables: ["clock", "lock", "pot"],
+      missing: [{ pattern: "window", blanks: [0] }, { pattern: "window", blanks: [0, 1] }]
+    },
+    wendy: {
+      id: 'wendy', word: "Wendy", phrase: "Wendy", unit: 16, letter: 'w',
+      ipa: "/ˈwendi/", vi: "bạn Wendy",
+      sentence: "This is Wendy.", sentenceVi: "Đây là bạn Wendy.",
+      confusables: ["water", "window", "washing"],
+      missing: [{ pattern: "Wendy", blanks: [0] }, { pattern: "Wendy", blanks: [0, 1] }]
     }
   };
 
@@ -451,10 +833,42 @@ window.HCM = window.HCM || {};
     { id: 'm_girl', imgId: 'girl', sentence: "There's a girl.", unit: 7 },
     { id: 'm_hair', imgId: 'hair', sentence: 'Touch your hair.', unit: 8 },
     { id: 'm_hand', imgId: 'hand', sentence: 'Touch your hand.', unit: 8 },
-    { id: 'm_head', imgId: 'head', sentence: 'Touch your head.', unit: 8 }
+    { id: 'm_head', imgId: 'head', sentence: 'Touch your head.', unit: 8 },
+    { id: 'm_clock', imgId: 'clock_x2', wordId: 'clock', sentence: "How many clocks? Two.", unit: 9 },
+    { id: 'm_lock', imgId: 'lock_x4', wordId: 'lock', sentence: "How many locks? Four.", unit: 9 },
+    { id: 'm_mop', imgId: 'mop_x3', wordId: 'mop', sentence: "There are three mops.", unit: 9 },
+    { id: 'm_pot', imgId: 'pot_x2', wordId: 'pot', sentence: "There are two pots.", unit: 9 },
+    { id: 'm_mango', imgId: 'mango', sentence: "That's a mango.", unit: 10 },
+    { id: 'm_mother', imgId: 'mother', sentence: "That's my mother.", unit: 10 },
+    { id: 'm_monkey', imgId: 'monkey', sentence: "That's a monkey.", unit: 10 },
+    { id: 'm_mouse', imgId: 'mouse', sentence: "That's a mouse.", unit: 10 },
+    { id: 'm_bus', imgId: 'bus', sentence: "Look at the bus.", unit: 11 },
+    { id: 'm_truck', imgId: 'truck', sentence: "Look at the truck.", unit: 11 },
+    { id: 'm_sun', imgId: 'sun', sentence: "Look at the sun.", unit: 11 },
+    { id: 'm_running', imgId: 'running', sentence: "He's running.", unit: 11 },
+    { id: 'm_lake', imgId: 'lake', sentence: "Look at the lake.", unit: 12 },
+    { id: 'm_leaf', imgId: 'leaf', sentence: "Look at the leaf.", unit: 12 },
+    { id: 'm_lemons', imgId: 'lemons', sentence: "Look at the lemons.", unit: 12 },
+    { id: 'm_lucy', imgId: 'lucy', sentence: "Look at Lucy.", unit: 12 },
+    { id: 'm_bananas', imgId: 'bananas', sentence: "He's having bananas.", unit: 13 },
+    { id: 'm_noodles', imgId: 'noodles', sentence: "She's having noodles.", unit: 13 },
+    { id: 'm_nuts', imgId: 'nuts', sentence: "He's having nuts.", unit: 13 },
+    { id: 'm_nick', imgId: 'nick', sentence: "This is Nick.", unit: 13 },
+    { id: 'm_teddy_bear', imgId: 'teddy_bear', sentence: "I can see a teddy bear.", unit: 14 },
+    { id: 'm_tiger', imgId: 'tiger', sentence: "I can see a tiger.", unit: 14 },
+    { id: 'm_top', imgId: 'top', sentence: "I can see a top.", unit: 14 },
+    { id: 'm_turtle', imgId: 'turtle', sentence: "I can see a turtle.", unit: 14 },
+    { id: 'm_face', imgId: 'face', sentence: "Point to your face.", unit: 15 },
+    { id: 'm_father', imgId: 'father', sentence: "That's my father.", unit: 15 },
+    { id: 'm_foot', imgId: 'foot', sentence: "Point to your foot.", unit: 15 },
+    { id: 'm_football', imgId: 'football', sentence: "It's a football.", unit: 15 },
+    { id: 'm_washing', imgId: 'washing', sentence: "She's washing.", unit: 16 },
+    { id: 'm_water', imgId: 'water', sentence: "I can see water.", unit: 16 },
+    { id: 'm_window', imgId: 'window_x6', wordId: 'window', sentence: "How many windows? Six.", unit: 16 },
+    { id: 'm_wendy', imgId: 'wendy', sentence: "This is Wendy.", unit: 16 }
   ];
 
-  // 5 Curated Word Bank Sets (Set 1 mirrors Photo 4 exactly!)
+  // Bộ Word Bank: wb1–wb5 cho HK1 (bộ 1 giống phiếu mẫu), wb6–wb9 cho HK2
   const WORD_BANK_SETS = [
     {
       id: 'wb1',
@@ -520,6 +934,62 @@ window.HCM = window.HCM || {};
         { imgId: 'head', before: 'Touch your ', after: '.', answer: 'head', unit: 8 },
         { imgId: 'horse', before: "There's a ", after: '.', answer: 'horse', unit: 8 }
       ]
+    },
+    {
+      id: 'wb6',
+      semester: 'hk2',
+      name: 'Bộ 6 (Unit 9–10)',
+      words: ["mango", "clocks", "monkey", "locks", "mouse", "pots"],
+      items: [
+        { imgId: 'clock_x2', wordId: 'clock', before: "How many ", after: "? Two.", answer: "clocks", unit: 9 },
+        { imgId: 'lock_x4', wordId: 'lock', before: "How many ", after: "? Four.", answer: "locks", unit: 9 },
+        { imgId: 'pot_x2', wordId: 'pot', before: "There are two ", after: ".", answer: "pots", unit: 9 },
+        { imgId: 'mango', before: "That's a ", after: ".", answer: "mango", unit: 10 },
+        { imgId: 'monkey', before: "That's a ", after: ".", answer: "monkey", unit: 10 },
+        { imgId: 'mouse', before: "That's a ", after: ".", answer: "mouse", unit: 10 }
+      ]
+    },
+    {
+      id: 'wb7',
+      semester: 'hk2',
+      name: 'Bộ 7 (Unit 11–12)',
+      words: ["lake", "bus", "leaf", "truck", "lemons", "sun"],
+      items: [
+        { imgId: 'bus', before: "Look at the ", after: ".", answer: "bus", unit: 11 },
+        { imgId: 'truck', before: "Look at the ", after: ".", answer: "truck", unit: 11 },
+        { imgId: 'sun', before: "Look at the ", after: ".", answer: "sun", unit: 11 },
+        { imgId: 'lake', before: "Look at the ", after: ".", answer: "lake", unit: 12 },
+        { imgId: 'leaf', before: "Look at the ", after: ".", answer: "leaf", unit: 12 },
+        { imgId: 'lemons', before: "Look at the ", after: ".", answer: "lemons", unit: 12 }
+      ]
+    },
+    {
+      id: 'wb8',
+      semester: 'hk2',
+      name: 'Bộ 8 (Unit 13–14)',
+      words: ["tiger", "bananas", "top", "noodles", "turtle", "nuts"],
+      items: [
+        { imgId: 'bananas', before: "He's having ", after: ".", answer: "bananas", unit: 13 },
+        { imgId: 'noodles', before: "She's having ", after: ".", answer: "noodles", unit: 13 },
+        { imgId: 'nuts', before: "He's having ", after: ".", answer: "nuts", unit: 13 },
+        { imgId: 'tiger', before: "I can see a ", after: ".", answer: "tiger", unit: 14 },
+        { imgId: 'top', before: "I can see a ", after: ".", answer: "top", unit: 14 },
+        { imgId: 'turtle', before: "I can see a ", after: ".", answer: "turtle", unit: 14 }
+      ]
+    },
+    {
+      id: 'wb9',
+      semester: 'hk2',
+      name: 'Bộ 9 (Unit 15–16)',
+      words: ["football", "face", "water", "father", "windows", "foot"],
+      items: [
+        { imgId: 'face', before: "Point to your ", after: ".", answer: "face", unit: 15 },
+        { imgId: 'father', before: "That's my ", after: ".", answer: "father", unit: 15 },
+        { imgId: 'foot', before: "Point to your ", after: ".", answer: "foot", unit: 15 },
+        { imgId: 'football', before: "It's a ", after: ".", answer: "football", unit: 15 },
+        { imgId: 'water', before: "I can see ", after: ".", answer: "water", unit: 16 },
+        { imgId: 'window_x6', wordId: 'window', before: "How many ", after: "? Six.", answer: "windows", unit: 16 }
+      ]
     }
   ];
 
@@ -536,7 +1006,7 @@ window.HCM = window.HCM || {};
     { id: 'spelling_star', name: 'Phù Thủy Chữ Cái', desc: 'Hoàn thành Fill Missing Letter', color: '#f43f5e', icon: 'sparkle' },
     { id: 'word_bank_wiz', name: 'Bút Chì Thông Thái', desc: 'Hoàn thành Look, Read & Complete', color: '#2563eb', icon: 'pencil' },
     { id: 'all_modes', name: 'Nhà Thám Hiểm', desc: 'Thử đủ cả 8 trò chơi ôn tập', color: '#10b981', icon: 'rocket' },
-    { id: 'exam_champ', name: 'Quán Quân HK1', desc: 'Đạt từ 9.0 trở lên bài Thi Thử', color: '#f97316', icon: 'trophy' }
+    { id: 'exam_champ', name: 'Quán Quân Thi Thử', desc: 'Đạt từ 9.0 trở lên bài Thi Thử', color: '#f97316', icon: 'trophy' }
   ];
 
   // -------------------- Unit filters --------------------
@@ -554,6 +1024,7 @@ window.HCM = window.HCM || {};
     if (Array.isArray(filterSpec)) raw = filterSpec;
     else if (filterSpec === 'r1') raw = [1, 2, 3, 4];
     else if (filterSpec === 'r2') raw = [5, 6, 7, 8];
+    else if (SEMESTERS.some(x => x.id === filterSpec)) raw = getUnitsBySemester(filterSpec).map(u => u.num);
     else if (typeof filterSpec === 'string') {
       if (filterSpec.startsWith('units:')) raw = filterSpec.slice(6).split(',');
       else if (/^u\d+$/.test(filterSpec)) raw = [filterSpec.slice(1)];
@@ -628,7 +1099,7 @@ window.HCM = window.HCM || {};
     MATCH_ITEMS,
     WORD_BANK_SETS,
     STICKERS,
-    PHONICS_POOL: ['a', 'b', 'c', 'd', 'e', 'g', 'h', 'i', 'f', 'm', 'p', 't'],
+    PHONICS_POOL: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'l', 'm', 'n', 'o', 'p', 't', 'u', 'w'],
     normalizeUnits,
     parseFilterUnits,
     getWordsByFilter,

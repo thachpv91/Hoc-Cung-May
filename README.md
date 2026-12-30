@@ -1,9 +1,9 @@
-# Học Cùng Mây ☁️ — Game Ôn Thi Tiếng Anh Lớp 1 (HK1)
+# Học Cùng Mây ☁️ — Game Ôn Thi Tiếng Anh Lớp 1
 
-Web game HTML5 ôn tập **Tiếng Anh 1 – Global Success (Kết nối tri thức với cuộc sống)** từ **Unit 1 đến Unit 8** dành cho bé Mây, mô phỏng đầy đủ các dạng bài kiểm tra Học kỳ 1.
+Web game HTML5 ôn tập **Tiếng Anh 1 – Global Success (Kết nối tri thức với cuộc sống)** từ **Unit 1 đến Unit 16** (HK1 + HK2) dành cho bé Mây, mô phỏng đầy đủ các dạng bài kiểm tra học kỳ.
 
 ## Nội dung & Trò chơi
-- **Flashcards (Unit 1–8):** 32 từ vựng cốt lõi + mẫu câu + phát âm tiếng Anh (chậm/vừa) + nổi bật chữ cái Phonics.
+- **Flashcards (Unit 1–16):** 64 từ vựng cốt lõi + mẫu câu + phát âm tiếng Anh (chậm/vừa) + nổi bật chữ cái Phonics.
 - **Kỹ năng Nghe (Listening):**
   1. **Listen & Tick** (Nghe và chọn tranh A/B)
   2. **Listen & Circle** (Nghe và khoanh chữ cái trọng tâm)
@@ -13,8 +13,8 @@ Web game HTML5 ôn tập **Tiếng Anh 1 – Global Success (Kết nối tri th�
   2. **Read & Match** (Đọc câu mẫu và nối dây màu với tranh)
   3. **Fill the Missing Letter** (Điền chữ cái còn thiếu: `_pple`, `_ook`, `f_sh`, `ch_ck_n`, `_ar_en`…)
   4. **Read & Tick or Cross** (Đọc từ và đối chiếu tranh ✓ / ✗)
-  5. **Look, Read & Complete** (Điền từ trong khung Word Bank — gồm 5 bộ phiếu)
-- **Thi Thử Học Kỳ 1 (16 câu):** Chấm thang điểm 10, cấp giấy khen ảo cho bé và **Báo cáo cho Bố Mẹ** liệt kê các câu cần ôn lại.
+  5. **Look, Read & Complete** (Điền từ trong khung Word Bank — gồm 9 bộ phiếu)
+- **Thi Thử Học Kỳ 1 / Học Kỳ 2 (16 câu):** Chấm thang điểm 10, cấp giấy khen ảo cho bé và **Báo cáo cho Bố Mẹ** liệt kê các câu cần ôn lại.
 - **Sổ Sticker (12 huy hiệu)** lưu tiến trình trên trình duyệt (`localStorage`).
 
 ## Giao diện

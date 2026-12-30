@@ -18,7 +18,7 @@ window.HCM = window.HCM || {};
     { mode: 'read-match', kid: 'Nối tranh', title: 'Read & Match', tag: 'Dạng 2', desc: 'Đọc câu mẫu và nối đường màu với đúng tranh.', count: '2 vòng • 8 cặp', accent: 'accent-amber' },
     { mode: 'missing-letter', kid: 'Điền chữ', title: 'Fill Missing Letter', tag: 'Dạng 3', desc: 'Chạm thẻ điền chữ cái còn thiếu vào từ.', count: '8 câu', accent: 'accent-coral' },
     { mode: 'read-tf', kid: 'Đọc Đ/S', title: 'Read & Tick / Cross', tag: 'Dạng 4', desc: 'Nhìn tranh và từ: chọn ✓ Đúng hay ✗ Sai.', count: '8 câu', accent: 'accent-green' },
-    { mode: 'word-bank', kid: 'Điền câu', title: 'Look, Read & Complete', tag: 'Dạng 5', desc: 'Chọn từ trong khung điền vào câu theo tranh.', count: '5 bộ phiếu', accent: 'accent-blue' }
+    { mode: 'word-bank', kid: 'Điền câu', title: 'Look, Read & Complete', tag: 'Dạng 5', desc: 'Chọn từ trong khung điền vào câu theo tranh.', count: 'Phiếu điền từ', accent: 'accent-blue' }
   ];
 
   let classicFilter = 'all'; // bộ lọc của giao diện cổ điển
@@ -446,7 +446,7 @@ window.HCM = window.HCM || {};
   function refreshHomeStats() {
     const st = HCM.STORAGE.getState();
     const mastered = HCM.STORAGE.getMasteredWordCount();
-    els.heroWordsMastered.textContent = `📚 ${mastered}/32 từ đã quen`;
+    els.heroWordsMastered.textContent = `📚 ${mastered}/${Object.keys(HCM.DATA.VOCAB).length} từ đã quen`;
     els.heroGamesPlayed.textContent = `🎮 ${st.gamesPlayed} lượt chơi`;
 
     document.querySelectorAll('[data-done-badge]').forEach(el => {
@@ -458,7 +458,10 @@ window.HCM = window.HCM || {};
 
   function renderFilterPills(container, current, onSelect) {
     const pills = [
-      { id: 'all', label: 'Tất cả U1–8', color: '#0284c7' },
+      { id: 'all', label: 'Cả năm', color: '#0284c7' },
+      ...HCM.DATA.getAvailableSemesters().map(s => ({
+        id: s.id, label: `${s.label} (U${s.unitRange[0]}–${s.unitRange[1]})`, color: '#0369a1'
+      })),
       ...HCM.DATA.UNITS.map(u => ({ id: u.id, label: `U${u.num} (${u.letter})`, color: u.color })),
       { id: 'r1', label: 'Nửa đầu HK1 (U1–4)', color: '#7c3aed' },
       { id: 'r2', label: 'Nửa cuối HK1 (U5–8)', color: '#10b981' }
@@ -735,7 +738,11 @@ window.HCM = window.HCM || {};
   const gameUI = {
     get stage() { return els.gameStage; },
     setHeader(modeId, meta) {
-      const title = modeId === 'mock-exam' && !fullSemester(gameFilter) ? 'Bài Thi Ôn Tập' : meta.title;
+      let title = meta.title;
+      if (modeId === 'mock-exam') {
+        const semester = fullSemester(gameFilter);
+        title = semester ? `Thi Thử ${semester.label}` : 'Bài Thi Ôn Tập';
+      }
       els.gameTitle.textContent = `${meta.icon} ${title}`;
       els.gameSubtitle.textContent = `${meta.subtitle} • ${HCM.DATA.getFilterLabel(gameFilter)}`;
     },
@@ -1026,6 +1033,9 @@ window.HCM = window.HCM || {};
     els.gameMascot.innerHTML = HCM.getMascot('idle');
 
     studyUnits = [lastUnitObj().num];
+    // Giao diện cổ điển mặc định lọc theo học kỳ hiện tại
+    classicFilter = examSemesterId();
+    els.activeFilterHint.textContent = `Đang chọn: ${HCM.DATA.getFilterLabel(classicFilter)}`;
     builderUnits = [lastUnitObj().num];
 
     refreshHeader();

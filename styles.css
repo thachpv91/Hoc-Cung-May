@@ -2657,3 +2657,11 @@ button.sticker-card { font-family: var(--font-body); color: var(--ink); }
   .svg-dash-line, .svg-dash-line-2 { stroke-dashoffset: 0; }
   .sticker-card.unlocked::after { display: none; }
 }
+
+/* Hình đếm số lượng trên thẻ từ */
+.fc-count-art svg {
+  display: block;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 4px;
+}

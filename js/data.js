@@ -993,22 +993,6 @@ window.HCM = window.HCM || {};
     }
   ];
 
-  // 12 Unlockable Stickers
-  const STICKERS = [
-    { id: 'first_play', name: 'Bước Đầu Tiên', desc: 'Hoàn thành 1 lượt chơi đầu tiên', color: '#38bdf8', icon: 'cloud' },
-    { id: 'stars_10', name: 'Sao Nhỏ Chăm Chỉ', desc: 'Tích lũy được 10 ngôi sao', color: '#fbbf24', icon: 'star' },
-    { id: 'stars_30', name: 'Mây Tỏa Sáng', desc: 'Tích lũy được 30 ngôi sao', color: '#f59e0b', icon: 'sun' },
-    { id: 'stars_60', name: 'Cầu Vồng Rực Rỡ', desc: 'Tích lũy được 60 ngôi sao', color: '#ec4899', icon: 'rainbow' },
-    { id: 'stars_100', name: 'Công Chúa Ngôi Sao', desc: 'Tích lũy được 100 ngôi sao', color: '#8b5cf6', icon: 'crown' },
-    { id: 'listen_pro', name: 'Tai Thính Siêu Phàm', desc: 'Hoàn thành đủ 3 game Nghe', color: '#06b6d4', icon: 'headphones' },
-    { id: 'circle_star', name: 'Thánh Khoanh Tròn', desc: 'Hoàn thành Look, Read & Circle', color: '#db2777', icon: 'target' },
-    { id: 'match_master', name: 'Bậc Thầy Nối Dây', desc: 'Hoàn thành Read & Match', color: '#eab308', icon: 'heart' },
-    { id: 'spelling_star', name: 'Phù Thủy Chữ Cái', desc: 'Hoàn thành Fill Missing Letter', color: '#f43f5e', icon: 'sparkle' },
-    { id: 'word_bank_wiz', name: 'Bút Chì Thông Thái', desc: 'Hoàn thành Look, Read & Complete', color: '#2563eb', icon: 'pencil' },
-    { id: 'all_modes', name: 'Nhà Thám Hiểm', desc: 'Thử đủ cả 8 trò chơi ôn tập', color: '#10b981', icon: 'rocket' },
-    { id: 'exam_champ', name: 'Quán Quân Thi Thử', desc: 'Đạt từ 9.0 trở lên bài Thi Thử', color: '#f97316', icon: 'trophy' }
-  ];
-
   // -------------------- Unit filters --------------------
   // filterSpec: 'all' | 'r1' | 'r2' | 'u1'..'u16' | 'units:1,2,3' | number[]
   function normalizeUnits(units) {
@@ -1087,8 +1071,8 @@ window.HCM = window.HCM || {};
     const available = getAvailableSemesters().map(s => s.id);
     if (available.includes(savedSemesterId)) return savedSemesterId;
     if (savedSemesterId === 'all' && available.length > 1) return 'all';
-    const month = new Date().getMonth() + 1;
-    return (month <= 5 && available.includes('hk2')) ? 'hk2' : 'hk1';
+    const byDate = HCM.STORAGE.getSemesterByDate();
+    return available.includes(byDate) ? byDate : 'hk1';
   }
 
   HCM.DATA = {
@@ -1098,7 +1082,6 @@ window.HCM = window.HCM || {};
     EXTRAS,
     MATCH_ITEMS,
     WORD_BANK_SETS,
-    STICKERS,
     PHONICS_POOL: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'l', 'm', 'n', 'o', 'p', 't', 'u', 'w'],
     normalizeUnits,
     parseFilterUnits,

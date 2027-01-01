@@ -11,7 +11,7 @@
 <body class="tt">
   <main class="tt-main">
     <header class="tt-head">
-      <a class="tt-back" href="index.html" aria-label="Về trang chính">←</a>
+      <a class="tt-back" href="toan.html" aria-label="Về trang Toán">←</a>
       <h1>🧩 Thử thách tư duy</h1>
     </header>
 
@@ -71,11 +71,17 @@
     <section id="tt-done" hidden>
       <div class="tt-card tt-center">
         <h2 id="tt-result"></h2>
+        <p class="tt-sao" id="tt-stars"></p>
         <p id="tt-review"></p>
-        <button type="button" class="tt-btn big" id="tt-again">Về màn chọn</button>
+        <button type="button" class="tt-btn big" id="tt-again">Xong</button>
       </div>
     </section>
   </main>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/chung.js"></script>
   <script src="js/thu-thach-puzzles.js"></script>
   <script src="js/thu-thach.js"></script>
 </body>

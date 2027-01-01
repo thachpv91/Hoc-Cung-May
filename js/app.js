@@ -1,12 +1,13 @@
 /* =========================================================
-   Học Cùng Mây — Điều hướng giao diện, Confetti & Góc Bố Mẹ
+   Học Cùng Mây — Điều hướng app Tiếng Anh (tieng-anh.html)
    ========================================================= */
 
 window.HCM = window.HCM || {};
 
 (function () {
   const DEFAULT_TAB = 'overview'; // 'overview' | 'study' | 'exam'
-  const SUB_VIEWS = ['flashcards', 'game', 'stickers', 'parent'];
+  const SUB_VIEWS = ['flashcards', 'game'];
+  const TAB_KEY = 'hcm_tieng_anh_tab'; // tab đang xem, để quay lại đúng chỗ
 
   const LISTEN_CARDS = [
     { mode: 'listen-tick', kid: 'Nghe chọn', title: 'Listen & Tick', tag: 'Nghe', desc: 'Nghe từ hoặc câu rồi chọn đúng tranh A hoặc B.', count: '8 câu', accent: 'accent-sky' },
@@ -35,9 +36,6 @@ window.HCM = window.HCM || {};
   let studyUnits = [1];
   let studyMulti = false;
   let builderUnits = [1];
-  let stickerIdx = null;
-  let stickerOpener = null;
-  let confettiFrame = 0;
 
   // DOM refs
   const els = {};
@@ -50,7 +48,7 @@ window.HCM = window.HCM || {};
 
   function cacheDom() {
     els.views = {};
-    ['home', 'overview', 'study', 'exam', 'flashcards', 'game', 'stickers', 'parent'].forEach(k => {
+    ['home', 'overview', 'study', 'exam', 'flashcards', 'game'].forEach(k => {
       els.views[k] = document.getElementById(`view-${k}`);
     });
     els.brandCloudIcon = document.getElementById('brand-cloud-icon');
@@ -91,29 +89,15 @@ window.HCM = window.HCM || {};
     els.gameFeedback = document.getElementById('game-feedback');
     els.btnNext = document.getElementById('btn-next-question');
 
-    els.stickersViewTitle = document.getElementById('stickers-view-title');
-    els.stickersGrid = document.getElementById('stickers-grid');
-    els.stickersTotalStars = document.getElementById('stickers-total-stars');
-    els.parentCurrentName = document.getElementById('parent-current-name');
-    els.btnParentEditName = document.getElementById('btn-parent-edit-name');
-    els.shareNameInput = document.getElementById('share-name-input');
-    els.btnCopyShareLink = document.getElementById('btn-copy-share-link');
-    els.shareLinkPreview = document.getElementById('share-link-preview');
-    els.shareLinkFeedback = document.getElementById('share-link-feedback');
-    els.parentStatsRow = document.getElementById('parent-stats-row');
-    els.parentWeakWords = document.getElementById('parent-weak-words');
 
     els.resultOverlay = document.getElementById('result-overlay');
     els.resultContent = document.getElementById('result-modal-content');
-    els.confirmOverlay = document.getElementById('confirm-overlay');
-    els.confirmResetDesc = document.getElementById('confirm-reset-desc');
     els.nameOverlay = document.getElementById('name-overlay');
     els.nameForm = document.getElementById('name-form');
     els.childNameInput = document.getElementById('child-name-input');
     els.btnNameDefault = document.getElementById('btn-name-default');
     els.btnNameCancel = document.getElementById('btn-name-cancel');
     els.toastContainer = document.getElementById('toast-container');
-    els.confettiCanvas = document.getElementById('confetti-canvas');
 
     const byId = (id) => document.getElementById(id);
     els.ovContinue = byId('btn-ov-continue');
@@ -137,14 +121,6 @@ window.HCM = window.HCM || {};
     els.builderRail = byId('exam-builder-rail');
     els.cgName = byId('cg-name-input');
     els.builderExamBtn = byId('btn-start-builder-exam');
-    els.parentUnitProgress = byId('parent-unit-progress');
-    els.confirmClearGroups = byId('confirm-clear-groups');
-    els.stickerOverlay = byId('sticker-overlay');
-    els.stickerBig = byId('sticker-big');
-    els.stickerSunburst = byId('sticker-sunburst');
-    els.stickerName = byId('sticker-modal-name');
-    els.stickerDesc = byId('sticker-modal-desc');
-    els.stickerPos = byId('sticker-modal-pos');
   }
 
   function layout() {
@@ -179,8 +155,6 @@ window.HCM = window.HCM || {};
       scrollRailTo(els.studyRail, studyUnits[0]);
     }
     if (name === 'exam') renderExam();
-    if (name === 'stickers') renderStickersView();
-    if (name === 'parent') renderParentView();
     if (name === 'flashcards') {
       renderFcPills();
       renderFlashcardView();
@@ -189,12 +163,18 @@ window.HCM = window.HCM || {};
 
   function goTab(tab) {
     activeTab = tab;
+    try { window.sessionStorage.setItem(TAB_KEY, tab); } catch (_e) {}
     showView(tab);
     HCM.TRACK.event('tab_view', { tab_name: tab });
   }
 
   function goBack() {
     showView(mainViewName());
+  }
+
+  // Sang trang dùng chung (Sổ Sticker, Góc Ba Mẹ), nút quay lại ở đó trỏ về đây
+  function leaveTo(page) {
+    window.location.href = `${page}?ve=tieng-anh`;
   }
 
   function openSubView(name) {
@@ -331,7 +311,7 @@ window.HCM = window.HCM || {};
     els.ovContinue.textContent = `▶ Học tiếp Unit ${u.num} (${u.letter})`;
     els.ovStars.textContent = st.stars;
     els.ovWords.textContent = scopeWordProgress();
-    els.ovStickers.textContent = `${st.unlockedStickers.length}/${HCM.DATA.STICKERS.length}`;
+    els.ovStickers.textContent = `${HCM.stickerCount()}`;
     renderRail(els.ovRail, [], { stars: true });
   }
 
@@ -480,8 +460,7 @@ window.HCM = window.HCM || {};
   function refreshHeader() {
     const st = HCM.STORAGE.getState();
     els.headerStars.textContent = st.stars;
-    els.headerStickerCount.textContent = `${st.unlockedStickers.length}/${HCM.DATA.STICKERS.length}`;
-    if (els.stickersTotalStars) els.stickersTotalStars.textContent = st.stars;
+    els.headerStickerCount.textContent = `${HCM.stickerCount()}`;
 
     const slow = st.settings.slowSpeech !== false;
     els.speedIcon.textContent = slow ? '🐢' : '🐇';
@@ -572,37 +551,16 @@ window.HCM = window.HCM || {};
     HCM.GAMES.renderFlashcards(els.fcGrid, els.fcUnitBanner, fcFilter, fcShowVi, fcMode);
   }
 
-  function buildShareUrl(rawName) {
-    const base = window.location.href.split('?')[0].split('#')[0];
-    const clean = (rawName || '').replace(/\s+/g, ' ').trim().slice(0, 20);
-    if (!clean || clean === HCM.STORAGE.DEFAULT_CHILD_NAME) return base;
-    return `${base}?ten=${encodeURIComponent(clean)}`;
-  }
-
-  function updateShareLinkPreview() {
-    if (!els.shareLinkPreview) return;
-    els.shareLinkPreview.value = buildShareUrl(els.shareNameInput ? els.shareNameInput.value : '');
-  }
-
   function applyChildNameUI() {
     const name = HCM.STORAGE.getChildName();
     if (els.heroChildName) els.heroChildName.textContent = name;
     if (els.headerStarsPill) els.headerStarsPill.title = `Số sao của ${name}`;
     if (els.btnOpenStickers) els.btnOpenStickers.title = `Sổ Sticker của ${name}`;
     if (els.rwSectionNote) els.rwSectionNote.textContent = `5 dạng bám sát phiếu ôn tập của ${name}`;
-    if (els.stickersViewTitle) els.stickersViewTitle.textContent = `🌟 Sổ Sticker Của ${name}`;
-    if (els.confirmResetDesc) {
-      els.confirmResetDesc.textContent = `Tất cả số sao, sticker và thống kê ôn tập của bé ${name} trên thiết bị này sẽ được đặt lại từ đầu.`;
-    }
-    if (els.parentCurrentName) els.parentCurrentName.textContent = name;
     document.querySelectorAll('[data-child-name]').forEach(el => { el.textContent = name; });
     if (els.mascotBubble && els.views.game && !els.views.game.classList.contains('active')) {
       els.mascotBubble.textContent = `${name} cố lên nhé!`;
     }
-    if (els.views.stickers && els.views.stickers.classList.contains('active')) {
-      renderStickersView();
-    }
-    updateShareLinkPreview();
   }
 
   function showToast(icon, title, subtitle) {
@@ -617,7 +575,7 @@ window.HCM = window.HCM || {};
   function openStarsModal() {
     const stars = HCM.STORAGE.getState().stars;
     const name = HCM.STORAGE.getChildName();
-    const next = HCM.DATA.STICKERS
+    const next = HCM.STICKERS
       .map(s => ({ name: s.name, need: Number((/^stars_(\d+)$/.exec(s.id) || [])[1]) }))
       .find(s => s.need > stars);
     document.getElementById('stars-title').textContent = `⭐ Bé ${name} có ${stars} sao`;
@@ -639,160 +597,6 @@ window.HCM = window.HCM || {};
       els.childNameInput.focus();
       els.childNameInput.select();
     }, 30);
-  }
-
-  function renderStickersView() {
-    const st = HCM.STORAGE.getState();
-    els.stickersTotalStars.textContent = st.stars;
-    els.stickersGrid.innerHTML = HCM.DATA.STICKERS.map((s, idx) => {
-      const unlocked = st.unlockedStickers.includes(s.id);
-      return `
-        <button type="button" class="sticker-card${unlocked ? ' unlocked' : ' locked'}" data-sticker="${idx}">
-          <span class="sticker-svg-wrap">${HCM.getStickerSvg(s.icon, s.color)}</span>
-          <h4>${unlocked ? s.name : '???'}</h4>
-          <p>${s.desc}</p>
-        </button>
-      `;
-    }).join('');
-  }
-
-  function stickerHint(sticker) {
-    const need = /^stars_(\d+)$/.exec(sticker.id);
-    if (need) {
-      const left = Number(need[1]) - HCM.STORAGE.getState().stars;
-      if (left > 0) return `Cần thêm ${left} sao nữa nhé!`;
-    }
-    return `${sticker.desc} để mở khóa nhé!`;
-  }
-
-  function restartAnimation(el, className) {
-    el.classList.remove('sticker-big-bounce', 'sticker-spin-jump', 'sticker-shake');
-    void el.offsetWidth;
-    el.classList.add(className);
-  }
-
-  function showSticker(idx) {
-    const list = HCM.DATA.STICKERS;
-    stickerIdx = (idx + list.length) % list.length;
-    const s = list[stickerIdx];
-    const unlocked = HCM.STORAGE.getState().unlockedStickers.includes(s.id);
-    els.stickerBig.innerHTML = HCM.getStickerSvg(s.icon, s.color);
-    els.stickerBig.classList.toggle('locked', !unlocked);
-    els.stickerBig.setAttribute('aria-label', unlocked ? `Chạm để sticker ${s.name} nhảy` : 'Sticker chưa mở khóa');
-    els.stickerSunburst.classList.toggle('hidden', !unlocked);
-    els.stickerName.textContent = unlocked ? s.name : 'Chưa mở khóa';
-    els.stickerDesc.textContent = unlocked ? s.desc : `☁️ Bé Mây nhắn: ${stickerHint(s)}`;
-    els.stickerPos.textContent = `${stickerIdx + 1} / ${list.length}`;
-    restartAnimation(els.stickerBig, unlocked ? 'sticker-big-bounce' : 'sticker-shake');
-    if (unlocked) {
-      HCM.AUDIO.playFanfare();
-      launchConfetti(36);
-    } else {
-      HCM.AUDIO.playWrong();
-    }
-    HCM.TRACK.event('sticker_inspect', { sticker_id: s.id, unlocked });
-  }
-
-  function openSticker(idx, opener) {
-    stickerOpener = opener;
-    els.stickerOverlay.classList.remove('hidden');
-    showSticker(idx);
-    document.getElementById('btn-sticker-close').focus();
-  }
-
-  function closeSticker() {
-    stickerIdx = null;
-    els.stickerOverlay.classList.add('hidden');
-    if (stickerOpener) stickerOpener.focus();
-  }
-
-  function renderParentView() {
-    const st = HCM.STORAGE.getState();
-    const name = HCM.STORAGE.getChildName();
-    els.parentCurrentName.textContent = name;
-    updateShareLinkPreview();
-    syncSegmented();
-
-    const best = st.bestExamScore !== null ? `${st.bestExamScore.toFixed(1)}/10` : 'Chưa thi';
-    els.parentStatsRow.innerHTML = `
-      <span class="p-stat-chip">🎮 Lượt chơi: ${st.gamesPlayed}</span>
-      <span class="p-stat-chip">📚 Từ đã trả lời đúng: ${scopeWordProgress()}</span>
-      <span class="p-stat-chip">🏆 Điểm thi thử cao nhất: ${best}</span>
-      <span class="p-stat-chip">🌟 Sticker: ${st.unlockedStickers.length}/${HCM.DATA.STICKERS.length}</span>
-    `;
-
-    const scope = examSemesterUnits();
-    els.parentUnitProgress.innerHTML = HCM.DATA.UNITS.filter(u => scope.includes(u.num)).map(u => {
-      const p = HCM.STORAGE.getUnitProgress(u.num);
-      return `<div class="unit-progress-item"><span>${u.icon} Unit ${u.num}</span><span>${p.masteredWords}/${p.totalWords} từ ${'⭐'.repeat(p.stars)}</span></div>`;
-    }).join('');
-
-    const weak = HCM.STORAGE.getWeakWords();
-    if (weak.length === 0) {
-      els.parentWeakWords.innerHTML = `<p class="parent-note" style="color:#15803d;margin-bottom:0;">🎉 Hiện chưa có từ nào bị sai nhiều — bé ${escapeHtml(name)} đang học rất tốt!</p>`;
-    } else {
-      els.parentWeakWords.innerHTML = `
-        <strong style="font-size:0.94rem;">Các từ ${escapeHtml(name)} cần ôn kỹ thêm:</strong>
-        <div class="weak-words-list">
-          ${weak.map(item => `<span class="weak-pill">${escapeHtml(item.vocab.word)} (${escapeHtml(item.vocab.vi)}) • sai ${item.wrong} lần</span>`).join('')}
-        </div>
-      `;
-    }
-  }
-
-  function toastStickers(ids) {
-    ids.forEach(id => {
-      const st = HCM.DATA.STICKERS.find(x => x.id === id);
-      if (!st) return;
-      const el = document.createElement('div');
-      el.className = 'toast-item';
-      el.innerHTML = `<span style="width:36px;height:36px;display:inline-flex;">${HCM.getStickerSvg(st.icon, st.color)}</span>
-        <div><div style="font-size:0.78rem;opacity:0.8;">🎉 Mở khóa Sticker mới!</div><div>${st.name}</div></div>`;
-      els.toastContainer.appendChild(el);
-      setTimeout(() => el.remove(), 4200);
-    });
-  }
-
-  // Confetti celebration
-  function launchConfetti(count) {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const canvas = els.confettiCanvas;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    const colors = ['#f43f5e', '#f59e0b', '#22c55e', '#38bdf8', '#a855f7', '#fbbf24'];
-    cancelAnimationFrame(confettiFrame);
-    const particles = Array.from({ length: typeof count === 'number' ? count : 90 }, () => ({
-      x: Math.random() * canvas.width,
-      y: -20 - Math.random() * 140,
-      w: 8 + Math.random() * 8,
-      h: 5 + Math.random() * 6,
-      vx: -2 + Math.random() * 4,
-      vy: 3 + Math.random() * 4,
-      rot: Math.random() * Math.PI * 2,
-      vr: -0.15 + Math.random() * 0.3,
-      color: colors[Math.floor(Math.random() * colors.length)]
-    }));
-    let frames = 0;
-    function tick() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vr;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
-      });
-      frames += 1;
-      if (frames < 140) confettiFrame = requestAnimationFrame(tick);
-      else ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-    confettiFrame = requestAnimationFrame(tick);
   }
 
   // Build Game UI adapter passed into HCM.GAMES
@@ -851,15 +655,15 @@ window.HCM = window.HCM || {};
       els.btnNext.classList.add('hidden');
     },
     refreshHeader,
-    confetti: launchConfetti,
-    toastStickers,
+    confetti: HCM.launchConfetti,
+    toastStickers: HCM.toastStickers,
     showSummary(opts) {
       HCM.AUDIO.playFanfare();
-      launchConfetti();
+      HCM.launchConfetti();
       refreshHeader();
       popStarBadge();
       if (opts.newlyUnlocked && opts.newlyUnlocked.length) {
-        toastStickers(opts.newlyUnlocked);
+        HCM.toastStickers(opts.newlyUnlocked);
       }
 
       const name = HCM.STORAGE.getChildName();
@@ -936,15 +740,6 @@ window.HCM = window.HCM || {};
     HCM.GAMES.startGame(gameUI, modeId, gameFilter);
   }
 
-  function changeLayout(next) {
-    const from = layout();
-    if (from === next) return;
-    HCM.STORAGE.updateSettings({ uiLayout: next });
-    HCM.AUDIO.playPop();
-    showView('parent');
-    HCM.TRACK.event('layout_switch', { from_layout: from, to_layout: next });
-  }
-
   function setSlowSpeech(slow) {
     HCM.STORAGE.updateSettings({ slowSpeech: slow });
     refreshHeader();
@@ -977,7 +772,7 @@ window.HCM = window.HCM || {};
       selectSingleUnit(num);
       goTab('study');
     });
-    document.getElementById('btn-ov-stickers').addEventListener('click', () => openSubView('stickers'));
+    document.getElementById('btn-ov-stickers').addEventListener('click', () => leaveTo('sticker.html'));
 
     // Học bài
     onRailClick(els.studyRail, (num) => {
@@ -1042,36 +837,10 @@ window.HCM = window.HCM || {};
     });
     els.builderExamBtn.addEventListener('click', () => launchMode('mock-exam', builderUnits, 'custom_group'));
 
-    // Sticker
-    els.stickersGrid.addEventListener('click', (e) => {
-      const card = e.target.closest('[data-sticker]');
-      if (card) openSticker(Number(card.getAttribute('data-sticker')), card);
-    });
-    els.stickerBig.addEventListener('click', () => {
-      const unlocked = !els.stickerBig.classList.contains('locked');
-      restartAnimation(els.stickerBig, unlocked ? 'sticker-spin-jump' : 'sticker-shake');
-      HCM.AUDIO.playPop();
-    });
-    document.getElementById('btn-sticker-prev').addEventListener('click', () => showSticker(stickerIdx - 1));
-    document.getElementById('btn-sticker-next').addEventListener('click', () => showSticker(stickerIdx + 1));
-    document.getElementById('btn-sticker-close').addEventListener('click', closeSticker);
-    els.stickerOverlay.addEventListener('click', (e) => {
-      if (e.target === els.stickerOverlay) closeSticker();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (stickerIdx === null) return;
-      if (e.key === 'Escape') closeSticker();
-      else if (e.key === 'ArrowLeft') showSticker(stickerIdx - 1);
-      else if (e.key === 'ArrowRight') showSticker(stickerIdx + 1);
-    });
-
     // Phụ huynh & cài đặt
-    document.getElementById('btn-open-parent').addEventListener('click', () => openSubView('parent'));
+    document.getElementById('btn-open-parent').addEventListener('click', () => leaveTo('ba-me.html'));
     document.querySelectorAll('[data-study-mode]').forEach(b => {
       b.addEventListener('click', () => setStudyMode(b.getAttribute('data-study-mode')));
-    });
-    document.querySelectorAll('[data-layout]').forEach(b => {
-      b.addEventListener('click', () => changeLayout(b.getAttribute('data-layout')));
     });
     document.querySelectorAll('[data-open-semester]').forEach(b => b.addEventListener('click', openSemesterModal));
     document.getElementById('btn-semester-close').addEventListener('click', closeSemesterModal);
@@ -1081,13 +850,15 @@ window.HCM = window.HCM || {};
     document.querySelectorAll('[data-semester]').forEach(b => {
       b.addEventListener('click', () => setSemester(b.getAttribute('data-semester')));
     });
-    document.querySelectorAll('[data-speed]').forEach(b => {
-      b.addEventListener('click', () => setSlowSpeech(b.getAttribute('data-speed') === 'slow'));
-    });
   }
 
   function init() {
     cacheDom();
+    HCM.STORAGE.updateSettings({ lastSubject: 'english' });
+    try {
+      const saved = window.sessionStorage.getItem(TAB_KEY);
+      if (['overview', 'study', 'exam'].includes(saved)) activeTab = saved;
+    } catch (_e) {}
     HCM.TRACK.init();
     els.brandCloudIcon.innerHTML = HCM.getMascot('happy');
     els.homeMascot.innerHTML = HCM.getMascot('cheering');
@@ -1099,12 +870,8 @@ window.HCM = window.HCM || {};
     applyChildNameUI();
 
     // Navigation bindings
-    document.getElementById('btn-brand').addEventListener('click', () => {
-      if (layout() === 'classic') showView('home');
-      else goTab('overview');
-    });
     document.querySelectorAll('[data-go-back]').forEach(b => b.addEventListener('click', goBack));
-    document.getElementById('btn-open-stickers').addEventListener('click', () => openSubView('stickers'));
+    document.getElementById('btn-open-stickers').addEventListener('click', () => leaveTo('sticker.html'));
     document.getElementById('btn-open-flashcards').addEventListener('click', () => openFlashcards(classicFilter, 'classic'));
     document.getElementById('btn-start-exam').addEventListener('click', () => launchMode('mock-exam', classicFilter, 'classic'));
 
@@ -1154,12 +921,11 @@ window.HCM = window.HCM || {};
     document.getElementById('btn-stars-close').addEventListener('click', closeStarsModal);
     document.getElementById('btn-stars-stickers').addEventListener('click', () => {
       closeStarsModal();
-      openSubView('stickers');
+      leaveTo('sticker.html');
     });
     document.getElementById('stars-overlay').addEventListener('click', (e) => {
       if (e.target === e.currentTarget) closeStarsModal();
     });
-    els.btnParentEditName.addEventListener('click', openNameModal);
     els.nameForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const saved = HCM.STORAGE.setChildName(els.childNameInput.value);
@@ -1181,65 +947,12 @@ window.HCM = window.HCM || {};
     els.nameOverlay.addEventListener('click', (e) => {
       if (e.target === els.nameOverlay) els.nameOverlay.classList.add('hidden');
     });
-    els.confirmOverlay.addEventListener('click', (e) => {
-      if (e.target === els.confirmOverlay) els.confirmOverlay.classList.add('hidden');
-    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeStarsModal();
         closeSemesterModal();
         if (!els.nameOverlay.classList.contains('hidden')) els.nameOverlay.classList.add('hidden');
-        if (!els.confirmOverlay.classList.contains('hidden')) els.confirmOverlay.classList.add('hidden');
       }
-    });
-
-    // Share link generator
-    els.shareNameInput.addEventListener('input', () => {
-      updateShareLinkPreview();
-      els.shareLinkFeedback.textContent = '';
-    });
-    els.shareLinkPreview.addEventListener('click', () => els.shareLinkPreview.select());
-    els.shareLinkPreview.addEventListener('focus', () => els.shareLinkPreview.select());
-    els.btnCopyShareLink.addEventListener('click', () => {
-      const url = els.shareLinkPreview.value;
-      const done = () => {
-        HCM.AUDIO.playPop();
-        els.shareLinkFeedback.textContent = '✓ Đã sao chép link chia sẻ!';
-      };
-      const fallbackCopy = () => {
-        els.shareLinkPreview.focus();
-        els.shareLinkPreview.select();
-        let ok = false;
-        try {
-          ok = document.execCommand('copy');
-        } catch (_e) {}
-        if (ok) {
-          done();
-        } else {
-          els.shareLinkFeedback.textContent = 'Hãy bấm Ctrl+C (hoặc giữ vào ô link) để sao chép nhé!';
-        }
-      };
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(url).then(done).catch(fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-    });
-
-    // Reset progress confirmation
-    document.getElementById('btn-reset-progress').addEventListener('click', () => {
-      els.confirmClearGroups.checked = false;
-      els.confirmOverlay.classList.remove('hidden');
-    });
-    document.getElementById('btn-confirm-cancel').addEventListener('click', () => {
-      els.confirmOverlay.classList.add('hidden');
-    });
-    document.getElementById('btn-confirm-yes').addEventListener('click', () => {
-      HCM.STORAGE.resetAll({ clearCustomGroups: els.confirmClearGroups.checked });
-      els.confirmOverlay.classList.add('hidden');
-      refreshHeader();
-      refreshHomeStats();
-      renderParentView();
     });
 
     showView(mainViewName());

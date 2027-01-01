@@ -1,6 +1,8 @@
 # Thiết kế tổng quan: chọn môn, môn Toán, kế hoạch gộp ba nhánh
 
-Viết ngày 2027-01-02, sau khi người dùng duyệt mockup [`mockups/chon-mon-toan-v1/`](mockups/chon-mon-toan-v1/xem.html) (mở `xem.html`). Chưa sửa gì trong app thật.
+Viết ngày 2027-01-02, sau khi người dùng duyệt mockup [`mockups/chon-mon-toan-v1/`](mockups/chon-mon-toan-v1/xem.html) (mở `xem.html`).
+
+**Trạng thái:** đợt 1 đã làm xong bước 1–6 trên nhánh `claude/cranky-grothendieck-02bfbb`, chưa gộp vào `main`. Còn bước 7: thử trên máy thật.
 
 Mỗi quyết định ghi rõ mức chốt:
 - **Đã duyệt**: có trong mockup người dùng đã xem và đồng ý.
@@ -98,10 +100,13 @@ Tiếng Việt dùng giọng tạo sẵn Mỹ Duyên, không dùng giọng của
 | `tieng-anh.html` | App Tiếng Anh | `index.html` cũ đổi tên, thêm nút về chọn môn |
 | `toan.html` | Trang chủ Toán, danh sách bài, dạng, đề | Mới |
 | `thu-thach.html` | Làm Thử thách | Thêm `?mang=` để vào thẳng; nút về trỏ sang `toan.html` |
-| `on-tap.html` | Làm bộ ôn, đề | Thêm `?bo=` để vào thẳng; bỏ nút chọn môn; nút về trỏ sang `toan.html` |
+| `on-tap.html` | Làm bộ ôn, đề | Thêm `?bo=` và `?kieu=thi\|luyen` để vào thẳng, xong về `toan.html`. Mở không tham số thì vẫn có danh sách hai môn: đó là lối duy nhất vào các bộ Tiếng Việt |
 | `sach.html` | Sách bấm được | Mới, làm sau |
 | `ba-me.html` | Góc Ba Mẹ chung | Mới; mục Tiếng Anh dời từ app cũ |
-| `js/ho-so.js` | Hồ sơ chung | Tách từ `js/storage.js` |
+| `sticker.html` | Sổ Sticker chung | Mới, ba trang: Chung, Tiếng Anh, Toán |
+| `js/storage.js` | Hồ sơ chung | Giữ tên file. Chạy được khi không có `js/data.js`, nên không cần tách `js/ho-so.js` như dự tính |
+| `js/chung.js` | Danh sách sticker, pháo giấy, báo sticker mới | Tách từ `js/app.js`, `js/data.js` |
+| `js/hinh.js`, `giao-dien.css` | Hình và giao diện trang mới | Lấy từ mockup |
 
 Chỗ dễ vỡ khi đổi `index.html`:
 - Link cũ `?ui=tab`, `?ui=classic` phải chuyển tiếp sang `tieng-anh.html`.
@@ -142,6 +147,8 @@ Làm trên nhánh `claude/cranky-grothendieck-02bfbb`, tách từ `main`. Mỗi 
    *Xong khi:* đủ 7 mảng, 11 dạng, 11 đề mở đúng chỗ và quay về đúng chỗ.
 5. Góc Ba Mẹ chung, gồm link chia sẻ.
 6. Sao chung và trang sticker Toán.
+
+   Bước 1–6 đã xong. Đã kiểm trên trình duyệt máy tính: dữ liệu cũ, link cũ, cả luồng Toán, xóa dữ liệu, 7 cỡ màn.
 7. Thử trên iPad và điện thoại thật, cho Mây dùng. Người dùng đồng ý rồi mới gộp vào `main`.
 
 Trong đợt 1, ô Sách phải xử lý vì chưa có bài nào. **Đề xuất:** ẩn ô Sách, để Ôn tập và Thi thử chiếm chỗ.
@@ -164,7 +171,6 @@ Trong đợt 1, ô Sách phải xử lý vì chưa có bài nào. **Đề xuất
 
 - Mockup đã kiểm bố cục ở 9 cỡ màn hình trên trình duyệt máy tính, chưa thử iPad hay điện thoại thật.
 - Chưa cho Mây dùng thử: chưa biết bé có nhận ra các hình, nhất là bàn tính (Ôn tập) và ô vuông (Đếm).
-- Chưa đo việc tách `storage.js` ảnh hưởng thế nào tới app Tiếng Anh.
 
 ## 6. Cần người dùng trả lời
 

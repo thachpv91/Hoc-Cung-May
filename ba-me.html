@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Góc Ba Mẹ ☁️ Học Cùng Mây</title>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M18 46h29c7.2 0 13-5.4 13-12 0-6-4.7-11-10.8-11.9C47.4 15.2 41 10 33.4 10c-8.2 0-15 6-16.2 13.7C11.4 24.5 7 29.3 7 35c0 6.1 4.9 11 11 11z' fill='%23ffffff' stroke='%2360a5fa' stroke-width='3'/%3E%3Ccircle cx='25' cy='33' r='2.5' fill='%23334155'/%3E%3Ccircle cx='39' cy='33' r='2.5' fill='%23334155'/%3E%3Cpath d='M28 38q4 4 8 0' fill='none' stroke='%23334155' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='37' r='2.5' fill='%23fda4af' opacity='0.7'/%3E%3Ccircle cx='43' cy='37' r='2.5' fill='%23fda4af' opacity='0.7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="giao-dien.css">
+</head>
+<body class="toan">
+  <div id="app">
+    <header>
+      <a class="tron" id="lui" href="index.html" aria-label="Quay lại"></a>
+      <h1>Góc Ba Mẹ</h1>
+    </header>
+    <main class="bm">
+      <section>
+        <h2>Chung cho mọi môn</h2>
+        <div class="dong"><label for="ten">Tên bé</label><input id="ten" maxlength="20" autocomplete="off"></div>
+        <div class="dong"><span>Bé đang học<small>Tiếng Anh đổi Unit, Toán đổi phần ôn tập. Sao và sticker giữ nguyên.</small></span>
+          <div class="doan" role="group" aria-label="Học kỳ bé đang học">
+            <button type="button" data-dat="activeSemester" data-v="hk1">Học kỳ 1</button>
+            <button type="button" data-dat="activeSemester" data-v="hk2">Học kỳ 2</button>
+            <button type="button" data-dat="activeSemester" data-v="all">Cả năm</button>
+          </div></div>
+      </section>
+
+      <section>
+        <h2>Toán</h2>
+        <div class="dong" id="dong-bai"><label for="bai">Ở lớp đang học đến<small>Tô vàng dạng Ôn tập của bài này</small></label><select id="bai"></select></div>
+        <div class="dong"><span>Thử thách nâng cao<small>Bài tư duy bằng hình. Tắt thì trang Toán chỉ còn bài trên lớp.</small></span>
+          <div class="doan" role="group" aria-label="Thử thách nâng cao">
+            <button type="button" data-dat="advancedMath" data-v="true">Bật</button>
+            <button type="button" data-dat="advancedMath" data-v="false">Tắt</button>
+          </div></div>
+        <div class="dong" data-nang-cao><span>Bé được xem cách làm</span>
+          <div class="doan" role="group" aria-label="Bé được xem cách làm">
+            <button type="button" data-dat="giai" data-v="on">Bật</button>
+            <button type="button" data-dat="giai" data-v="off">Tắt</button>
+          </div></div>
+        <div class="dong" data-nang-cao><span>Nguồn dạng bài thử thách<small>MfK là Math for Kindergarten. Đây là dạng tương tự, câu do app tự tạo.</small></span>
+          <div class="doan" role="group" aria-label="Nguồn dạng bài thử thách">
+            <button type="button" data-dat="nguon" data-v="all">Tất cả</button>
+            <button type="button" data-dat="nguon" data-v="mfk">MfK</button>
+            <button type="button" data-dat="nguon" data-v="timo">TIMO</button>
+          </div></div>
+        <p data-nang-cao><a class="lien" href="thu-thach.html">Xem độ phủ kiến thức và lọc nhiều mảng</a></p>
+      </section>
+
+      <section class="anh">
+        <h2>Tiếng Anh</h2>
+        <div class="dong"><span>Trang Học bài</span>
+          <div class="doan" role="group" aria-label="Trang Học bài">
+            <button type="button" data-dat="studyUiMode" data-v="full">Đầy đủ</button>
+            <button type="button" data-dat="studyUiMode" data-v="kid">Cho bé</button>
+          </div></div>
+        <div class="dong"><span>Kiểu điều hướng</span>
+          <div class="doan" role="group" aria-label="Kiểu điều hướng">
+            <button type="button" data-dat="uiLayout" data-v="tab">3 tab</button>
+            <button type="button" data-dat="uiLayout" data-v="classic">1 trang</button>
+          </div></div>
+        <div class="dong"><span>Tốc độ đọc</span>
+          <div class="doan" role="group" aria-label="Tốc độ đọc tiếng Anh">
+            <button type="button" data-dat="slowSpeech" data-v="true">Chậm</button>
+            <button type="button" data-dat="slowSpeech" data-v="false">Vừa</button>
+          </div></div>
+        <div class="chip" id="so-lieu"></div>
+        <div class="chip" id="unit"></div>
+        <div id="tu-sai"></div>
+      </section>
+
+      <section>
+        <h2>Gửi cho bé khác</h2>
+        <div class="dong"><label for="tang">Tên bé được tặng</label><input id="tang" maxlength="20" autocomplete="off" placeholder="Ví dụ: Bông"></div>
+        <div class="dong"><span>Link mở vào</span>
+          <div class="doan" role="group" aria-label="Link mở vào">
+            <button type="button" data-link="trang" data-v="">Chọn môn</button>
+            <button type="button" data-link="trang" data-v="tieng-anh.html">Tiếng Anh</button>
+            <button type="button" data-link="trang" data-v="toan.html">Toán</button>
+          </div></div>
+        <div class="dong"><span>Kèm Thử thách nâng cao</span>
+          <div class="doan" role="group" aria-label="Kèm Thử thách nâng cao">
+            <button type="button" data-link="nangCao" data-v="">Không</button>
+            <button type="button" data-link="nangCao" data-v="1">Có</button>
+          </div></div>
+        <input class="lk" id="lk" readonly aria-label="Link chia sẻ">
+        <div class="dong"><span id="bao" role="status"></span><button type="button" class="nut" id="chep">Sao chép link</button></div>
+      </section>
+
+      <section>
+        <p>Kết quả học lưu trên trình duyệt của máy này. Tên bé không được gửi đi đâu.</p>
+        <div><button type="button" class="nut xoa" id="xoa">Xóa dữ liệu học tập</button></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="hop" aria-labelledby="hop-ten">
+    <h2 id="hop-ten">Xóa dữ liệu học tập?</h2>
+    <p>Sao, sticker và kết quả mọi môn trên máy này sẽ về từ đầu, không lấy lại được. Tên bé và các cài đặt vẫn giữ.</p>
+    <label class="chon"><input type="checkbox" id="xoa-nhom"> Xóa cả nhóm ôn Tiếng Anh đã lưu</label>
+    <div class="hai"><button type="button" class="nut nhe" id="thoi">Không xóa</button><button type="button" class="nut xoa" id="xoa-that">Xóa</button></div>
+  </dialog>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/hinh.js"></script>
+  <script src="js/chung.js"></script>
+  <script src="js/ba-me.js"></script>
+</body>
+</html>

@@ -1,4 +1,18 @@
-# Học Cùng Mây ☁️ — Game Ôn Thi Tiếng Anh Lớp 1
+# Học Cùng Mây ☁️ — Học và ôn tập lớp 1
+
+Mở `index.html` để chọn môn.
+
+| Trang | Là gì |
+|---|---|
+| `index.html` | Chọn môn. Nhận `?ten=` (tên bé) và `?nangcao=1` (bật Thử thách nâng cao) |
+| `tieng-anh.html` | Tiếng Anh, mô tả bên dưới |
+| `toan.html` | Toán: Thử thách tư duy, 11 dạng ôn tập, 11 đề thi thử học kỳ 1 |
+| `ba-me.html` | Góc Ba Mẹ chung: tên, học kỳ, cài đặt từng môn, link chia sẻ |
+| `sticker.html` | Sổ Sticker chung |
+
+Thiết kế và kế hoạch: [`docs/thiet-ke-tong-quan.md`](docs/thiet-ke-tong-quan.md).
+
+## Tiếng Anh
 
 Web game HTML5 ôn tập **Tiếng Anh 1 – Global Success (Kết nối tri thức với cuộc sống)** từ **Unit 1 đến Unit 16** (HK1 + HK2) dành cho bé Mây, mô phỏng đầy đủ các dạng bài kiểm tra học kỳ.
 
@@ -15,7 +29,7 @@ Web game HTML5 ôn tập **Tiếng Anh 1 – Global Success (Kết nối tri th�
   4. **Read & Tick or Cross** (Đọc từ và đối chiếu tranh ✓ / ✗)
   5. **Look, Read & Complete** (Điền từ trong khung Word Bank — gồm 9 bộ phiếu)
 - **Thi Thử Học Kỳ 1 / Học Kỳ 2 (16 câu):** Chấm thang điểm 10, cấp giấy khen ảo cho bé và **Báo cáo cho Bố Mẹ** liệt kê các câu cần ôn lại.
-- **Sổ Sticker (12 huy hiệu)** lưu tiến trình trên trình duyệt (`localStorage`).
+- **Sổ Sticker (18 huy hiệu, chung với Toán)** lưu tiến trình trên trình duyệt (`localStorage`).
 
 ## Giao diện
 - **3 Bottom Tab** (mặc định): `Tổng quan` / `Học bài` (chế độ `Đầy đủ` hoặc `Cho bé`) / `Ôn & Thi` (kèm nhóm ôn tập ba mẹ tự lưu).

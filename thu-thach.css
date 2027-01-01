@@ -113,3 +113,4 @@ body.tt { background: linear-gradient(var(--sky-top), var(--sky-mid) 45%, var(--
   .tt-pop, .tt-spin, .tt-flip, .tt-move, .tt-away, .tt-blink, .tt-draw, .tt-in, .tt-show, .tt-hide { animation-duration: 0.01s; animation-delay: 0s !important; }
 }
 @media (max-width: 380px) { .tt-cover { grid-template-columns: 8.5em 1fr auto; } .tt-grid { grid-template-columns: repeat(4, 52px); } .tt-grid button { height: 52px; } }
+.tt-sao { font: 800 2.2rem var(--font-display); color: var(--gold-dark); margin: 4px 0; }

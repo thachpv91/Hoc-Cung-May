@@ -2,7 +2,7 @@
 
 Thư mục này lưu toàn bộ **quyết định thiết kế (ADR)**, **đặc tả kỹ thuật triển khai** và **mockup tương tác chốt cuối (v7)** cho đợt nâng cấp giao diện **Học Cùng Mây — Tiếng Anh lớp 1**.
 
-> **Trạng thái:** UI v2 đã được triển khai trên `index.html`. Tài liệu dưới đây giữ lại để tham chiếu quyết định và hợp đồng API.
+> **Trạng thái:** UI v2 đã được triển khai trên `tieng-anh.html` (trước là `index.html`). Tài liệu dưới đây giữ lại để tham chiếu quyết định và hợp đồng API.
 
 ## Danh mục tài liệu
 

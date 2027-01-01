@@ -19,7 +19,7 @@ Trang `thu-thach.html` (kèm `thu-thach.css`, `js/thu-thach.js`, `js/thu-thach-p
 - Lọc theo nguồn: Tất cả / Math for Kindergarten / TIMO; lọc theo mảng. Mỗi lượt 20 câu, dạng ít làm được xếp trước. Có bảng độ phủ.
 - Nhãn TIMO và MfK là dạng tương tự, câu do app tự tạo, không chép đề hay sách.
 - Sai lần 1: gợi ý, làm lại. Sai lần 2: hiện đáp án, bé **tự bấm** "Xem cách làm".
-- Công tắc "bé được xem cách làm" ở Góc Ba Mẹ (`index.html`), mặc định **bật**. Khóa `hcm_thuthach_giai`, giá trị `off` là tắt.
+- Công tắc "bé được xem cách làm" ở Góc Ba Mẹ (`ba-me.html`), mặc định **bật**. Khóa `hcm_thuthach_giai`, giá trị `off` là tắt.
 - Dữ liệu: `hcm_thuthach_v1` trong `localStorage`, riêng từng máy.
 - Kiểm đáp án: `node tools/kiem_thu_thach.js`.
 

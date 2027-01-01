@@ -1,4 +1,6 @@
 /* Trang ôn tập bổ sung: đề giữa kì, cuối kì và bài luyện theo dạng.
+   Vào từ trang Toán bằng ?bo=<mã bộ>&kieu=thi|luyen thì làm ngay bộ đó, xong về lại trang Toán.
+   Mở thẳng on-tap.html thì có danh sách đủ cả Toán và Tiếng Việt.
    Dữ liệu: noi-dung-bo-sung/bo-sung.js (do tools/soan_bo_sung.py sinh ra). */
 (function () {
   const DS = window.BO_SUNG || [];
@@ -14,6 +16,10 @@
     hop: '<path d="M2 22h34v18H2Zl9-9h35l-10 9M36 40l10-9V13"/>'
   };
   const TEN_HINH = { tron: 'hình tròn', vuong: 'hình vuông', tamgiac: 'hình tam giác', chunhat: 'hình chữ nhật', lapphuong: 'khối lập phương', hop: 'khối hộp chữ nhật' };
+
+  const thamSo = new URLSearchParams(location.search);
+  const boVao = DS.find((b) => b.ma === thamSo.get('bo')) || null;
+  const laDe = (b) => b.nhom === 'gk1' || b.nhom === 'ck1';
 
   let luu = {};
   try { luu = JSON.parse(localStorage.getItem(KHOA)) || {}; } catch (_e) { /* không lưu được thì vẫn làm bài */ }
@@ -36,6 +42,7 @@
 
   /* ---------- Chọn bộ ---------- */
   function trangChon() {
+    if (boVao && boVao.mon === 'toan') { location.replace('toan.html#' + (laDe(boVao) ? 'thi' : 'on')); return; }
     const m = luu.mon;
     goc.replaceChildren();
     const dau = el('div', 'ot-top');
@@ -230,7 +237,7 @@
       const the = theCau(c), vung = el('div'), chan = el('div', 'ot-nut');
       the.append(vung); goc.append(dau, the, chan);
       const cuoi = n === cau.length - 1;
-      const sang = () => { if (cuoi) ketQua(b, cau, kq); else { n++; hien(); } };
+      const sang = () => { if (cuoi) ketQua(b, cau, kq, thi); else { n++; hien(); } };
       const chinh = nut('ot-chinh', thi ? (cuoi ? 'Nộp bài' : 'Câu tiếp') : 'Kiểm tra', () => {
         const dung = d.dung();
         if (thi) { kq[n] = dung; return sang(); }
@@ -247,13 +254,22 @@
     hien();
   }
 
-  function ketQua(b, cau, kq) {
+  function ketQua(b, cau, kq, thi) {
     const dung = kq.filter(Boolean).length, diem = Math.round(dung / cau.length * 10);
-    if (cau === b.cau) { luu.diem[b.ma] = Math.max(luu.diem[b.ma] || 0, diem); ghi(); }
+    // Điểm của đề chỉ tính khi làm ở chế độ thi
+    const tron = cau === b.cau;
+    if (tron && (thi || !laDe(b))) { luu.diem[b.ma] = Math.max(luu.diem[b.ma] || 0, diem); ghi(); }
     goc.replaceChildren();
     const dau = el('div', 'ot-top'); dau.append(nut('ot-back', '← Chọn bộ khác', trangChon), el('h1', '', b.ten));
     const the = el('div', 'ot-the ot-kq');
     the.append(el('b', '', diem + '/10'), el('p', 'ot-de', dung === cau.length ? 'Đúng hết! Giỏi quá!' : 'Bé làm đúng ngay ' + dung + ' trong ' + cau.length + ' câu.'));
+    if (b.mon === 'toan') {
+      const kind = !tron ? 'partial' : thi ? 'exam' : laDe(b) ? 'partial' : 'practice';
+      const thuong = HCM.STORAGE.completeMath({ kind, id: b.ma, stars: dung, score10: diem });
+      if (thuong.earned) the.append(el('p', 'ot-sao', '+' + thuong.earned + ' ⭐'));
+      HCM.toastStickers(thuong.newlyUnlocked);
+      if (dung === cau.length) HCM.launchConfetti();
+    }
     const saiDs = cau.filter((_, i) => !kq[i]), n = el('div', 'ot-nut');
     if (saiDs.length) n.append(nut('ot-chinh', 'Luyện lại câu sai', () => lamBai(b, saiDs, false)));
     n.append(nut('ot-phu', 'Làm lại cả bộ', () => moBo(b)));
@@ -272,5 +288,10 @@
     scrollTo(0, 0);
   }
 
-  trangChon();
+  if (!boVao) trangChon();
+  else {
+    if (boVao.mon === 'toan') HCM.STORAGE.updateSettings({ lastSubject: 'math' });
+    if (laDe(boVao) && thamSo.get('kieu')) lamBai(boVao, boVao.cau, thamSo.get('kieu') === 'thi');
+    else moBo(boVao);
+  }
 })();

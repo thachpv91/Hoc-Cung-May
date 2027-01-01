@@ -17,12 +17,23 @@
   };
   const store = Object.assign({ source: 'all', topics: [], stats: {} }, load());
 
+  // Vào từ trang Toán: ?mang=tron hoặc ?mang=can. Chơi ngay, xong thì về lại trang Toán.
+  // Mở thẳng thu-thach.html thì có màn lọc đầy đủ và bảng độ phủ.
+  const wanted = new URLSearchParams(location.search).get('mang');
+  const direct = wanted === 'tron' || Object.prototype.hasOwnProperty.call(P.TOPICS, wanted) ? wanted : null;
+  const topics = () => direct ? (direct === 'tron' ? [] : [direct]) : store.topics;
+  const leave = () => {
+    if (direct) { location.replace('toan.html'); return; }
+    renderHome();
+    show('tt-home');
+  };
+
   let queue = [], index = 0, puzzle = null, tries = 0, done = false, results = [];
   let steps = [], step = 0;
 
   const matching = () => P.TYPES.filter(t =>
     (store.source === 'all' || t.sources.includes(store.source)) &&
-    (!store.topics.length || store.topics.includes(t.topic)));
+    (!topics().length || topics().includes(t.topic)));
 
   function chips(box, items, isOn, toggle) {
     box.innerHTML = '';
@@ -195,7 +206,7 @@
     s.done++;
     if (ok) s.right++;
     save();
-    results.push({ first, topic: type.topic });
+    results.push({ first, ok, topic: type.topic });
     $('tt-msg').textContent = ok ? (first ? '🌟 Đúng rồi!' : '👏 Đúng rồi, giỏi lắm!')
       : canExplain() ? 'Chưa đúng. Bấm “Xem cách làm” nhé.' : 'Chưa đúng. Câu sau mình cố lên nhé!';
     const actions = $('tt-actions');
@@ -210,10 +221,23 @@
     index++;
     if (index < queue.length) { ask(); return; }
     const stars = results.filter(r => r.first).length;
+    const reward = give('challenge');
     const weak = [...new Set(results.filter(r => !r.first).map(r => P.TOPICS[r.topic]))];
     $('tt-result').textContent = `🎉 Đúng ngay lần đầu: ${stars}/${results.length}`;
+    $('tt-stars').textContent = `+${reward.earned} ⭐`;
     $('tt-review').textContent = weak.length ? `Lần sau luyện thêm: ${weak.join(', ')}.` : 'Tất cả đều đúng ngay!';
     show('tt-done');
+    HCM.toastStickers(reward.newlyUnlocked);
+    HCM.launchConfetti();
+  }
+
+  // Cộng vào túi sao chung: 1 sao cho mỗi câu đúng ngay lần đầu
+  function give(kind) {
+    return HCM.STORAGE.completeMath({
+      kind,
+      stars: results.filter(r => r.first).length,
+      areas: [...new Set(results.filter(r => r.ok).map(r => r.topic))]
+    });
   }
 
   /* ---- Lời giải chiếu ngay trên hình đề. Bé tự bấm Tiếp, xem kịp rồi mới sang bước sau. ---- */
@@ -288,8 +312,12 @@
   }
 
   $('tt-start').addEventListener('click', start);
-  $('tt-again').addEventListener('click', () => { renderHome(); show('tt-home'); });
-  $('tt-quit').addEventListener('click', () => { renderHome(); show('tt-home'); });
+  $('tt-again').addEventListener('click', leave);
+  // Dừng giữa chừng vẫn được giữ số sao đã làm
+  $('tt-quit').addEventListener('click', () => {
+    if (results.length) give('partial');
+    leave();
+  });
   $('tt-prev').addEventListener('click', () => frame(step - 1));
   $('tt-fwd').addEventListener('click', () => frame(step + 1));
   $('tt-compact').addEventListener('click', () => {
@@ -301,7 +329,9 @@
   $('tt-de').addEventListener('click', () => $('tt-de').classList.toggle('open'));
   $('tt-replay').addEventListener('click', () => frame(step));
   $('tt-stage').addEventListener('click', () => frame(step)); // chạm vào hình để xem lại bước này
+  HCM.STORAGE.updateSettings({ lastSubject: 'math' });
   renderHome();
+  if (direct && matching().length) start();
 
   // Để kiểm thử: mở một dạng cụ thể.
   window.HCM_TT = { open(id) { queue = [P.TYPES.find(t => t.id === id)]; index = 0; results = []; show('tt-play'); ask(); return puzzle; }, explain, frame, count: () => steps.length };

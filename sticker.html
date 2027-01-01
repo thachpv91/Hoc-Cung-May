@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sổ Sticker ☁️ Học Cùng Mây</title>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M18 46h29c7.2 0 13-5.4 13-12 0-6-4.7-11-10.8-11.9C47.4 15.2 41 10 33.4 10c-8.2 0-15 6-16.2 13.7C11.4 24.5 7 29.3 7 35c0 6.1 4.9 11 11 11z' fill='%23ffffff' stroke='%2360a5fa' stroke-width='3'/%3E%3Ccircle cx='25' cy='33' r='2.5' fill='%23334155'/%3E%3Ccircle cx='39' cy='33' r='2.5' fill='%23334155'/%3E%3Cpath d='M28 38q4 4 8 0' fill='none' stroke='%23334155' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='37' r='2.5' fill='%23fda4af' opacity='0.7'/%3E%3Ccircle cx='43' cy='37' r='2.5' fill='%23fda4af' opacity='0.7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="giao-dien.css">
+</head>
+<body class="toan" data-man="mon">
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="app">
+    <header>
+      <a class="tron" id="lui" href="index.html" aria-label="Quay lại"></a>
+      <h1 id="tieu-de"></h1>
+      <span class="sao" id="sao"></span>
+    </header>
+    <main class="so" id="so"></main>
+  </div>
+  <div class="overlay hidden" id="sticker-overlay" role="dialog" aria-modal="true" aria-labelledby="sticker-modal-name">
+    <div class="sticker-modal">
+      <button type="button" class="sticker-close" id="btn-sticker-close" aria-label="Đóng">✕</button>
+      <div class="sticker-stage">
+        <div class="sticker-sunburst" id="sticker-sunburst"></div>
+        <button type="button" class="sticker-big" id="sticker-big"></button>
+      </div>
+      <h3 id="sticker-modal-name"></h3>
+      <p id="sticker-modal-desc" aria-live="polite"></p>
+      <div class="sticker-nav">
+        <button type="button" id="btn-sticker-prev" aria-label="Sticker trước">◀</button>
+        <span id="sticker-modal-pos"></span>
+        <button type="button" id="btn-sticker-next" aria-label="Sticker sau">▶</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/illustrations.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/hinh.js"></script>
+  <script src="js/chung.js"></script>
+  <script src="js/so-sticker.js"></script>
+</body>
+</html>

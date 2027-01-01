@@ -62,3 +62,4 @@
 @media (prefers-reduced-motion: reduce) { .ot-tien i { transition: none; } }
 .ot-hinhnho { display: inline-flex; vertical-align: middle; margin: 0 4px; }
 .ot-hinhnho svg { width: 48px; height: 48px; }
+.ot-sao { margin: 0; color: var(--gold-dark); font: 800 2rem var(--font-display); }

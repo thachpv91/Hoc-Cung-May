@@ -1,5 +1,7 @@
 /* =========================================================
-   Học Cùng Mây — Lưu tiến trình học tập (localStorage)
+   Học Cùng Mây — Hồ sơ của bé (localStorage), dùng chung cho mọi môn.
+   Trang chọn môn và Toán nạp file này mà không cần js/data.js;
+   chỉ các hàm về từ vựng mới cần HCM.DATA.
    ========================================================= */
 
 window.HCM = window.HCM || {};
@@ -12,6 +14,11 @@ window.HCM = window.HCM || {};
   const MAX_GROUPS = 20;
   const LAYOUTS = ['tab', 'classic'];
   const STUDY_MODES = ['full', 'kid'];
+  const SUBJECTS = ['english', 'math'];
+  const SEMESTER_IDS = ['hk1', 'hk2', 'all'];
+  const PRACTICE_KEY = 'hcm_bo_sung_v1';   // js/on-tap.js
+  const CHALLENGE_KEY = 'hcm_thuthach_v1'; // js/thu-thach.js
+  const MATH_LESSONS = 41;
 
   function sanitizeName(raw) {
     if (typeof raw !== 'string') return '';
@@ -38,26 +45,32 @@ window.HCM = window.HCM || {};
         uiLayout: 'tab',
         studyUiMode: 'full',
         lastUnit: 1,
-        activeSemester: null
+        activeSemester: null,
+        lastSubject: null,
+        advancedMath: null, // null: ba mẹ chưa chọn, xem normalize()
+        mathLesson: 0,      // bài Toán ở lớp đang học đến, 0 là chưa chọn
+        linkName: '',       // tên và nâng cao đã nhận từ link, để không ghi đè lần sau
+        linkAdvanced: false
       },
+      math: { challenges: 0, areas: [], practice: [], exams: {} },
       customReviewGroups: []
     };
   }
 
   let state = load();
-  applyNameFromUrl();
+  applyLinkFromUrl();
   applyLayoutFromUrl();
 
   function load() {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
+      if (!raw) return normalize(defaultState());
       const parsed = JSON.parse(raw);
       return normalize(Object.assign(defaultState(), parsed, {
         settings: Object.assign(defaultState().settings, (parsed && parsed.settings) || {})
       }));
     } catch (_e) {
-      return defaultState();
+      return normalize(defaultState());
     }
   }
 
@@ -77,8 +90,34 @@ window.HCM = window.HCM || {};
       .sort((a, b) => a - b);
   }
 
+  function readJson(key) {
+    try {
+      const value = JSON.parse(window.localStorage.getItem(key));
+      return value && typeof value === 'object' ? value : null;
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  function writeJson(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch (_e) {}
+  }
+
   function normalize(next) {
     const s = next.settings;
+    if (!SUBJECTS.includes(s.lastSubject)) s.lastSubject = null;
+    // Máy đã từng chơi Thử thách thì bật sẵn, máy khác thì ẩn
+    if (typeof s.advancedMath !== 'boolean') s.advancedMath = !!readJson(CHALLENGE_KEY);
+    if (!Number.isInteger(s.mathLesson) || s.mathLesson < 0 || s.mathLesson > MATH_LESSONS) s.mathLesson = 0;
+    const m = next.math && typeof next.math === 'object' ? next.math : {};
+    next.math = {
+      challenges: Number(m.challenges) || 0,
+      areas: Array.isArray(m.areas) ? m.areas : [],
+      practice: Array.isArray(m.practice) ? m.practice : [],
+      exams: m.exams && typeof m.exams === 'object' ? m.exams : {}
+    };
     if (!LAYOUTS.includes(s.uiLayout)) s.uiLayout = 'tab';
     if (!STUDY_MODES.includes(s.studyUiMode)) s.studyUiMode = 'full';
     if (!Number.isInteger(s.lastUnit) || s.lastUnit < 1) s.lastUnit = 1;
@@ -100,16 +139,23 @@ window.HCM = window.HCM || {};
     } catch (_e) {}
   }
 
-  function applyNameFromUrl() {
+  // ?ten=Sóc và ?nangcao=1. Mỗi giá trị chỉ nhận một lần: ba mẹ đổi lại ở Góc Ba Mẹ
+  // rồi quay về trang còn tham số cũ thì không bị ghi đè.
+  function applyLinkFromUrl() {
     try {
       if (!window.location || !window.location.search) return;
       const params = new URLSearchParams(window.location.search);
-      const fromUrl = params.get('ten') || params.get('name');
-      const clean = sanitizeName(fromUrl);
-      if (clean) {
-        state.settings.childName = clean;
-        save();
+      const s = state.settings;
+      const clean = sanitizeName(params.get('ten') || params.get('name'));
+      if (clean && clean !== s.linkName) {
+        s.childName = clean;
+        s.linkName = clean;
       }
+      if (params.get('nangcao') === '1' && !s.linkAdvanced) {
+        s.advancedMath = true;
+        s.linkAdvanced = true;
+      }
+      save();
     } catch (_e) {}
   }
 
@@ -164,6 +210,35 @@ window.HCM = window.HCM || {};
     return state.settings;
   }
 
+  // Tháng 1–5 là học kỳ 2
+  function getSemesterByDate() {
+    return new Date().getMonth() + 1 <= 5 ? 'hk2' : 'hk1';
+  }
+
+  function getSemester() {
+    const saved = state.settings.activeSemester;
+    return SEMESTER_IDS.includes(saved) ? saved : getSemesterByDate();
+  }
+
+  function getChallengeSource() {
+    const saved = readJson(CHALLENGE_KEY);
+    return saved && ['mfk', 'timo'].includes(saved.source) ? saved.source : 'all';
+  }
+
+  function setChallengeSource(source) {
+    writeJson(CHALLENGE_KEY, Object.assign({}, readJson(CHALLENGE_KEY), { source }));
+  }
+
+  function getChallengeStats() {
+    const saved = readJson(CHALLENGE_KEY);
+    return (saved && saved.stats) || {};
+  }
+
+  function getPracticeScores() {
+    const saved = readJson(PRACTICE_KEY);
+    return (saved && saved.diem) || {};
+  }
+
   function recordWord(wordId, isCorrect) {
     if (!wordId || !HCM.DATA.VOCAB[wordId]) return;
     if (!state.wordStats[wordId]) {
@@ -202,6 +277,14 @@ window.HCM = window.HCM || {};
     if (coreModes.every(m => !!mc[m])) unlock('all_modes');
     if (state.bestExamScore !== null && state.bestExamScore >= 9) unlock('exam_champ');
 
+    const m = state.math;
+    if (m.challenges >= 1) unlock('math_challenge');
+    if (m.areas.length >= 7) unlock('math_areas');
+    if (m.practice.length >= 3) unlock('math_practice_3');
+    if (m.practice.length >= 11) unlock('math_practice_all');
+    if (Object.keys(m.exams).length >= 1) unlock('math_exam');
+    if (Object.values(m.exams).some(score => score >= 9)) unlock('math_exam_9');
+
     return newly;
   }
 
@@ -229,6 +312,24 @@ window.HCM = window.HCM || {};
     const newly = checkStickers();
     save();
     return { stars: state.stars, newlyUnlocked: newly };
+  }
+
+  // Kết thúc một lượt Toán. result: { kind: 'challenge' | 'practice' | 'exam' | 'partial',
+  // stars, id, score10, areas }. 'partial' chỉ cộng sao (dừng giữa chừng, luyện lại câu sai).
+  function completeMath(result) {
+    const m = state.math;
+    const before = state.stars;
+    const done = result.kind !== 'partial';
+    // Làm trọn lượt thì có ít nhất 2 sao, như Tiếng Anh
+    state.stars += Math.max(done ? 2 : 0, result.stars || 0);
+    (result.areas || []).forEach(a => { if (!m.areas.includes(a)) m.areas.push(a); });
+    if (done) state.gamesPlayed += 1;
+    if (result.kind === 'challenge') m.challenges += 1;
+    if (result.kind === 'practice' && !m.practice.includes(result.id)) m.practice.push(result.id);
+    if (result.kind === 'exam') m.exams[result.id] = Math.max(m.exams[result.id] || 0, result.score10 || 0);
+    const newly = checkStickers();
+    save();
+    return { stars: state.stars, earned: state.stars - before, newlyUnlocked: newly };
   }
 
   function getMasteredWordCount() {
@@ -287,8 +388,19 @@ window.HCM = window.HCM || {};
     state.settings = keptSettings;
     state.customReviewGroups = keptGroups;
     save();
+    // Toán: xóa kết quả, giữ các lựa chọn (nguồn dạng bài, kiểu xem lời giải)
+    const challenge = readJson(CHALLENGE_KEY);
+    if (challenge) writeJson(CHALLENGE_KEY, Object.assign(challenge, { stats: {} }));
+    const practice = readJson(PRACTICE_KEY);
+    if (practice) writeJson(PRACTICE_KEY, Object.assign(practice, { diem: {} }));
     return state;
   }
+
+  // Quay lại bằng nút của trình duyệt có thể trả về trang cũ còn giữ hồ sơ cũ trong bộ nhớ;
+  // tải lại để không ghi đè kết quả vừa làm ở trang khác.
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) window.location.reload();
+  });
 
   HCM.STORAGE = {
     DEFAULT_CHILD_NAME,
@@ -297,6 +409,13 @@ window.HCM = window.HCM || {};
     getState,
     getSettings,
     updateSettings,
+    getSemesterByDate,
+    getSemester,
+    getChallengeSource,
+    setChallengeSource,
+    getChallengeStats,
+    getPracticeScores,
+    completeMath,
     recordWord,
     addStars,
     completeMode,

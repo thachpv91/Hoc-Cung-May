@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xem mockup v1: điện thoại và iPad ngang</title>
+<style>
+body{margin:0;background:#2b3644;color:#fff;font:600 15px/1.4 system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px 20px;background:#1c2530;position:sticky;top:0;z-index:2}
+nav div{display:flex;gap:4px;align-items:center}
+button{font:inherit;color:#fff;background:#3a4859;border:0;border-radius:8px;padding:9px 13px;cursor:pointer}
+button[aria-pressed=true]{background:#ffc83d;color:#1c2530}
+button:focus-visible{outline:3px solid #fff}
+main{display:flex;flex-wrap:wrap;gap:28px;padding:20px;align-items:flex-start}
+figure{margin:0}
+figcaption{margin-bottom:8px;color:#c5d1de}
+.khung{border:12px solid #11171e;border-radius:34px;overflow:hidden;background:#fff;box-sizing:content-box}
+iframe{border:0;display:block;transform-origin:0 0}
+</style>
+</head>
+<body>
+<nav>
+  <div data-k="be"><button data-v="may">Máy của Mây</button><button data-v="khac">Máy bé khác</button></div>
+  <div data-k="hk"><button data-v="1">Học kỳ 1</button><button data-v="2">Học kỳ 2</button></div>
+  <div data-k="man"><button data-v="mon">Chọn môn</button><button data-v="toan">Trang Toán</button><button data-v="sach">Sách</button><button data-v="on">Ôn tập</button><button data-v="thi">Thi thử</button><button data-v="bame">Góc Ba Mẹ</button></div>
+</nav>
+<main></main>
+<script>
+const T = { be: 'may', hk: '2', man: 'mon' };
+const KHUNG = [['iPad ngang 1180 × 820', 1180, 820], ['Điện thoại 390 × 844', 390, 844], ['iPad dọc 820 × 1180', 820, 1180]];
+const main = document.querySelector('main');
+function ve() {
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', T[b.parentNode.dataset.k] === b.dataset.v));
+  const tl = Math.min(1, (innerWidth - 120) / (1180 + 390));
+  main.innerHTML = KHUNG.map(([t, w, h]) => { const s = Math.min(Math.max(tl, .62), (innerWidth - 64) / w); return `<figure><figcaption>${t}</figcaption><div class="khung" style="width:${w * s}px;height:${h * s}px"><iframe title="${t}" src="mockup.html?be=${T.be}&hk=${T.hk}&_=${Date.now()}#${T.man}" width="${w}" height="${h}" style="transform:scale(${s})"></iframe></div></figure>`; }).join('');
+}
+document.querySelector('nav').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.parentNode.dataset.k; T[k] = b.dataset.v; if (k === 'be') T.hk = b.dataset.v === 'may' ? '2' : '1'; ve(); };
+ve();
+</script>
+</body>
+</html>

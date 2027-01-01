@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mockup v1: chọn môn và trang chủ Toán</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* Màu môn: Toán và Tiếng Việt lấy từ mockup sách đã duyệt; Tiếng Anh lấy xanh lá của nút "Học tiếp" trong app */
+:root{color-scheme:light;--ink:#1f2d3d;--soft:#4d6075;--sun:#ffc83d;--sun-d:#d79a12;--red:#d8412f;--ok:#2c9a57;
+  --c:#1a78bf;--d:#125a92;--t:#e8f4fd;--desk:#cfe6f7;--gap:14px;--r:24px}
+.anh{--c:#23a05a;--d:#14713d;--t:#e3f6ea}
+.toan{--c:#1a78bf;--d:#125a92;--t:#e8f4fd}
+.viet{--c:#a83a6c;--d:#7f2850;--t:#fdf0f4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;background:var(--desk);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body[data-man=mon]{background:linear-gradient(170deg,#dcf1ff,#eef8ff 45%,#fff9ee) fixed}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,button,.num,.ten{font-family:'Baloo 2',Nunito,system-ui,sans-serif;font-weight:800}
+button{border:0;background:none;color:inherit;font-size:1rem;cursor:pointer;touch-action:manipulation;padding:0}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+svg{display:block;width:100%;height:100%;overflow:visible}
+[hidden]{display:none!important}
+#app{min-height:100%;display:flex;flex-direction:column;max-width:1240px;margin:auto;padding:0 max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom))}
+
+/* ---- Thanh trên: dùng chung cho mọi môn ---- */
+header{display:flex;align-items:center;gap:10px;padding:12px 0;flex:none}
+header h1{font-size:1.6rem;line-height:1;flex:1;padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tron{width:50px;height:50px;border-radius:17px;background:#fff;box-shadow:0 4px 0 rgba(30,60,90,.2);display:grid;place-items:center;flex:none}
+.tron svg{width:30px;height:30px}
+.tron .may svg{width:42px;height:37px}
+.sao{height:50px;padding:0 14px 0 10px;border-radius:17px;background:#fff;box-shadow:0 4px 0 rgba(30,60,90,.2);display:flex;align-items:center;gap:6px;font-size:1.25rem;flex:none}
+.sao svg{width:28px;height:28px}
+button:active:not(:disabled){transform:translateY(3px)}
+
+/* ---- Màn chọn môn ---- */
+.chao{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 0 4px;flex:none}
+.chao h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;padding-top:.15em}
+.chao .may{width:92px;height:80px}
+.mon{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:58px 8px 22px;align-items:stretch;max-height:520px;margin-block:auto}
+.cua{position:relative;border:7px solid #fff;border-radius:38px;background:var(--t);box-shadow:0 12px 0 var(--c),0 24px 34px rgba(36,59,83,.16);display:flex;flex-direction:column;text-align:center}
+.cua .tranh{flex:1;min-height:0;padding:14px 12px 4px}
+.cua .ten{background:var(--c);color:#fff;font-size:clamp(1.5rem,2.9vw,2.2rem);line-height:1;padding:18px 8px 13px;border-radius:0 0 30px 30px}
+.cua:active{box-shadow:0 7px 0 var(--c)!important;transform:translateY(5px)!important}
+.cua .may{position:absolute;width:112px;height:98px;top:-82px;left:50%;margin-left:-56px;animation:nhun 2.6s ease-in-out infinite}
+@keyframes nhun{50%{transform:translateY(-6px)}}
+.cua.cho{box-shadow:0 12px 0 #b9c6d4,0 24px 34px rgba(36,59,83,.1);background:#f1f5f9}
+.cua.cho .tranh{filter:grayscale(1);opacity:.42}
+.cua.cho .ten{background:#8797a8}
+.cua.cho .nhan{position:absolute;left:50%;top:15%;transform:translate(-50%,-50%);background:#fff;border-radius:999px;padding:9px 20px 5px;font:800 1.25rem 'Baloo 2';white-space:nowrap;color:var(--soft);box-shadow:0 4px 0 rgba(30,60,90,.16)}
+.cua.lac{animation:lac .4s}
+@keyframes lac{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+/* ---- Trang chủ Toán: mặt bàn hai khu ---- */
+.ban{flex:1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;padding:4px 0 12px;max-height:720px}
+.ban.mot{grid-template-columns:minmax(0,1fr)}
+.thach{background:var(--d);border-radius:34px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 0 #0c416b}
+.thach h2,.lop h2{font-size:1.5rem;line-height:1;padding:6px 6px 0}
+.thach h2{color:#fff}
+.o9{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.manh{background:#fff;border-radius:var(--r);box-shadow:0 6px 0 #9cc9ea;padding:10px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.manh .hinh{flex:1;min-height:0;width:100%}
+.manh .ten{font-size:1.15rem;line-height:1;padding-top:4px}
+.cham{display:flex;gap:5px;height:11px}
+.cham i{width:11px;height:11px;border-radius:50%;background:#d5e4f0}
+.cham i.co{background:var(--ok)}
+.choi{grid-column:span 2;background:var(--sun);box-shadow:0 6px 0 var(--sun-d);border-radius:var(--r);padding:8px 22px 8px 12px;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:6px}
+.choi .hinh{height:100%;min-height:0}
+.choi .nut{width:min(100%,104px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 5px 0 var(--sun-d);display:grid;place-items:center;justify-self:end;animation:tho 2.2s ease-in-out infinite}
+.choi .nut svg{width:46%;height:46%;margin-left:10%}
+@keyframes tho{50%{transform:scale(1.06)}}
+.lop{display:flex;flex-direction:column;gap:12px;padding-top:18px}
+.lop h2{color:var(--d)}
+.vat3{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1.45fr) minmax(0,1fr);gap:18px 16px}
+.vat{background:#fff;border-radius:28px;box-shadow:0 8px 0 #9cc9ea;padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.vat .hinh{flex:1;min-height:0;width:100%}
+.vat .hinh{position:relative}.vat .hinh svg{position:absolute;inset:0}
+.vat .ten{font-size:1.4rem;line-height:1;padding-top:6px}
+.vat small{font:800 1rem/1.2 Nunito;color:var(--soft)}
+.vat.sach{grid-column:1/-1}
+/* Bé khác: chỉ phần trên lớp, ba vật to bằng cả mặt bàn */
+.mot .lop{padding-top:0}
+.mot .lop h2{display:none}
+.mot .vat3{grid-template-columns:1.5fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+.mot .vat.sach{grid-column:1;grid-row:1/3}
+.mot .ten{font-size:1.8rem}
+
+/* ---- Trang con ---- */
+.kihoc{display:flex;background:#fff;border-radius:17px;padding:5px;box-shadow:0 4px 0 rgba(30,60,90,.2);flex:none}
+.kihoc button{height:40px;padding:3px 14px 0;border-radius:12px;font-size:1.05rem}
+.kihoc [aria-pressed=true]{background:var(--c);color:#fff}
+.chude{margin:10px 0 24px}
+.chude>h2{display:flex;align-items:center;gap:12px;font-size:1.3rem;line-height:1.15;color:var(--d);margin-bottom:12px}
+.chude>h2 span{width:56px;height:46px;flex:none}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px 14px}
+.bai{background:#fff;border-radius:20px;box-shadow:0 6px 0 #9cc9ea;padding:10px 14px 12px;text-align:left;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 10px;position:relative;align-content:start}
+.bai .num{font-size:2.3rem;line-height:1;color:var(--c);padding-top:6px}
+.bai .ten{grid-column:1/-1;font-size:1.05rem;line-height:1.2}
+.bai .dau{justify-self:end;width:28px;height:28px}
+.bai.nay{background:var(--sun);box-shadow:0 6px 0 var(--sun-d)}
+.bai.nay .num{color:var(--ink)}
+.bai.nay .may{position:absolute;right:6px;top:-26px;width:70px;height:62px}
+.dang{background:#fff;border-radius:22px;box-shadow:0 6px 0 #9cc9ea;padding:12px 10px 10px;text-align:center}
+.dang .hinh{height:92px}
+.dang .ten{font-size:1.1rem;line-height:1.15;padding-top:8px}
+.to{position:relative;background:#fff;border-radius:6px 26px 6px 6px;box-shadow:0 6px 0 #9cc9ea;aspect-ratio:4/4.6;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.to::after{content:'';position:absolute;top:0;right:0;width:30px;height:30px;background:linear-gradient(45deg,#9cc9ea 50%,var(--desk) 50%);border-radius:0 0 0 8px}
+.to .num{font-size:3.4rem;line-height:1;padding-top:14px;color:var(--d)}
+.to .diem{width:58px;height:58px;border:4px solid var(--red);border-radius:50%;color:var(--red);font:800 1.5rem/54px 'Baloo 2';text-align:center;transform:rotate(-9deg);padding-top:1px}
+.to .chua{width:58px;height:58px;border:4px dashed #c3d2df;border-radius:50%}
+
+/* ---- Góc Ba Mẹ: chữ bình thường, cho người lớn ---- */
+.bm{max-width:760px;margin:0 auto;width:100%;display:grid;gap:16px;padding-bottom:24px}
+.bm section{background:#fff;border-radius:22px;padding:18px 20px;display:grid;gap:14px}
+.bm h2{font-size:1.25rem;line-height:1.1;color:var(--d)}
+.dong{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.dong>span{flex:1 1 220px}
+.dong small{display:block;font-weight:700;color:var(--soft);font-size:.92rem;line-height:1.35}
+.doan{display:flex;background:var(--t);border-radius:14px;padding:4px}
+.doan button{min-height:44px;padding:3px 16px 0;border-radius:11px}
+.doan [aria-pressed=true]{background:var(--c);color:#fff}
+.bm input,.bm select{font:800 1rem Nunito;color:var(--ink);height:48px;border:3px solid #c5dced;border-radius:14px;padding:0 12px;background:#fff;max-width:100%}
+.lk{font:700 .95rem/1.4 ui-monospace,Menlo,monospace;background:var(--t);border-radius:12px;padding:10px 12px;word-break:break-all}
+
+/* ---- Hộp thoại ---- */
+dialog{border:0;border-radius:30px;padding:26px 24px 22px;max-width:min(480px,calc(100vw - 32px));color:var(--ink);text-align:center;box-shadow:0 20px 60px rgba(10,40,70,.4)}
+dialog::backdrop{background:rgba(12,50,82,.55)}
+dialog h2{font-size:1.5rem;line-height:1.15}
+dialog p{margin-top:8px;color:var(--soft)}
+.hai{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.hai .vat{background:var(--t)}
+.hai .hinh{height:96px;flex:none}
+.dong2{margin-top:18px;min-height:50px;padding:4px 28px 0;border-radius:16px;background:var(--sun);box-shadow:0 5px 0 var(--sun-d);font-size:1.15rem}
+
+/* iPad dọc và điện thoại: xếp một cột. Thử thách lên trước */
+@media(max-width:899px){
+  .ban{grid-template-columns:minmax(0,1fr);max-height:none;gap:22px}
+  .o9{grid-template-rows:repeat(3,clamp(102px,13.2vh,190px))}
+  .lop{padding-top:0}
+  .vat3{grid-template-rows:clamp(118px,16vh,250px) clamp(122px,16vh,210px)}
+  .mot .vat3{grid-template-columns:1fr 1fr;grid-template-rows:minmax(230px,1.5fr) minmax(150px,1fr)}
+  .mot .vat.sach{grid-column:1/-1;grid-row:auto}
+}
+@media(max-width:699px){
+  :root{--gap:10px;--r:19px}
+  #app{padding-inline:12px}
+  header{gap:8px;padding:10px 0}
+  .tron,.sao{height:46px}.tron{width:46px}
+  .mon{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(128px,1fr));gap:30px;padding:30px 2px 22px;max-height:none}
+  .cua{flex-direction:row;border-width:6px;border-radius:30px;box-shadow:0 9px 0 var(--c),0 16px 26px rgba(36,59,83,.14)}
+  .cua.cho{box-shadow:0 9px 0 #b9c6d4}
+  .cua .tranh{flex:1.1;padding:12px}
+  .cua .ten{flex:1;display:grid;place-items:center;border-radius:0 23px 23px 0;padding:8px 8px 2px;font-size:1.65rem}
+  .cua .may{left:auto;right:16px;margin:0;width:82px;height:72px;top:-52px}
+  .cua.cho .nhan{left:27%;top:17%;font-size:1.1rem;padding:6px 16px 2px}
+  .chao .may{width:70px;height:60px}
+  .thach{border-radius:26px;padding:12px;margin-inline:-4px}
+  .thach h2,.lop h2{font-size:1.3rem}
+  .manh{padding:8px 5px 7px}
+  .manh .ten{font-size:1.02rem}
+  .choi{padding:6px 12px 6px 8px}
+  .vat{border-radius:22px}
+  .vat3{gap:16px 12px}
+  .vat.sach:not(.mot *){flex-direction:row;gap:12px;padding-right:22px}
+  .ban:not(.mot) .vat.sach .hinh{flex:1.6;height:100%}
+  .ban:not(.mot) .vat.sach .chu{flex:1}
+  .mot .ten{font-size:1.5rem}
+  .luoi{grid-template-columns:repeat(2,1fr)}
+  .luoi.ba{grid-template-columns:repeat(3,1fr)}
+  .to{padding:8px}.to .num{font-size:2.7rem;padding-top:10px}.to .diem,.to .chua{width:48px;height:48px;line-height:44px;font-size:1.25rem}
+  header.co-ki{flex-wrap:wrap}
+  .kihoc button{padding-inline:11px}
+}
+/* Điện thoại xoay ngang, thấp: cho cuộn, đừng ép */
+@media(max-height:560px) and (min-width:700px){.ban{max-height:none;min-height:520px}.mon{min-height:330px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="hop"></dialog>
+<script>
+'use strict';
+/* Trạng thái mẫu. Tham số: ?be=may|khac  &hk=1|2  rồi #mon, #toan, #sach, #on, #thi, #bame */
+const q = new URLSearchParams(location.search);
+const may = q.get('be') !== 'khac';
+const S = { ten: q.get('ten') || (may ? 'Mây' : 'Sóc'), nangCao: may, cachLam: true, hk: +(q.get('hk') || (may ? 2 : 1)), sao: may ? 128 : 0, mon: may ? 'toan' : null,
+  bai: 0, nguon: 'all', vao: '', tang: '', kemNC: false };
+S.bai = S.hk === 2 ? 21 : may ? 20 : 5; S.ki = S.hk;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ================= Hình vẽ ================= */
+const svg = (w, h, b) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${b}</svg>`;
+const I = '#1f2d3d', B = '#1a78bf', Y = '#ffc83d', R = '#d8412f', G = '#2c9a57';
+const chu = (x, y, t, s = 30, f = I, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${s}" fill="${f}">${t}</text>`;
+// Bé Mây: lấy đúng nét vẽ trong js/illustrations.js
+const MAY = `<span class="may">${svg(160, 140, `<path d="M40 114C20 114 10 98 14 82C16 70 26 62 38 62C40 42 58 28 80 28C102 28 120 42 122 62C134 62 144 72 146 84C148 100 136 114 118 114Z" fill="#fff" stroke="#38bdf8" stroke-width="5" stroke-linejoin="round"/><ellipse cx="48" cy="88" rx="9" ry="5.500" fill="#fda4af" opacity=".72"/><ellipse cx="112" cy="88" rx="9" ry="5.500" fill="#fda4af" opacity=".72"/><path d="M54 80Q62 70 70 80M90 80Q98 70 106 80" fill="none" stroke="#1e293b" stroke-width="4.500" stroke-linecap="round"/><path d="M68 88Q80 106 92 88Z" fill="#fb7185" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>`)}</span>`;
+// Khối lập phương nhìn nghiêng
+const khoi = (x, y, s, m) => { const k = { b: ['#8cc8f2', '#1a78bf', '#4c9fdb'], y: ['#ffe28a', '#dea31c', '#ffc83d'], r: ['#f5a093', '#b53222', '#e2604f'], g: ['#94d9ae', '#21794a', '#3fb06d'] }[m], w = s * .87, h = s / 2;
+  const p = (pts, f) => `<path d="M${pts.map(a => a.join(' ')).join('L')}Z" fill="${f}" stroke="${I}" stroke-width="2.500" stroke-linejoin="round"/>`;
+  return p([[x, y - h], [x + w, y], [x, y + h], [x - w, y]], k[0]) + p([[x - w, y], [x, y + h], [x, y + h + s], [x - w, y + s]], k[2]) + p([[x + w, y], [x, y + h], [x, y + h + s], [x + w, y + s]], k[1]); };
+const sao = `<path d="M24 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2z" fill="${Y}" stroke="#c98a06" stroke-width="2.500" stroke-linejoin="round"/>`;
+const vuong = (x, y, s, f, t, tf = '#fff') => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s * .2}" fill="${f}" stroke="${I}" stroke-width="2.500"/>${t != null ? chu(x + s / 2, y + s * .73, t, s * .64, tf) : ''}`;
+const hoi = (x, y, s) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s * .2}" fill="#fff" stroke="${B}" stroke-width="3" stroke-dasharray="6 5"/>${chu(x + s / 2, y + s * .74, '?', s * .66, B)}`;
+const cham = (n, x, y, f, s = 9, cot = 3) => Array.from({ length: n }, (_, i) => `<circle cx="${x + (i % cot) * s * 2.5}" cy="${y + Math.floor(i / cot) * s * 2.5}" r="${s}" fill="${f}" stroke="${I}" stroke-width="2"/>`).join('');
+
+const H = {
+  // Ba môn
+  anh: svg(240, 200, `<path d="M26 22H214Q232 22 232 40V118Q232 136 214 136H112L74 172L78 136H26Q8 136 8 118V40Q8 22 26 22Z" fill="#fff" stroke="${I}" stroke-width="4" stroke-linejoin="round"/>${chu(76, 110, 'Aa', 82, '#23a05a')}<path d="M180 58Q164 46 150 58Q134 76 150 102Q164 118 180 110Q196 118 210 102Q226 76 210 58Q196 46 180 58Z" fill="${R}" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M180 58Q178 44 186 34" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round"/><path d="M186 44Q204 28 214 40Q202 54 186 44Z" fill="#5fc587" stroke="${I}" stroke-width="3"/>`),
+  toan: svg(240, 200, khoi(66, 134, 36, 'b') + khoi(128, 98, 36, 'y') + khoi(128, 134, 36, 'y') + khoi(190, 62, 36, 'r') + khoi(190, 98, 36, 'r') + khoi(190, 134, 36, 'r') + chu(66, 106, '1', 44, B) + chu(128, 70, '2', 44, '#b97f04') + chu(190, 34, '3', 44, R)),
+  viet: svg(240, 200, `<path d="M120 62Q70 34 12 50V168Q70 152 120 180Q170 152 228 168V50Q170 34 120 62Z" fill="#fff" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M120 62V180" stroke="${I}" stroke-width="4"/>${chu(66, 128, 'ă', 74, '#a83a6c')}${chu(174, 128, 'ê', 74, '#a83a6c')}`),
+  // Bảy mảng của Thử thách
+  quyluat: svg(160, 80, `<circle cx="20" cy="42" r="15" fill="${R}" stroke="${I}" stroke-width="2.500"/><rect x="44" y="27" width="30" height="30" rx="4" fill="${Y}" stroke="${I}" stroke-width="2.500"/><circle cx="98" cy="42" r="15" fill="${R}" stroke="${I}" stroke-width="2.500"/>${hoi(122, 26, 33)}`),
+  khonggian: svg(160, 92, khoi(80, 22, 20, 'y') + khoi(62.6, 52, 20, 'b') + khoi(97.4, 52, 20, 'b') .concat(khoi(80, 62, 20, 'b'))),
+  can: svg(160, 92, `<path d="M80 18V76M54 84H106L96 74H64Z" fill="${B}" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M26 22L134 22" stroke="${I}" stroke-width="5" stroke-linecap="round"/><path d="M8 52H52Q46 66 30 66Q14 66 8 52ZM108 52H152Q146 66 130 66Q114 66 108 52Z" fill="#8cc8f2" stroke="${I}" stroke-width="2.500"/><path d="M30 22L10 52M30 22L50 52M130 22L110 52M130 22L150 52" stroke="${I}" stroke-width="2"/><circle cx="30" cy="41" r="11" fill="${R}" stroke="${I}" stroke-width="2.500"/>${vuong(112, 34, 17, Y)}${vuong(131, 34, 17, Y)}`),
+  so: svg(160, 92, vuong(34, 46, 42, '#4c9fdb', '2') + vuong(84, 46, 42, '#4c9fdb', '3') + hoi(60, 2, 40)),
+  suyluan: svg(160, 92, [[30, 40, '#5fc587'], [80, 18, Y], [130, 52, '#f5a093']].map(([x, y, f]) => `<rect x="${x - 18}" y="${y}" width="36" height="${84 - y}" rx="17" fill="${f}" stroke="${I}" stroke-width="2.500"/><circle cx="${x - 6}" cy="${y + 15}" r="2.600" fill="${I}"/><circle cx="${x + 6}" cy="${y + 15}" r="2.600" fill="${I}"/><path d="M${x - 5} ${y + 21}q5 5 10 0" fill="none" stroke="${I}" stroke-width="2.500" stroke-linecap="round"/>`).join('') + `<path d="M4 86H156" stroke="${I}" stroke-width="4" stroke-linecap="round"/>`),
+  dem: svg(160, 92, `<rect x="42" y="8" width="76" height="76" rx="3" fill="#ffe9a8" stroke="${I}" stroke-width="5"/><path d="M80 8V84M42 46H118" stroke="${I}" stroke-width="5"/><rect x="42" y="8" width="38" height="38" fill="${R}" opacity=".55"/>`),
+  thoigian: svg(160, 92, `<rect x="40" y="14" width="80" height="72" rx="10" fill="#fff" stroke="${I}" stroke-width="3"/><path d="M40 34V24Q40 14 50 14H110Q120 14 120 24V34Z" fill="${R}" stroke="${I}" stroke-width="3"/><path d="M60 6V20M100 6V20" stroke="${I}" stroke-width="5" stroke-linecap="round"/>${chu(80, 74, '12', 38, I)}`),
+  tron: svg(200, 120, `<g transform="rotate(-9 60 62)"><path d="M18 24H50Q44 6 60 6Q76 6 70 24H102V54Q84 48 84 64Q84 80 102 74V106H18Z" fill="${B}" stroke="${I}" stroke-width="4" stroke-linejoin="round"/>${chu(50, 82, '?', 46, '#fff')}</g><g transform="translate(108 20) rotate(8 40 40)">${khoi(40, 22, 30, 'r')}</g>`),
+  choi: svg(40, 40, `<path d="M6 3V37L37 20Z" fill="${R}" stroke="${R}" stroke-width="5" stroke-linejoin="round"/>`),
+  // Ba vật trên lớp
+  on: svg(160, 120, `<rect x="14" y="10" width="132" height="100" rx="12" fill="#fff3cf" stroke="#a9701a" stroke-width="7"/>${[34, 60, 86].map((y, r) => `<path d="M18 ${y}H142" stroke="#a9701a" stroke-width="3"/>` + Array.from({ length: 5 }, (_, i) => `<circle cx="${i < [3, 2, 4][r] ? 32 + i * 19 : 128 - (4 - i) * 19}" cy="${y}" r="9.500" fill="${[R, B, G][r]}" stroke="${I}" stroke-width="2"/>`).join('')).join('')}`),
+  thi: svg(160, 120, `<path d="M34 6H106L128 28V114H34Z" fill="#fff" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M106 6V28H128" fill="#cfe6f7" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M48 32H88M48 48H74" stroke="#9cc9ea" stroke-width="6" stroke-linecap="round"/><g transform="rotate(-10 88 80)"><circle cx="88" cy="78" r="27" fill="none" stroke="${R}" stroke-width="4.500"/>${chu(88, 92, '10', 36, R)}</g>`),
+  hieu: svg(160, 120, `<path d="M80 10Q46 10 44 44Q44 60 58 72Q64 78 64 88H96Q96 78 102 72Q116 60 116 44Q114 10 80 10Z" fill="${Y}" stroke="${I}" stroke-width="4"/><path d="M66 98H94M71 108H89" stroke="${I}" stroke-width="6" stroke-linecap="round"/><path d="M66 48L76 58L95 37" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`),
+  // Chủ đề trong sách
+  cs10: svg(56, 46, cham(6, 10, 12, B, 7, 3)), phang: svg(56, 46, `<circle cx="15" cy="15" r="11" fill="${R}" stroke="${I}" stroke-width="2"/><rect x="31" y="4" width="22" height="22" fill="${Y}" stroke="${I}" stroke-width="2"/><path d="M28 24L42 44H14Z" fill="${G}" stroke="${I}" stroke-width="2"/>`),
+  cong: svg(56, 46, chu(28, 33, '+ −', 34, B)), khoi3: svg(56, 46, khoi(28, 12, 20, 'y')), on10: svg(56, 46, `<g transform="translate(5 0)">${sao}</g>`),
+  tram: svg(56, 46, Array.from({ length: 5 }, (_, i) => `<rect x="${5 + i * 7}" y="4" width="6" height="38" rx="3" fill="#5fc587" stroke="${I}" stroke-width="1.500"/>`).join('') + `<path d="M3 24H43" stroke="${R}" stroke-width="5"/><rect x="47" y="4" width="6" height="38" rx="3" fill="${Y}" stroke="${I}" stroke-width="1.500"/>`),
+  thuoc: svg(56, 46, `<rect x="2" y="14" width="52" height="20" rx="4" fill="${Y}" stroke="${I}" stroke-width="2"/><path d="M10 14v9M19 14v6M28 14v9M37 14v6M46 14v9" stroke="${I}" stroke-width="2"/>`),
+  dongho: svg(56, 46, `<circle cx="28" cy="23" r="20" fill="#fff" stroke="${B}" stroke-width="5"/><path d="M28 11V23H37" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`),
+  dau: svg(28, 28, `<circle cx="14" cy="14" r="13" fill="${G}"/><path d="M8 15l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>`),
+  sao: svg(48, 48, sao),
+  lui: svg(40, 40, `<path d="M25 7L11 20L25 33" fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`),
+  bame: svg(40, 40, `<circle cx="14" cy="12" r="7" fill="${I}"/><path d="M2 36Q2 22 14 22Q26 22 26 36Z" fill="${I}"/><circle cx="30" cy="20" r="5" fill="${B}"/><path d="M21 36Q21 27 30 27Q39 27 39 36Z" fill="${B}" stroke="#fff" stroke-width="2"/>`)
+};
+// Quyển sách mở: trang trái là số bài, trang phải là hình của bài
+const sachMo = n => { const phai = n >= 21
+    ? Array.from({ length: 10 }, (_, i) => `<rect x="${144 + i * 5.6}" y="38" width="5" height="62" rx="2.500" fill="#5fc587" stroke="${I}" stroke-width="1.200"/>`).join('') + `<path d="M141 70H203" stroke="${R}" stroke-width="7" stroke-linecap="round"/>` + [0, 1, 2].map(i => `<rect x="${209 + i * 8}" y="38" width="6" height="62" rx="3" fill="${Y}" stroke="${I}" stroke-width="1.500"/>`).join('')
+    : n === 5 ? [[150, 56], [172, 74], [150, 92]].map(([x, y]) => ca(x, y, R)).join('') + [[204, 64], [214, 88]].map(([x, y]) => ca(x, y, B)).join('')
+    : cham(8, 156, 58, B, 10, 4);
+  return svg(260, 140, `<path d="M130 28Q76 2 10 16V124Q76 110 130 134Q184 110 250 124V16Q184 2 130 28Z" fill="${B}" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M130 24Q78 2 20 12V114Q78 102 130 124Q182 102 240 114V12Q182 2 130 24Z" fill="#fff" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><path d="M130 24V124" stroke="${I}" stroke-width="3"/>${chu(75, 92, n, 66, B)}${phai}`); };
+const ca = (x, y, f) => `<path d="M${x - 10} ${y}Q${x} ${y - 11} ${x + 9} ${y}L${x + 17} ${y - 7}V${y + 7}L${x + 9} ${y}Q${x} ${y + 11} ${x - 10} ${y}Z" fill="${f}" stroke="${I}" stroke-width="1.500" stroke-linejoin="round"/><circle cx="${x - 4}" cy="${y - 2}" r="1.600" fill="${I}"/>`;
+
+/* ================= Dữ liệu thật của ba nhánh (tên rút gọn) ================= */
+const MANG = [['quyluat', 'Quy luật', 4, 3], ['khonggian', 'Khối hình', 4, 2], ['can', 'Cân', 2, 2], ['so', 'Số', 3, 1], ['suyluan', 'Suy luận', 2, 0], ['dem', 'Đếm', 3, 1], ['thoigian', 'Lịch', 2, 0]];
+const SACH = { 1: [
+  ['Các số từ 0 đến 10', 'cs10', [[0, 'Tiết học đầu tiên'], [1, 'Số 0 đến 5'], [2, 'Số 6 đến 10'], [3, 'Nhiều hơn, ít hơn'], [4, 'So sánh số'], [5, 'Mấy và mấy'], [6, 'Luyện tập']]],
+  ['Hình phẳng', 'phang', [[7, 'Vuông, tròn, tam giác'], [8, 'Xếp hình'], [9, 'Luyện tập']]],
+  ['Cộng, trừ trong 10', 'cong', [[10, 'Phép cộng'], [11, 'Phép trừ'], [12, 'Bảng cộng, trừ'], [13, 'Luyện tập']]],
+  ['Hình khối', 'khoi3', [[14, 'Khối lập phương, khối hộp'], [15, 'Trái phải, trước sau'], [16, 'Luyện tập']]],
+  ['Ôn tập kì 1', 'on10', [[17, 'Ôn các số'], [18, 'Ôn cộng, trừ'], [19, 'Ôn hình'], [20, 'Ôn tập chung']]]],
+ 2: [
+  ['Các số đến 100', 'tram', [[21, 'Số có hai chữ số'], [22, 'So sánh số'], [23, 'Bảng số 1 đến 100'], [24, 'Luyện tập']]],
+  ['Đo độ dài', 'thuoc', [[25, 'Dài hơn, ngắn hơn'], [26, 'Xăng-ti-mét'], [27, 'Thực hành đo'], [28, 'Luyện tập']]],
+  ['Cộng, trừ trong 100', 'cong', [[29, '41 + 5'], [30, '32 + 15'], [31, '76 − 5'], [32, '76 − 32'], [33, 'Luyện tập']]],
+  ['Giờ và lịch', 'dongho', [[34, 'Xem giờ'], [35, 'Ngày trong tuần'], [36, 'Xem lịch'], [37, 'Luyện tập']]],
+  ['Ôn tập cuối năm', 'on10', [[38, 'Ôn trong 10'], [39, 'Ôn trong 100'], [40, 'Ôn hình, đo'], [41, 'Ôn tập chung']]]] };
+const phep = (a, d, b) => svg(160, 92, vuong(6, 24, 42, B, a) + chu(80, 60, d, 42, I) + vuong(112, 24, 42, R, b));
+const DANG = [
+  ['Đếm', svg(160, 92, cham(5, 44, 30, R, 13, 3))], ['So sánh', phep(5, '&gt;', 3)],
+  ['Thứ tự số', svg(160, 92, vuong(2, 28, 35, B, 1) + vuong(42, 28, 35, B, 2) + hoi(82, 28, 35) + vuong(122, 28, 35, B, 4))],
+  ['Mấy và mấy', svg(160, 92, `<path d="M80 26L42 62M80 26L118 62" stroke="${I}" stroke-width="4"/>` + vuong(62, 4, 36, Y, 5, I) + vuong(24, 52, 36, B, 3) + hoi(100, 52, 36))],
+  ['Hình phẳng', svg(160, 92, `<circle cx="32" cy="46" r="23" fill="${R}" stroke="${I}" stroke-width="3"/><path d="M82 20L108 69H56Z" fill="${G}" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><rect x="114" y="24" width="42" height="42" fill="${Y}" stroke="${I}" stroke-width="3"/>`)],
+  ['Cộng', phep(4, '+', 2)], ['Trừ', phep(7, '−', 3)],
+  ['Số còn thiếu', svg(160, 92, vuong(4, 26, 38, B, 2) + chu(55, 58, '+', 32) + hoi(68, 26, 38) + chu(118, 58, '=', 30) + chu(144, 60, '6', 38, B))],
+  ['So sánh phép tính', svg(160, 92, chu(36, 58, '3+2', 32, B) + hoi(66, 30, 30) + chu(128, 58, '4+4', 32, R))],
+  ['Kể chuyện tính', svg(160, 92, ca(30, 30, R) + ca(66, 34, R) + ca(40, 62, R) + `<path d="M92 46H112M104 38L112 46L104 54" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>` + ca(138, 46, B))],
+  ['Hình khối', svg(160, 92, khoi(48, 26, 30, 'b') + `<path d="M94 38H140V68H94ZM94 38L106 24H152L140 38M152 24V54L140 68" fill="${Y}" stroke="${I}" stroke-width="2.500" stroke-linejoin="round"/>`)]];
+
+/* ================= Các màn ================= */
+const nutSao = `<button class="sao" data-toi="Sổ sticker chung|Một túi sao cho mọi môn. Trong sổ, mỗi môn có một trang sticker riêng, thêm một trang mốc sao chung." aria-label="${S.sao} sao, mở sổ sticker">${H.sao}<span>${S.sao}</span></button>`;
+const nutBM = `<button class="tron" data-di="bame" aria-label="Góc Ba Mẹ">${H.bame}</button>`;
+const dau = (lui, ten, phai = nutSao + nutBM, lop = '') => `<header class="${lop}"><button class="tron" data-di="${lui}" aria-label="${lui === 'mon' ? 'Đổi môn' : 'Quay lại'}">${lui === 'mon' ? MAY : H.lui}</button><h1>${ten}</h1>${phai}</header>`;
+const chonKi = () => `<div class="kihoc" role="group" aria-label="Học kỳ">${[1, 2].map(k => `<button data-ki="${k}" aria-pressed="${S.ki === k}">Kì ${k}</button>`).join('')}</div>`;
+
+const MAN = {
+  mon: () => `<header><span style="flex:1"></span>${nutSao}${nutBM}</header>
+    <div class="chao">${S.mon ? '' : MAY}<h1>Chào ${esc(S.ten)}!</h1></div>
+    <main class="mon">
+      <button class="cua anh" data-mon="anh">${S.mon === 'anh' ? MAY : ''}<div class="tranh">${H.anh}</div><div class="ten">Tiếng Anh</div></button>
+      <button class="cua toan" data-mon="toan">${S.mon === 'toan' ? MAY : ''}<div class="tranh">${H.toan}</div><div class="ten">Toán</div></button>
+      <button class="cua viet cho" data-mon="viet"><div class="tranh">${H.viet}</div><div class="nhan">Sắp có</div><div class="ten">Tiếng Việt</div></button>
+    </main>`,
+
+  toan: () => `${dau('mon', 'Toán')}
+    <main class="ban ${S.nangCao ? '' : 'mot'}">
+      ${S.nangCao ? `<section class="thach" aria-label="Thử thách"><h2>Thử thách</h2><div class="o9">
+        <button class="choi" aria-label="Chơi trộn tất cả" data-toi="Vào thẳng 20 câu trộn|Mở trang Thử thách đã có (thu-thach.html), dạng ít làm được xếp trước. Cách chấm và khung lời giải giữ nguyên."><div class="hinh">${H.tron}</div><span class="nut">${H.choi}</span></button>
+        ${MANG.map(([id, ten, n, xong]) => `<button class="manh" aria-label="${ten}, đã giải được ${xong} trên ${n} dạng" data-toi="Thử thách: ${ten}|Mở trang Thử thách đã có, lọc sẵn mảng này. Mỗi chấm là một dạng bài, chấm xanh là dạng đã từng làm đúng."><div class="hinh">${H[id]}</div><div class="ten">${ten}</div><div class="cham">${Array.from({ length: n }, (_, i) => `<i class="${i < xong ? 'co' : ''}"></i>`).join('')}</div></button>`).join('')}
+      </div></section>` : ''}
+      <section class="lop" aria-label="Bài trên lớp"><h2>Bài trên lớp</h2><div class="vat3">
+        <button class="vat sach" data-di="sach"><div class="hinh">${sachMo(S.bai)}</div><div class="chu"><div class="ten">Sách</div><small>Bài ${S.bai}</small></div></button>
+        <button class="vat" data-di="on"><div class="hinh">${H.on}</div><div class="ten">Ôn tập</div></button>
+        <button class="vat" data-di="thi"><div class="hinh">${H.thi}</div><div class="ten">Thi thử</div></button>
+      </div></section>
+    </main>`,
+
+  sach: () => `${dau('toan', 'Sách', chonKi(), 'co-ki')}<main>${SACH[S.ki].map(([ten, hinh, ds]) => `<section class="chude"><h2><span>${H[hinh]}</span>${ten}</h2><div class="luoi">
+      ${ds.map(([n, t]) => `<button class="bai ${n === S.bai ? 'nay' : ''}" data-toi="Bài ${n}: ${t}|Mở sách bấm được đúng bài này, theo cách trình bày đã duyệt. Cuối bài có nút sang bộ Ôn tập cùng bài."><span class="num">${n}</span>${n === S.bai ? MAY : n < S.bai ? `<span class="dau">${H.dau}</span>` : '<span></span>'}<span class="ten">${t}</span></button>`).join('')}</div></section>`).join('')}</main>`,
+
+  on: () => `${dau('toan', 'Ôn tập')}<main><section class="chude"><h2><span>${H.on10}</span>${S.hk === 2 ? 'Ôn lại kì 1' : 'Kì 1'}</h2><div class="luoi">
+      ${DANG.map(([t, h], i) => `<button class="dang" data-toi="Ôn: ${t}|Mở bộ 10 câu đã có ở on-tap.html, chế độ luyện."><div class="hinh">${h}</div><div class="ten">${t}</div></button>`).join('')}</div></section></main>`,
+
+  thi: () => `${dau('toan', 'Thi thử')}<main>${[['Giữa kì 1', 3, may ? [9, 10] : []], ['Cuối kì 1', 8, may ? [10, 8, 9] : []]].map(([ten, n, d]) => `<section class="chude"><h2>${ten}</h2><div class="luoi ba">
+      ${Array.from({ length: n }, (_, i) => `<button class="to" data-thi="${ten}, đề ${i + 1}" aria-label="${ten}, đề ${i + 1}${d[i] ? ', cao nhất ' + d[i] + ' điểm' : ''}"><span class="num">${i + 1}</span>${d[i] ? `<span class="diem">${d[i]}</span>` : '<span class="chua"></span>'}</button>`).join('')}</div></section>`).join('')}</main>`,
+
+  bame: () => { const doan = (khoa, ds) => `<div class="doan" role="group">${ds.map(([v, t]) => `<button data-dat="${khoa}" data-v="${v}" aria-pressed="${String(S[khoa]) === String(v)}">${t}</button>`).join('')}</div>`;
+    return `${dau(S.tu || 'mon', 'Góc Ba Mẹ', ' ')}<main class="bm">
+    <section><h2>Chung cho mọi môn</h2>
+      <div class="dong"><span>Tên bé</span><input id="ten" maxlength="20" value="${esc(S.ten)}" aria-label="Tên bé"></div>
+      <div class="dong"><span>Bé đang học<small>Tiếng Anh đổi Unit, Toán đổi bài trong sách</small></span>${doan('hk', [[1, 'Học kỳ 1'], [2, 'Học kỳ 2']])}</div></section>
+    <section><h2>Toán</h2>
+      <div class="dong"><span>Thử thách nâng cao<small>Tắt thì trang Toán chỉ còn sách, ôn tập, thi thử</small></span>${doan('nangCao', [[true, 'Bật'], [false, 'Tắt']])}</div>
+      ${S.nangCao ? `<div class="dong"><span>Bé được xem cách làm</span>${doan('cachLam', [[true, 'Bật'], [false, 'Tắt']])}</div>
+      <div class="dong"><span>Nguồn dạng bài thử thách</span>${doan('nguon', [['all', 'Tất cả'], ['mfk', 'MfK'], ['timo', 'TIMO']])}</div>` : ''}
+      <div class="dong"><span>Ở lớp đang học đến</span><select id="bai" aria-label="Ở lớp đang học đến">${SACH[S.hk].flatMap(c => c[2]).map(([n, t]) => `<option value="${n}" ${n === S.bai ? 'selected' : ''}>Bài ${n}: ${t}</option>`).join('')}</select></div></section>
+    <section class="anh"><h2>Tiếng Anh</h2><div class="dong"><span>Giữ nguyên các mục đang có<small>Tốc độ đọc, kiểu điều hướng, từ hay sai, nhóm ôn</small></span></div></section>
+    <section><h2>Gửi cho bé khác</h2>
+      <div class="dong"><span>Tên bé được tặng</span><input id="tang" maxlength="20" value="${esc(S.tang)}" placeholder="Ví dụ: Bông" aria-label="Tên bé được tặng"></div>
+      <div class="dong"><span>Link mở vào</span>${doan('vao', [['', 'Chọn môn'], ['anh', 'Tiếng Anh'], ['toan', 'Toán']])}</div>
+      <div class="dong"><span>Kèm Thử thách nâng cao</span>${doan('kemNC', [[false, 'Không'], [true, 'Có']])}</div>
+      <div class="lk" id="lk">${link()}</div></section></main>`; }
+};
+const link = () => 'https://thachpv91.github.io/Hoc-Cung-May/' + ({ anh: 'tieng-anh.html', toan: 'toan.html' }[S.vao] || '') + '?ten=' + encodeURIComponent(S.tang || 'Bông') + (S.kemNC ? '&nangcao=1' : '');
+
+/* ================= Điều khiển ================= */
+const hop = $('#hop');
+const moHop = html => { hop.innerHTML = html + '<button class="dong2" data-dong>Quay lại</button>'; hop.showModal(); };
+function ve(giu) { const m = MAN[location.hash.slice(1)] ? location.hash.slice(1) : 'mon', y = scrollY; document.body.dataset.man = m; $('#app').innerHTML = MAN[m](); scrollTo(0, giu ? y : 0); }
+addEventListener('hashchange', () => ve());
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('dong' in d) return hop.close();
+  if (d.di) { if (d.di === 'bame') S.tu = location.hash.slice(1) || 'mon'; if (d.di === 'sach') S.ki = S.hk; location.hash = d.di; }
+  else if (d.mon === 'viet') { b.classList.remove('lac'); void b.offsetWidth; b.classList.add('lac'); }
+  else if (d.mon === 'toan') { S.mon = 'toan'; location.hash = 'toan'; }
+  else if (d.mon === 'anh') { S.mon = 'anh'; ve(); moHop('<h2>Tiếng Anh</h2><p>Mở app Tiếng Anh hiện có, giữ nguyên ba tab. Góc trên bên trái thêm nút đổi môn.</p>'); }
+  else if (d.toi) { const [t, p] = d.toi.split('|'); moHop(`<h2>${t}</h2><p>${p}</p>`); }
+  else if (d.thi) moHop(`<h2>${d.thi}</h2><div class="hai"><button class="vat" data-toi="Thi|Làm hết rồi chấm điểm 10, sau đó xem lại câu sai."><div class="hinh">${H.thi}</div><div class="ten">Thi</div></button><button class="vat" data-toi="Luyện|Sai thì được làm lại, rồi xem cách làm từng câu."><div class="hinh">${H.hieu}</div><div class="ten">Luyện</div></button></div>`);
+  else if (d.ki) { S.ki = +d.ki; ve(true); }
+  else if (d.dat) { const v = d.v; S[d.dat] = v === 'true' ? true : v === 'false' ? false : d.dat === 'hk' ? +v : v; if (d.dat === 'hk') { S.ki = S.hk; S.bai = S.hk === 2 ? 21 : 1; } ve(true); }
+});
+// Hộp "Thi/Luyện" mở hộp khác: đóng hộp cũ trước
+hop.addEventListener('click', e => { if (e.target === hop) hop.close(); else if (e.target.closest('[data-toi]')) hop.close(); }, true);
+document.addEventListener('input', e => { if (e.target.id === 'ten') S.ten = e.target.value.trim() || 'Mây'; if (e.target.id === 'tang') { S.tang = e.target.value.trim(); $('#lk').textContent = link(); } });
+document.addEventListener('change', e => { if (e.target.id === 'bai') S.bai = +e.target.value; });
+ve();
+</script>
+</body>
+</html>

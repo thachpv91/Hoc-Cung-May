@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Thử Thách Tư Duy ☁️ Học Cùng Mây</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="thu-thach.css">
+</head>
+<body class="tt">
+  <main class="tt-main">
+    <header class="tt-head">
+      <a class="tt-back" href="index.html" aria-label="Về trang chính">←</a>
+      <h1>🧩 Thử thách tư duy</h1>
+    </header>
+
+    <section id="tt-home">
+      <div class="tt-card">
+        <h2>Luyện theo</h2>
+        <div class="tt-chips" id="tt-sources"></div>
+        <h2>Mảng kiến thức</h2>
+        <div class="tt-chips" id="tt-topics"></div>
+        <button type="button" class="tt-btn big" id="tt-start">Bắt đầu</button>
+        <p class="tt-note" id="tt-count"></p>
+      </div>
+      <div class="tt-card">
+        <h2>Độ phủ kiến thức</h2>
+        <div id="tt-coverage"></div>
+        <p class="tt-note">Nhãn “TIMO” và “Math for Kindergarten” là dạng bài tương tự, câu hỏi do app tự tạo, không phải đề thi hay sách gốc.</p>
+      </div>
+    </section>
+
+    <section id="tt-play" hidden>
+      <div class="tt-progress"><span id="tt-pos"></span><span id="tt-tags"></span><button type="button" class="tt-link" id="tt-quit">Dừng</button></div>
+      <div id="tt-board">
+        <!-- Đề bài luôn giữ nguyên -->
+        <div class="tt-card" id="tt-question">
+          <p class="tt-q" id="tt-q"></p>
+          <p class="tt-en" id="tt-en" lang="en"></p>
+          <div id="tt-fig" class="tt-fig"></div>
+          <div id="tt-answer"></div>
+          <p class="tt-msg" id="tt-msg" role="status"></p>
+          <div class="tt-actions" id="tt-actions"></div>
+        </div>
+        <!-- Lời giải ở khung riêng: bên dưới trên điện thoại, bên phải trên màn rộng -->
+        <div class="tt-card" id="tt-explain" hidden>
+          <div class="tt-explain-head">
+            <h2>Cách làm</h2>
+            <button type="button" class="tt-chip" id="tt-compact">▦ Thu nhỏ hình cũ</button>
+            <button type="button" class="tt-chip" id="tt-close">✕ Về đề</button>
+          </div>
+          <div id="tt-de" title="Chạm để phóng to đề">
+            <b>Đề</b>
+            <p id="tt-de-q"></p>
+            <div id="tt-de-fig" class="tt-fig"></div>
+          </div>
+          <div id="tt-dots" aria-live="polite"></div>
+          <div id="tt-stage" class="tt-fig"></div>
+          <p class="tt-say" id="tt-say" aria-live="polite"></p>
+          <div class="tt-actions">
+            <button type="button" class="tt-btn soft" id="tt-prev" aria-label="Bước trước">‹</button>
+            <button type="button" class="tt-btn soft" id="tt-replay">↻ Xem lại</button>
+            <button type="button" class="tt-btn" id="tt-fwd">Tiếp ›</button>
+          </div>
+          <p class="tt-verdict" id="tt-verdict" role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tt-done" hidden>
+      <div class="tt-card tt-center">
+        <h2 id="tt-result"></h2>
+        <p id="tt-review"></p>
+        <button type="button" class="tt-btn big" id="tt-again">Về màn chọn</button>
+      </div>
+    </section>
+  </main>
+  <script src="js/thu-thach-puzzles.js"></script>
+  <script src="js/thu-thach.js"></script>
+</body>
+</html>

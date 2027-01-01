@@ -1,0 +1,559 @@
+== tv-dang-1 | Chính tả c hay k | tv | dang | 30 | 11,29
+? Con gì đây? Chọn chữ điền vào: …á
+hinh: 🐟
+a: *c | k
+! Sau chỗ trống là chữ a, ta viết c: cờ – a – ca – sắc – cá.
+
+? Chọn chữ điền vào: Bé …ẻ vở.
+a: c | *k
+! Sau chỗ trống là chữ e, ta viết k: kẻ.
+
+? Con gì đây? Chọn từ viết đúng.
+hinh: 🦀
+a: *cua | kua
+! Trước ua ta viết c. Chữ k chỉ đứng trước e, ê, i.
+
+? Chữ k đứng trước e, ê, i. Đúng hay sai?
+ds: Đ
+! Nhớ quy tắc: k đi với e, ê, i. Ví dụ: kẻ, kể, kì.
+
+? Nối hai tiếng thành từ đúng.
+noi: cá = kho ; kì = đà ; cử = tạ ; kẻ = vở
+! Đánh vần từng tiếng rồi ghép lại, nghe xem từ có nghĩa không.
+
+? Chọn tất cả tiếng viết đúng chính tả.
+a: *kể | cể | *cỗ | kỗ
+! Trước ê viết k, trước ô viết c.
+
+? Xếp các tiếng thành câu.
+xep: Bé ; có ; bộ ; cờ
+! Câu bắt đầu bằng chữ viết hoa: Bé. Tiếng cờ viết c vì đứng trước ơ.
+
+? Chọn chữ điền vào: Sách vở để trên giá, trên …ệ.
+a: c | *k
+! Trước ê ta viết k: kệ.
+
+? Đây là cái gì? Chọn từ viết đúng.
+hinh: 🚪
+a: *cửa | kửa
+! Trước ưa ta viết c: cờ – ưa – cưa – hỏi – cửa.
+
+? Trước a, o, ô ta viết k. Đúng hay sai?
+ds: S
+! Trước a, o, ô ta viết c: ca, co, cô. Chữ k để dành cho e, ê, i.
+
+== tv-dang-2 | Chính tả g/gh, ng/ngh | tv | dang | 30 | 18,19,29
+? Con gì đây? Chọn chữ điền vào: …à
+hinh: 🐔
+a: *g | gh
+! Trước a ta viết g: gà. Chữ gh chỉ đứng trước e, ê, i.
+
+? Chọn chữ điền vào: Bé ngồi trên …ế.
+hinh: 🪑
+a: g | *gh
+! Trước ê ta viết gh: ghế.
+
+? Đây là gì? Chọn từ viết đúng.
+hinh: 🌽
+a: *ngô | nghô
+! Trước ô ta viết ng. Chữ ngh chỉ đứng trước e, ê, i.
+
+? Chọn chữ điền vào: Bé …e bà kể.
+a: ng | *ngh
+! Trước e ta viết ngh: nghe.
+
+? Chọn tất cả tiếng viết đúng chính tả.
+a: *ghẹ | gẹ | *gỗ | ghỗ
+! Trước e viết gh, trước ô viết g.
+
+? Nối hai tiếng thành từ đúng.
+noi: củ = nghệ ; cá = ngừ ; ghi = nhớ
+! Trước ê, i viết ngh, gh. Trước ư viết ng.
+
+? Xếp các tiếng thành câu.
+xep: Nghé ; ngủ ; ở ; bờ ; đê
+! Nghé viết ngh vì có e đứng sau, ngủ viết ng vì có u đứng sau.
+
+? Trước e, ê, i ta viết gh và ngh. Đúng hay sai?
+ds: Đ
+! Ví dụ: ghe, ghế, ghi, nghe, nghề, nghỉ.
+
+? Con gì đây? Chọn từ viết đúng.
+hinh: 🐴
+a: *ngựa | nghựa
+! Trước ưa ta viết ng: ngựa.
+
+? Chọn chữ điền vào: Bé được …ỉ hè.
+a: ng | *ngh
+! Trước i ta viết ngh: nghỉ.
+
+== tv-dang-3 | Phân biệt ch và tr | tv | dang | 45 | 14,22
+? Con gì đây? Chọn chữ điền vào: con …âu
+hinh: 🐃
+a: ch | *tr
+! Con trâu viết tr: trờ – âu – trâu.
+
+? Con gì đây? Chọn chữ điền vào: con …ó
+hinh: 🐕
+a: *ch | tr
+! Con chó viết ch: chờ – o – cho – sắc – chó.
+
+? Chọn chữ điền vào: Bà làm …ả cá rất ngon.
+a: *ch | tr
+! Chả cá là món ăn, viết ch. Trả là đưa lại cho người ta.
+
+? Chọn chữ điền vào: Con cá …ê có râu dài.
+a: ch | *tr
+! Cá trê viết tr. Chê là không thích.
+
+? Chọn chữ điền vào: Măng non mọc bên gốc cây …e.
+a: ch | *tr
+! Cây tre viết tr. Che là che nắng, che mưa.
+
+? Chọn câu viết đúng.
+a: *Mẹ che ô cho bé. | Mẹ tre ô cho bé.
+! Che ô viết ch. Tre là tên một loài cây.
+
+? Nối hai tiếng thành từ đúng.
+noi: cha = mẹ ; chia = sẻ ; che = chở ; trí = nhớ
+! Đọc to từng cặp. Chia sẻ, che chở viết ch; trí nhớ viết tr.
+
+? Xếp các tiếng thành câu.
+xep: Chú ; chó ; nằm ; ở ; cửa
+! Chú chó đều viết ch. Câu bắt đầu bằng chữ viết hoa.
+
+? Chọn tất cả tiếng bắt đầu bằng tr.
+a: *trâu | *tre | chè | chó
+! Nhìn chữ đầu tiếng: tr gồm chữ t và chữ r.
+
+? Viết "con châu đi cày" là đúng chính tả. Đúng hay sai?
+ds: S
+! Con vật đi cày là con trâu, viết tr.
+
+== tv-dang-4 | Phân biệt s và x | tv | dang | 45 | 21,27
+? Đây là gì? Chọn chữ điền vào: …e ô tô
+hinh: 🚗
+a: s | *x
+! Xe ô tô viết x: xờ – e – xe.
+
+? Đây là gì? Chọn chữ điền vào: ngôi …ao
+hinh: ⭐
+a: *s | x
+! Ngôi sao viết s: sờ – ao – sao.
+
+? Con gì đây? Chọn chữ điền vào: …ư tử
+hinh: 🦁
+a: *s | x
+! Sư tử viết s: sờ – ư – sư.
+
+? Chọn chữ điền vào: Mẹ nấu …ôi gấc.
+a: s | *x
+! Xôi là món nấu từ gạo nếp, viết x.
+
+? Chọn chữ điền vào: Nước trong nồi đã …ôi.
+a: *s | x
+! Nước sôi viết s. Xôi là món ăn.
+
+? Nối hai tiếng thành từ đúng.
+noi: su = hào ; xôn = xao ; sư = tử ; xấu = xí
+! Đọc to từng cặp: su hào, sư tử viết s; xôn xao, xấu xí viết x.
+
+? Xếp các tiếng thành câu.
+xep: Bé ; xem ; sư ; tử ; ở ; sở ; thú
+! Xem viết x; sư tử, sở thú viết s.
+
+? Con gì đây? Chọn từ viết đúng.
+hinh: 🐦
+a: *chim sẻ | chim xẻ
+! Chim sẻ viết s. Xẻ là cưa ra, như xẻ gỗ.
+
+? Chọn tất cả tiếng bắt đầu bằng x.
+a: *xô | *xe | sao | sâu
+! Chữ x gồm hai nét chéo nhau, đọc là xờ.
+
+? Viết "bố sẻ gỗ" là đúng chính tả. Đúng hay sai?
+ds: S
+! Cưa gỗ ra là xẻ gỗ, viết x. Sẻ là chim sẻ, chia sẻ.
+
+== tv-dang-5 | Phân biệt l và n | tv | dang | 45 | 12,16
+? Đây là gì? Chọn chữ điền vào: …á cây
+hinh: 🍃
+a: *l | n
+! Lá cây viết l. Khi đọc l, đầu lưỡi cong lên.
+
+? Đây là gì? Chọn chữ điền vào: cây …ấm
+hinh: 🍄
+a: l | *n
+! Cây nấm viết n: nờ – âm – nâm – sắc – nấm.
+
+? Đây là gì? Chọn chữ điền vào: cái …ơ
+hinh: 🎀
+a: l | *n
+! Cái nơ viết n: nờ – ơ – nơ.
+
+? Đây là quả gì? Chọn chữ điền vào: quả …ê
+hinh: 🍐
+a: *l | n
+! Quả lê viết l: lờ – ê – lê.
+
+? Chọn chữ điền vào: Bé ăn cơm …o nê.
+a: l | *n
+! No nê là ăn đã đầy bụng, viết n.
+
+? Chọn chữ điền vào: Mẹ …o vì bé bị ốm.
+a: *l | n
+! Lo là thấy không yên lòng, viết l. No là ăn đủ rồi.
+
+? Chọn tất cả tiếng bắt đầu bằng l.
+a: *lá | *lửa | na | nơ
+! Nhìn chữ đầu tiếng: l là một nét thẳng cao.
+
+? Nối hai tiếng thành từ đúng.
+noi: no = nê ; làm = bài ; nô = đùa ; lo = âu
+! Đọc to từng cặp, chú ý phân biệt âm l và âm n.
+
+? Xếp các tiếng thành câu.
+xep: Bé ; đội ; nón ; lá
+! Nón viết n, lá viết l. Nón lá là nón làm bằng lá.
+
+? Quả na viết là "quả la". Đúng hay sai?
+ds: S
+! Quả na viết n: nờ – a – na. La là tiếng kêu to.
+
+== tv-dang-6 | Vần có n, m cuối | tv | dang | 40 | 31,32,33,34,36,37
+? Đây là quả gì? Chọn vần điền vào: quả c…
+hinh: 🍊
+a: *am | an
+! Quả cam: cờ – am – cam. Vần am khép môi lại ở cuối.
+
+? Con gì đây? Chọn vần điền vào: con t…
+hinh: 🦐
+a: *ôm | ôn
+! Con tôm: tờ – ôm – tôm. Âm cuối là m.
+
+? Con gì đây? Chọn vần điền vào: con nh…
+hinh: 🦔
+a: *ím | ín
+! Con nhím có vần im, thêm dấu sắc.
+
+? Đây là cái gì? Chọn vần điền vào: cây n…
+hinh: 🕯️
+a: *ến | ếm
+! Cây nến: nờ – ên – nên – sắc – nến.
+
+? Đây là gì? Chọn vần điền vào: que k…
+hinh: 🍦
+a: *em | en
+! Que kem: ca – em – kem. Đọc xong môi khép lại.
+
+? Chọn tất cả tiếng có vần an.
+a: *bàn | *đàn | cam | sân
+! Vần an gồm a và n. Cam có vần am, sân có vần ân.
+
+? Nối hai tiếng thành từ đúng.
+noi: bàn = chân ; cơm = nắm ; mầm = non ; đom = đóm
+! Đánh vần từng tiếng rồi ghép lại, nghe xem từ có nghĩa không.
+
+? Xếp các tiếng thành câu.
+xep: Đàn ; gà ; ăn ; cám
+! Ai ăn? Đàn gà. Ăn gì? Ăn cám.
+
+? Bé đọc câu rồi trả lời: Bé cho bà rổ mận. Đúng hay sai?
+doc: Bà cho bé rổ mận.
+ds: S
+! Trong câu đọc, bà là người cho, bé là người được nhận.
+
+? Có mấy quả táo?
+hinh: 🍎*5
+a: *năm | bốn | tám
+! Đếm được năm quả. Năm: nờ – ăm – năm, có vần ăm.
+
+== tv-dang-7 | Vần có i, y, o, u cuối | tv | dang | 45 | 38,39,41,42,43,44
+? Con gì đây? Chọn vần điền vào: con v…
+hinh: 🐘
+a: *oi | ôi
+! Con voi: vờ – oi – voi. Đọc oi thì miệng mở tròn.
+
+? Con gì đây? Chọn vần điền vào: con m…
+hinh: 🐈
+a: *èo | ào
+! Con mèo có vần eo, thêm dấu huyền.
+
+? Đây là gì? Chọn vần điền vào: ngôi s…
+hinh: ⭐
+a: *ao | au
+! Ngôi sao: sờ – ao – sao.
+
+? Đây là cái gì? Chọn vần điền vào: cái t…
+hinh: 👜
+a: *úi | íu
+! Cái túi: tờ – ui – tui – sắc – túi.
+
+? Con gì đây? Chọn vần điền vào: con c…
+hinh: 🐑
+a: *ừu | ìu
+! Con cừu có vần ưu, thêm dấu huyền.
+
+? Chọn tất cả tiếng có vần âu.
+a: *trâu | *câu | cau | kêu
+! Vần âu gồm â và u. Cau có vần au, kêu có vần êu.
+
+? Nối hai tiếng thành từ đúng.
+noi: bầu = trời ; thổi = còi ; chịu = khó ; rau = cải
+! Đọc to từng cặp, nghe xem từ nào có nghĩa.
+
+? Xếp các tiếng thành câu.
+xep: Bà ; hái ; rau ; ở ; sau ; nhà
+! Ai làm? Bà. Làm gì? Hái rau. Ở đâu? Ở sau nhà.
+
+? Bé đọc câu rồi trả lời: Bé Mai thả cá vào xô. Đúng hay sai?
+doc: Bé Mai thả cá vào chậu.
+ds: S
+! Đọc kĩ tiếng cuối: cá được thả vào chậu, không phải xô.
+
+? Chọn vần điền vào: Bé có đôi t… để nghe.
+a: *ai | ay
+! Tai để nghe, có vần ai. Tay để cầm, có vần ay.
+
+== tv-dang-8 | Vần có c, t, p cuối | tv | dang | 60 | 46,47,48,49,51,52,53,54,56
+? Đây là xe gì? Chọn vần điền vào: xe đ…
+hinh: 🚲
+a: *ạp | ạt
+! Xe đạp có vần ap: đọc xong hai môi khép lại.
+
+? Đây là cái gì? Chọn vần điền vào: cái b…
+hinh: ✏️
+a: *út | úc
+! Cái bút: bờ – ut – but – sắc – bút.
+
+? Đây là cái gì? Chọn vần điền vào: đôi t…
+hinh: 🧦
+a: *ất | ấc
+! Đôi tất có vần ât, âm cuối là t.
+
+? Con gì đây? Chọn vần điền vào: con m…
+hinh: 🦑
+a: *ực | ựt
+! Con mực có vần ưc, âm cuối là c.
+
+? Con gì đây? Chọn từ viết đúng.
+hinh: 🐌
+a: *con ốc | con ốt
+! Con ốc có vần ôc: ô đứng trước, c đứng sau.
+
+? Chọn tất cả tiếng có vần ac.
+a: *bác | *lạc | bát | mắc
+! Vần ac gồm a và c. Bát có vần at, mắc có vần ăc.
+
+? Nối hai tiếng thành từ đúng.
+noi: bập = bênh ; bắp = ngô ; mứt = tết ; lấp = lánh
+! Đánh vần từng tiếng rồi ghép lại, nghe xem từ có nghĩa không.
+
+? Xếp các tiếng thành câu.
+xep: Bé ; xếp ; sách ; vào ; cặp
+! Ai làm? Bé. Làm gì? Xếp sách. Xếp vào đâu? Vào cặp.
+
+? Bé đọc câu rồi trả lời: Chú vịt con tập chạy. Đúng hay sai?
+doc: Chú vịt con tập bơi ở ao.
+ds: S
+! Trong câu đọc, chú vịt con tập bơi, không phải tập chạy.
+
+? Chọn vần điền vào: Trời tối, đèn đã b… sáng.
+a: *ật | ậc
+! Bật đèn viết vần ât. Bậc là bậc thang.
+
+== tv-dang-9 | Vần có nh, ch, ng cuối | tv | dang | 65 | 57,58,59,61
+? Đây là quả gì? Chọn vần điền vào: quả ch…
+hinh: 🍋
+a: *anh | an
+! Quả chanh: chờ – anh – chanh. Âm cuối là nh.
+
+? Con gì đây? Chọn chữ điền vào: con ế…
+hinh: 🐸
+a: *ch | t
+! Con ếch có vần êch, âm cuối viết là ch.
+
+? Con gì đây? Chọn chữ điền vào: con o…
+hinh: 🐝
+a: *ng | n
+! Con ong có vần ong, âm cuối là ng.
+
+? Đây là gì? Chọn vần điền vào: quyển s…
+hinh: 📖
+a: *ách | ác
+! Quyển sách: sờ – ach – sach – sắc – sách.
+
+? Đây là quả gì? Chọn vần điền vào: quả tr…
+hinh: 🥚
+a: *ứng | ức
+! Quả trứng có vần ưng, âm cuối là ng.
+
+? Chọn tất cả tiếng có vần anh.
+a: *chanh | *bánh | bàn | bàng
+! Vần anh gồm a và nh. Bàn có vần an, bàng có vần ang.
+
+? Nối hai tiếng thành từ đúng.
+noi: bánh = chưng ; dòng = sông ; chong = chóng ; nhanh = nhẹn
+! Đọc to từng cặp, nghe xem từ nào có nghĩa.
+
+? Xếp các tiếng thành câu.
+xep: Đàn ; chim ; hót ; trên ; cành ; chanh
+! Con gì hót? Đàn chim. Hót ở đâu? Trên cành chanh.
+
+? Bé Linh giúp mẹ làm gì?
+doc: Bé Linh giúp mẹ nhặt rau.
+a: *nhặt rau | rửa bát | trông em
+! Tìm những tiếng đứng sau chữ "giúp mẹ" trong câu.
+
+? Con gì đây? Chọn vần điền vào: chim c… cụt
+hinh: 🐧
+a: *ánh | án
+! Chim cánh cụt: cánh có vần anh, thêm dấu sắc.
+
+== tv-dang-10 | Vần iê, uô, ươ | tv | dang | 75 | 62,63,64,66,67,68,69,71,72,73
+? Chọn vần điền vào: Hè này cả nhà đi tắm b…
+hinh: 🌊
+a: *iển | iến
+! Tắm biển: biển có vần iên, dấu hỏi.
+
+? Đây là quả gì? Chọn vần điền vào: quả ch…
+hinh: 🍌
+a: *uối | ưới
+! Quả chuối có vần uôi, thêm dấu sắc.
+
+? Đây là cái gì? Chọn vần điền vào: cái gi…
+hinh: 🛏️
+a: *ường | ừng
+! Cái giường có vần ương, dấu huyền.
+
+? Con gì đây? Chọn vần điền vào: con h…
+hinh: 🦌
+a: *ươu | ưu
+! Con hươu có vần ươu: đọc ươ rồi tròn môi ở cuối.
+
+? Con gì đây? Chọn vần điền vào: con b…
+hinh: 🦋
+a: *ướm | ớm
+! Con bướm có vần ươm, thêm dấu sắc.
+
+? Chọn tất cả tiếng có vần uôn.
+a: *chuồn | *cuộn | chuông | vườn
+! Vần uôn gồm uô và n. Chuông có vần uông, vườn có vần ươn.
+
+? Nối hai tiếng thành từ đúng.
+noi: chuồn = chuồn ; rượt = đuổi ; hiếu = thảo ; nườm = nượp
+! Đọc to từng cặp, nghe xem từ nào có nghĩa.
+
+? Xếp các tiếng thành câu.
+xep: Đàn ; bướm ; bay ; lượn ; trong ; vườn
+! Con gì? Đàn bướm. Làm gì? Bay lượn. Ở đâu? Trong vườn.
+
+? Bà làm gì cho bé?
+doc: Nghỉ hè, bé về quê. Bà luộc ngô cho bé.
+a: *luộc ngô | nướng cá | rán trứng
+! Đọc câu thứ hai: Bà luộc ngô cho bé.
+
+? Bé đọc câu rồi trả lời: Con hươu uống nước ở ao. Đúng hay sai?
+doc: Con hươu uống nước ở bờ suối.
+ds: S
+! Trong câu đọc, hươu uống nước ở bờ suối.
+
+== tv-dang-11 | Vần oa, oe, uy, uyên | tv | dang | 80 | 74,76,77,78,79
+? Đây là gì? Chọn vần điền vào: bông h…
+hinh: 🌸
+a: *oa | oe
+! Bông hoa: hờ – oa – hoa. Tròn môi rồi mở rộng miệng.
+
+? Đây là cái gì? Chọn vần điền vào: cái l…
+hinh: 📢
+a: *oa | oe
+! Cái loa dùng để nói to, có vần oa.
+
+? Đây là tàu gì? Chọn vần điền vào: tàu th…
+hinh: 🚢
+a: *uỷ | ủ
+! Tàu thuỷ là tàu chạy trên nước, có vần uy.
+
+? Chọn vần điền vào: Đêm nay trăng kh… như lưỡi liềm.
+hinh: 🌙
+a: *uyết | uyến
+! Trăng khuyết là trăng không tròn, có vần uyêt.
+
+? Đây là gì? Chọn vần điền vào: th… buồm
+hinh: ⛵
+a: *uyền | uyến
+! Thuyền buồm: thuyền có vần uyên, dấu huyền.
+
+? Chọn tất cả tiếng có vần oe.
+a: *khoe | *xoè | hoa | toa
+! Vần oe gồm o và e. Hoa, toa có vần oa.
+
+? Nối hai tiếng thành từ đúng.
+noi: hoạt = hình ; khoẻ = mạnh ; tuần = lễ ; khuyên = bảo
+! Đọc to từng cặp, nghe xem từ nào có nghĩa.
+
+? Xếp các tiếng thành câu.
+xep: Bạn ; Khoa ; đeo ; khăn ; quàng ; đỏ
+! Ai? Bạn Khoa. Làm gì? Đeo khăn quàng đỏ.
+
+? Hoa gì nở vào mùa xuân?
+doc: Mùa xuân, hoa đào nở. Chim hót líu lo.
+a: *hoa đào | hoa phượng | hoa cúc
+! Đọc câu đầu: Mùa xuân, hoa đào nở.
+
+? Bé đọc câu rồi trả lời: Bạn Thuý thích phim hoạt hình. Đúng hay sai?
+doc: Bạn Thuý rất thích xem phim hoạt hình.
+ds: Đ
+! Câu đọc nói Thuý rất thích xem phim hoạt hình.
+
+== tv-dang-12 | Đọc hiểu đoạn ngắn | tv | dang | 83 | 81,82,83
+? Bố đưa Nam đi đâu?
+doc: Sáng chủ nhật, bố đưa Nam đi sở thú. Nam thích nhất chú voi. Voi dùng vòi cuốn mía rất khéo.
+a: *đi sở thú | đi chợ | đi biển
+! Đọc câu đầu, tìm những tiếng đứng sau chữ "đi".
+
+? Nam thích nhất con gì?
+doc: Sáng chủ nhật, bố đưa Nam đi sở thú. Nam thích nhất chú voi. Voi dùng vòi cuốn mía rất khéo.
+a: *con voi | con hổ | con khỉ
+! Tìm câu có chữ "thích nhất".
+
+? Voi cuốn mía bằng gì?
+doc: Sáng chủ nhật, bố đưa Nam đi sở thú. Nam thích nhất chú voi. Voi dùng vòi cuốn mía rất khéo.
+a: *cái vòi | cái tai | cái đuôi
+! Đọc câu cuối: voi dùng vòi để cuốn mía.
+
+? Nam đi sở thú vào sáng chủ nhật. Đúng hay sai?
+doc: Sáng chủ nhật, bố đưa Nam đi sở thú. Nam thích nhất chú voi. Voi dùng vòi cuốn mía rất khéo.
+ds: Đ
+! Câu đầu cho biết thời gian: sáng chủ nhật.
+
+? Vườn của bà trồng những gì? Chọn tất cả.
+doc: Nhà bà có một khu vườn nhỏ. Bà trồng rau cải và cà chua. Chiều nào bé Mai cũng giúp bà tưới rau.
+a: *rau cải | *cà chua | su hào | bí đỏ
+! Đọc câu thứ hai. Chỉ chọn những thứ có trong đoạn.
+
+? Ai giúp bà tưới rau?
+doc: Nhà bà có một khu vườn nhỏ. Bà trồng rau cải và cà chua. Chiều nào bé Mai cũng giúp bà tưới rau.
+a: *bé Mai | bé Na | mẹ
+! Tìm tên người trong câu cuối.
+
+? Bé Mai tưới rau vào lúc nào?
+doc: Nhà bà có một khu vườn nhỏ. Bà trồng rau cải và cà chua. Chiều nào bé Mai cũng giúp bà tưới rau.
+a: *buổi chiều | buổi sáng | buổi trưa
+! Câu cuối bắt đầu bằng "Chiều nào", tức là vào buổi chiều.
+
+? Vì sao Hà cần đi chung ô?
+doc: Tan học, trời đổ mưa to. Hà quên mang ô. Bạn Lan che ô cho Hà cùng về. Hà cảm ơn bạn.
+a: *Vì Hà quên mang ô. | Vì Hà bị ốm. | Vì trời nắng to.
+! Trời mưa mà Hà quên mang ô, nên cần che chung.
+
+? Ai che ô cho Hà?
+doc: Tan học, trời đổ mưa to. Hà quên mang ô. Bạn Lan che ô cho Hà cùng về. Hà cảm ơn bạn.
+a: *bạn Lan | cô giáo | mẹ
+! Tìm câu có chữ "che ô".
+
+? Xếp các việc theo đúng thứ tự trong đoạn.
+doc: Tan học, trời đổ mưa to. Hà quên mang ô. Bạn Lan che ô cho Hà cùng về. Hà cảm ơn bạn.
+xep: Trời đổ mưa. ; Lan che ô cho Hà. ; Hà cảm ơn bạn.
+! Trời mưa trước, rồi Lan che ô, sau đó Hà cảm ơn.
+

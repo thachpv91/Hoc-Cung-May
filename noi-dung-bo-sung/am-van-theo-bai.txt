@@ -1,0 +1,64 @@
+# Âm, vần, dấu thanh mới theo từng bài Tiếng Việt 1 tập một (Kết nối tri thức)
+1: a
+2: b huyền
+3: c sắc
+4: e ê
+6: o hỏi
+7: ô nặng
+8: d đ
+9: ơ ngã
+11: i k
+12: h l
+13: u ư
+14: ch kh
+16: m n
+17: g gi
+18: gh nh
+19: ng ngh
+21: r s
+22: t tr
+23: th ia
+24: ua ưa
+26: ph qu p
+27: v x
+28: y
+31: an ăn ân
+32: on ôn ơn
+33: en ên in un
+34: am ăm âm
+36: om ôm ơm
+37: em êm im um
+38: ai ay ây
+39: oi ôi ơi
+41: ui ưi
+42: ao eo
+43: au âu êu
+44: iu ưu
+46: ac ăc âc
+47: oc ôc uc ưc
+48: at ăt ât
+49: ot ôt ơt
+51: et êt it
+52: ut ưt
+53: ap ăp âp
+54: op ôp ơp
+56: ep êp ip up
+57: anh ênh inh
+58: ach êch ich
+59: ang ăng âng
+61: ong ông ung ưng
+62: iêc iên iêp
+63: iêng iêm yên
+64: iêt iêu yêu
+66: uôi uôm
+67: uôc uôt
+68: uôn uông
+69: ươi ươu
+71: ươc ươt
+72: ươm ươp
+73: ươn ương
+74: oa oe
+76: oan oăn oat oăt
+77: oai uê uy
+78: uân uât
+79: uyên uyêt

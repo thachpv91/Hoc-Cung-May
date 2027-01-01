@@ -1,0 +1,610 @@
+== toan-dang-dem | Đếm và chọn số | toan | dang | 2 | 1,2
+? Có mấy con gà con?
+hinh: 🐥*3
+kt: hinh
+a: 2 | *3 | 4
+! Chỉ vào từng con và đếm: một, hai, ba. Số cuối cùng em đọc là số con gà.
+
+? Có mấy quả cam?
+hinh: 🍊*5
+kt: hinh
+a: *5 | 4 | 6
+! Đếm lần lượt từng quả, không bỏ sót và không đếm hai lần.
+
+? Trong đĩa không có cái bánh nào. Em điền số bánh nhé.
+dien: [0]
+kt: 0
+! Không có cái nào thì ta viết số 0.
+
+? Có 6 bông hoa. Đúng hay sai?
+hinh: 🌷*6
+ds: Đ
+! Đếm được 5 bông rồi đếm tiếp 6, vậy là đúng.
+
+? Nối mỗi nhóm với số của nó.
+noi: 🐟🐟 = 2 ; 🐞🐞🐞🐞 = 4 ; ⭐⭐⭐⭐⭐⭐⭐ = 7
+! Đếm từng nhóm rồi tìm số giống với số em vừa đếm.
+
+? Có mấy quả dâu chưa bị gạch?
+hinh: 🍓*8-2
+kt: hinh
+a: 8 | *6 | 2
+! Chỉ đếm những quả không bị gạch.
+
+? Có tất cả mấy con cá, cả cá ở hai nhóm?
+hinh: 🐠*5 + 🐠*3
+kt: hinh
+a: 7 | *8 | 9
+! Đếm nhóm đầu được 5, rồi đếm tiếp sang nhóm sau: sáu, bảy, tám.
+
+? Em đếm tiếp và điền số còn thiếu.
+dien: 5, 6, [7], 8, [9], 10
+! Đếm thêm từng số một: năm, sáu, bảy, tám, chín, mười.
+
+? Chọn tất cả cách đọc đúng của các số.
+a: *7 đọc là bảy | 9 đọc là sáu | *4 đọc là bốn | 8 đọc là năm
+! Nhìn hình dáng con số rồi đọc to: 7 là bảy, 4 là bốn.
+
+? Em xếp các số theo thứ tự khi đếm.
+xep: 1 ; 3 ; 6 ; 9
+! Đếm từ 1 lên, gặp số nào trước thì xếp số đó trước.
+
+== toan-dang-sosanh | So sánh: lớn hơn, bé hơn, bằng | toan | dang | 4 | 3,4
+? Bên nào nhiều hơn?
+hinh: 🐰*4 + 🥕*2
+a: *Thỏ | Cà rốt | Bằng nhau
+! Ghép mỗi con thỏ với một củ cà rốt. Thỏ còn thừa nên thỏ nhiều hơn.
+
+? Số bướm bằng số bông hoa. Đúng hay sai?
+hinh: 🦋*3 + 🌼*3
+ds: Đ
+! Ghép mỗi con bướm với một bông hoa, không thừa bên nào là bằng nhau.
+
+? Số nào lớn hơn 5?
+a: 3 | 5 | *8
+kt: 8
+! Khi đếm, số lớn hơn 5 đứng sau số 5.
+
+? Em điền dấu lớn, bé hoặc bằng.
+dau: 2 [<] 6 ; 7 [>] 4
+! Miệng dấu luôn mở về phía số lớn hơn.
+
+? Em điền dấu cho đúng.
+dau: 9 [=] 9 ; 0 [<] 1 ; 10 [>] 8
+! Hai số giống nhau thì bằng nhau. Số đếm sau thì lớn hơn.
+
+? Chọn tất cả số bé hơn 4.
+a: *0 | *2 | 4 | 7 | *3
+! Số bé hơn 4 là số đếm trước số 4. Số 4 không bé hơn chính nó.
+
+? Trong các số 6, 9, 2, số nào bé nhất?
+a: 6 | 9 | *2
+kt: 2
+! Đếm từ 0 lên, gặp số nào trước thì số đó bé nhất.
+
+? Cần thêm mấy quả chuối để mỗi con khỉ có một quả?
+hinh: 🐵*5 + 🍌*3
+a: 1 | *2 | 3
+kt: 2
+! Ghép mỗi con khỉ với một quả chuối, đếm số con khỉ chưa có chuối.
+
+? Em xếp các số từ bé đến lớn.
+xep: 1 ; 4 ; 7 ; 10
+! Tìm số bé nhất trước, rồi tìm số bé nhất trong các số còn lại.
+
+? Số nào vừa lớn hơn 6 vừa bé hơn 8?
+dien: [7]
+kt: 7
+! Đếm sáu, bảy, tám. Số đứng giữa 6 và 8 là số cần tìm.
+
+== toan-dang-thutu | Thứ tự số, số liền trước, liền sau | toan | dang | 4 | 2,4
+? Số nào đứng ngay sau số 3?
+a: 2 | *4 | 5
+kt: 4
+! Đếm tiếp một bước từ 3: ba, bốn.
+
+? Số nào đứng ngay trước số 6?
+a: *5 | 7 | 4
+kt: 5
+! Đếm lùi một bước từ 6: sáu, năm.
+
+? Em điền số còn thiếu vào dãy.
+dien: 0, 1, [2], 3, [4], 5
+! Đếm to từ 0, đến ô trống thì ghi số em vừa đọc.
+
+? Số liền sau của 8 là 9. Đúng hay sai?
+ds: Đ
+! Liền sau là số đếm ngay tiếp theo: tám, chín.
+
+? Số liền trước của 10 là 8. Đúng hay sai?
+ds: S
+! Đếm lùi một bước từ 10 là 9, không phải 8.
+
+? Nối mỗi ý với số đúng.
+noi: Liền sau số 1 = 2 ; Liền trước số 4 = 3 ; Liền sau số 6 = 7
+! Liền sau thì đếm thêm một, liền trước thì đếm lùi một.
+
+? Em đếm lùi và điền số.
+dien: 9, 8, [7], 6, [5], 4
+! Đếm lùi thì mỗi bước số bé đi một.
+
+? Em xếp các số từ lớn đến bé.
+xep: 8 ; 6 ; 3 ; 0
+! Chọn số lớn nhất trước, rồi đến số lớn nhất còn lại.
+
+? Số nào đứng giữa số 7 và số 9?
+a: 6 | *8 | 10
+kt: 8
+! Đếm bảy, tám, chín. Số ở giữa là tám.
+
+? Số liền sau của một số là 6. Số đó là số mấy?
+a: *5 | 6 | 7
+kt: 5
+! Đi ngược lại: số đứng ngay trước 6 là số cần tìm.
+
+== toan-dang-tachgop | Mấy và mấy: tách và gộp | toan | dang | 6 | 5,6
+? Có 2 quả táo đỏ và 1 quả táo xanh. Tất cả có mấy quả?
+hinh: 🍎*2 + 🍏*1
+kt: hinh
+a: 2 | *3 | 4
+! Gộp hai nhóm lại rồi đếm tất cả.
+
+? Gộp 3 con mèo và 2 con mèo được mấy con?
+hinh: 🐱*3 + 🐱*2
+kt: hinh
+a: 4 | *5 | 6
+! Nhóm đầu có 3 con, đếm tiếp: bốn, năm.
+
+? 4 gồm 1 và mấy?
+hinh: 🟡*1 + 🔵*3
+a: 2 | *3 | 4
+kt: 3
+! Có 4 chấm, che 1 chấm vàng đi rồi đếm số chấm còn lại.
+
+? 5 gồm 2 và 3. Đúng hay sai?
+hinh: 🍬*2 + 🍬*3
+ds: Đ
+! Gộp 2 và 3: đếm tiếp từ 2 thêm ba bước được 5.
+
+? 6 gồm 4 và 1. Đúng hay sai?
+ds: S
+! Gộp 4 và 1 chỉ được 5, chưa đủ 6.
+
+? Có 7 cái bút, trong hộp có 5 cái. Ngoài hộp có mấy cái?
+a: *2 | 3 | 5
+kt: 2
+! 7 gồm 5 và 2. Đếm tiếp từ 5 đến 7 là hai bước.
+
+? Nối hai số gộp lại với kết quả.
+noi: 1 và 1 = 2 ; 3 và 1 = 4 ; 4 và 3 = 7 ; 5 và 4 = 9
+! Nhớ số thứ nhất, đếm tiếp thêm số thứ hai.
+
+? Chọn tất cả cặp số gộp lại được 8.
+a: *5 và 3 | *4 và 4 | 6 và 1 | *7 và 1 | 3 và 4
+! Với mỗi cặp, đếm tiếp từ số lớn xem có đến 8 không.
+
+? 9 gồm 6 và mấy? Em điền số.
+dien: [3]
+kt: 3
+! Đếm tiếp từ 6 đến 9: bảy, tám, chín là ba bước.
+
+? Gộp mấy với 6 thì được 10?
+a: 3 | *4 | 5
+kt: 4
+! Đếm tiếp từ 6 đến 10, giơ ngón tay xem được mấy bước.
+
+== toan-dang-hinh | Hình phẳng | toan | dang | 9 | 7,8,9
+? Đây là hình gì?
+hinh: [tron]
+a: *Hình tròn | Hình vuông | Hình tam giác
+! Hình này tròn đều, lăn được và không có góc.
+
+? Đây là hình gì?
+hinh: [tamgiac]
+a: Hình chữ nhật | *Hình tam giác | Hình tròn
+! Đếm các cạnh: một, hai, ba. Có ba cạnh là hình tam giác.
+
+? Hình vuông có 4 cạnh dài bằng nhau. Đúng hay sai?
+hinh: [vuong]
+ds: Đ
+! Chỉ tay theo từng cạnh và đếm, so xem các cạnh có dài như nhau không.
+
+? Có mấy hình tròn?
+hinh: [tron]*4 + [vuong]*2
+kt: 4
+a: 2 | *4 | 6
+! Chỉ đếm hình tròn, bỏ qua hình vuông.
+
+? Có mấy hình tam giác?
+hinh: [tamgiac]*2 + [tron] + [tamgiac]*3
+kt: 5
+a: 3 | *5 | 6
+! Đếm hết tam giác ở cả hai chỗ, không đếm hình tròn.
+
+? Nối đồ vật với hình giống nó.
+noi: Cái đĩa = Hình tròn ; Viên gạch hoa bốn cạnh bằng nhau = Hình vuông ; Lá cờ đuôi nheo = Hình tam giác ; Cánh cửa ra vào = Hình chữ nhật
+! Nhìn đường viền của đồ vật: tròn hay có cạnh, có mấy cạnh.
+
+? Chọn tất cả đồ vật có dạng hình tròn.
+a: *Bánh xe | Quyển vở | *Mặt đồng hồ tròn | Cái ê ke
+! Đồ vật hình tròn không có góc nhọn nào.
+
+? Trong tranh có tất cả mấy hình?
+hinh: [chunhat]*3 + [tron]*2 + [vuong]*4
+dien: [9]
+kt: hinh
+! Đếm từng nhóm, đếm tiếp sang nhóm sau cho đến hết.
+
+? Dãy hình lặp lại. Hình tiếp theo là hình gì?
+hinh: [tron] + [vuong] + [tron] + [vuong] + [tron]
+a: Hình tròn | *Hình vuông | Hình tam giác
+! Đọc to: tròn, vuông, tròn, vuông, tròn. Sau tròn lại đến vuông.
+
+? Số hình vuông nhiều hơn số hình tam giác. Đúng hay sai?
+hinh: [vuong]*2 + [tamgiac]*5
+ds: S
+! Ghép từng cặp vuông với tam giác, tam giác còn thừa nên tam giác nhiều hơn.
+
+== toan-dang-cong | Phép cộng trong phạm vi 10 | toan | dang | 10 | 10
+? Có tất cả mấy con vịt?
+hinh: 🦆*2 + 🦆*1
+kt: 2 + 1
+a: 2 | *3 | 4
+! Gộp hai nhóm: 2 con thêm 1 con là 3 con.
+
+? 3 + 2 bằng mấy?
+hinh: 🍓*3 + 🍓*2
+kt: 3 + 2
+a: 4 | *5 | 6
+! Nhớ số 3, đếm tiếp hai bước: bốn, năm.
+
+? Em tính rồi điền số.
+dien: 4 + 0 = [4] ; 0 + 7 = [7]
+! Số nào cộng với 0 cũng bằng chính số đó.
+
+? 2 + 6 = 8. Đúng hay sai?
+ds: Đ
+! Đếm tiếp từ số lớn: 6, rồi bảy, tám.
+
+? Nối phép cộng với kết quả.
+noi: 1 + 3 = 4 ; 5 + 1 = 6 ; 4 + 4 = 8 ; 7 + 3 = 10
+! Đếm tiếp từ số thứ nhất, thêm đúng số bước của số thứ hai.
+
+? Em điền dấu.
+dau: 5 + 2 [=] 7 ; 3 + 3 [<] 8
+! Tính bên có phép cộng trước, rồi mới so hai bên.
+
+? Phép tính nào đúng với tranh?
+hinh: 🎈*4 + 🎈*3
+a: 4 + 2 = 6 | *4 + 3 = 7 | 3 + 3 = 6
+! Đếm từng nhóm bóng: 4 quả và 3 quả, rồi đếm tất cả.
+
+? Chọn tất cả phép tính có kết quả là 9.
+a: *5 + 4 | *8 + 1 | 6 + 2 | *3 + 6 | 7 + 1
+! Tính từng phép một, phép nào ra 9 thì chọn.
+
+? 6 cộng 4 bằng mấy?
+dien: 6 + 4 = [10]
+! Đếm tiếp từ 6 bốn bước: bảy, tám, chín, mười.
+
+? Em tính hai bước.
+dien: 2 + 3 + 4 = [9]
+! Tính 2 cộng 3 được 5 trước, rồi lấy 5 cộng 4.
+
+== toan-dang-tru | Phép trừ trong phạm vi 10 | toan | dang | 11 | 11
+? Còn lại mấy quả chuối?
+hinh: 🍌*4-1
+kt: 4 - 1
+a: 4 | *3 | 2
+! Có 4 quả, bớt đi 1 quả, đếm những quả còn lại.
+
+? 5 - 2 bằng mấy?
+hinh: 🍪*5-2
+kt: 5 - 2
+a: *3 | 2 | 7
+! Từ 5 đếm lùi hai bước: bốn, ba.
+
+? Em tính rồi điền số.
+dien: 6 - 0 = [6] ; 7 - 7 = [0]
+! Bớt 0 thì không đổi. Bớt hết thì còn 0.
+
+? 9 - 1 = 8. Đúng hay sai?
+ds: Đ
+! Trừ 1 là lấy số đứng ngay trước: trước 9 là 8.
+
+? Nối phép trừ với kết quả.
+noi: 8 - 7 = 1 ; 7 - 4 = 3 ; 10 - 5 = 5 ; 9 - 2 = 7
+! Đếm lùi từ số đầu, lùi đúng số bước của số sau.
+
+? Phép tính nào đúng với tranh?
+hinh: 🎂*6-2
+a: 6 + 2 = 8 | *6 - 2 = 4 | 4 - 2 = 2
+! Lúc đầu có 6 cái, gạch đi 2 cái nên ta làm phép trừ.
+
+? Em điền dấu.
+dau: 10 - 3 [>] 6 ; 8 - 4 [=] 4
+! Tính phép trừ trước, rồi mới so với số bên kia.
+
+? Chọn tất cả phép tính có kết quả là 2.
+a: *5 - 3 | 8 - 5 | *9 - 7 | *10 - 8 | 6 - 3
+! Tính từng phép bằng cách bớt đi, phép nào còn 2 thì chọn.
+
+? Em tính hai bước.
+dien: 10 - 4 - 3 = [3]
+! Tính 10 trừ 4 được 6 trước, rồi lấy 6 trừ 3.
+
+? Biết 3 + 5 = 8. Vậy 8 - 5 bằng mấy?
+a: 2 | *3 | 5
+kt: 8 - 5
+! 8 gồm 3 và 5, bớt 5 đi thì còn 3.
+
+== toan-dang-dienso | Tìm số còn thiếu | toan | dang | 13 | 12,13
+? Số nào điền vào ô trống?
+dien: 2 + [1] = 3
+! Từ 2 đếm thêm mấy bước thì tới 3?
+
+? Em điền số còn thiếu.
+dien: 4 + [2] = 6
+! Đếm tiếp từ 4 đến 6: năm, sáu là hai bước.
+
+? Em điền số còn thiếu.
+dien: 5 - [1] = 4 ; 3 - [3] = 0
+! Xem cần bớt mấy để còn lại số sau dấu bằng.
+
+? 7 cộng mấy bằng 10?
+a: 2 | *3 | 4
+kt: 10 - 7
+! Đếm tiếp từ 7 đến 10: tám, chín, mười.
+
+? Trong ô trống là số 5: 3 + ô trống = 8. Đúng hay sai?
+ds: Đ
+! Thử đặt 5 vào: 3 thêm 5 được 8.
+
+? Em điền số còn thiếu vào ô đứng trước.
+dien: [6] + 3 = 9
+! 9 gồm 3 và mấy? Lấy 9 bớt đi 3.
+
+? Số nào trừ đi 2 thì còn 5?
+a: 3 | *7 | 8
+kt: 5 + 2
+! Làm ngược lại: lấy 5 thêm 2 đã bớt.
+
+? Nối ô trống với số cần điền.
+noi: 1 + … = 5 = 4 ; 9 - … = 7 = 2 ; … + 2 = 10 = 8 ; … - 4 = 2 = 6
+! Thử từng số vào chỗ trống, số nào làm phép tính đúng thì nối.
+
+? Em điền số vào dãy.
+dien: 2, 4, [6], 8, [10]
+! Mỗi bước thêm 2.
+
+? Chọn tất cả phép tính có số 4 điền vào ô trống là đúng.
+a: *5 + … = 9 | *10 - … = 6 | 3 + … = 8 | *… - 1 = 3 | … + 5 = 10
+! Đặt số 4 vào từng chỗ trống rồi tính xem có đúng không.
+
+== toan-dang-sosanhpt | So sánh phép tính | toan | dang | 13 | 12,13
+? Em điền dấu.
+dau: 2 + 1 [>] 2 ; 4 [<] 3 + 2
+! Tính bên có phép tính trước, rồi so hai số.
+
+? 3 + 4 bé hơn 9. Đúng hay sai?
+ds: Đ
+! 3 cộng 4 được 7, mà 7 bé hơn 9.
+
+? Phép tính nào có kết quả lớn hơn?
+a: 4 + 2 | *5 + 3 | Bằng nhau
+! Tính từng bên: một bên được 6, một bên được 8.
+
+? Em điền dấu.
+dau: 6 + 1 [=] 4 + 3 ; 9 - 5 [<] 2 + 3
+! Tính cả hai bên ra số rồi mới điền dấu.
+
+? 8 - 2 và 3 + 3 bằng nhau. Đúng hay sai?
+ds: Đ
+! Bên trái còn 6, bên phải được 6.
+
+? Chọn tất cả phép tính bé hơn 5.
+a: *7 - 3 | 2 + 3 | *1 + 2 | 10 - 4 | *9 - 9
+! Tính từng phép, kết quả bằng 5 thì không phải bé hơn 5.
+
+? Xếp các phép tính theo kết quả từ bé đến lớn.
+xep: 5 - 4 ; 1 + 3 ; 9 - 2 ; 6 + 3
+! Ghi nhẩm kết quả từng phép rồi xếp các kết quả.
+
+? Số nào điền vào thì hai bên bằng nhau?
+dien: 5 + 2 = 4 + [3]
+! Bên trái được 7. Tìm xem 4 thêm mấy cũng được 7.
+
+? Nối hai phép tính có kết quả bằng nhau.
+noi: 1 + 1 = 10 - 8 ; 2 + 3 = 9 - 4 ; 8 - 1 = 3 + 4
+! Tính từng phép bên trái rồi tìm phép bên phải ra cùng số.
+
+? Điền dấu lớn, bé hay bằng. Nhìn kĩ cả hai bên.
+dau: 10 - 1 [>] 10 - 2 ; 3 + 0 [=] 3 - 0
+! Cùng lấy từ 10, bớt ít hơn thì còn nhiều hơn. Thêm 0 hay bớt 0 đều không đổi.
+
+== toan-dang-loivan | Toán có lời văn | toan | dang | 13 | 10,11,13
+? Mai có 3 cái kẹo, mẹ cho thêm 2 cái. Mai có tất cả mấy cái kẹo?
+hinh: 🍬*3 + 🍬*2
+kt: 3 + 2
+a: 4 | *5 | 1
+! Được cho thêm thì ta gộp lại: 3 đếm tiếp hai bước.
+
+? Trên cành có 6 con chim, 2 con bay đi. Còn lại mấy con?
+hinh: 🐦*6-2
+kt: 6 - 2
+a: *4 | 8 | 3
+! Bay đi là bớt đi, nên lấy 6 trừ 2.
+
+? An có 4 bông hoa, Bình có 4 bông hoa. Cả hai bạn có mấy bông?
+dien: 4 + 4 = [8]
+! Hỏi cả hai bạn thì gộp số hoa của hai bạn.
+
+? Có 7 quả trứng, mẹ dùng 3 quả. Còn lại 4 quả. Đúng hay sai?
+ds: Đ
+! Dùng đi là bớt: 7 trừ 3 được 4.
+
+? Trong ao có 5 con vịt, thêm 4 con bơi đến. Chọn phép tính đúng.
+a: 5 - 4 = 1 | *5 + 4 = 9 | 4 + 4 = 8
+! Bơi đến thêm thì số vịt nhiều lên, ta làm phép cộng.
+
+? Tổ có 9 bạn, trong đó 4 bạn nam. Còn lại là bạn nữ. Có mấy bạn nữ?
+a: 4 | *5 | 6
+kt: 9 - 4
+! Lấy cả tổ bớt đi số bạn nam thì còn số bạn nữ.
+
+? Đàn gà có 8 con, 5 con đã vào chuồng. Còn mấy con ở ngoài?
+dien: 8 - 5 = [3]
+! Bớt những con đã vào chuồng, còn lại là gà ở ngoài.
+
+? Nối mỗi chuyện với kết quả.
+noi: Có 2 con cá, thả thêm 5 con = 7 ; Có 10 quả bóng, vỡ 4 quả = 6 ; Có 1 cái ô, mua thêm 2 cái = 3 ; Có 9 cái bánh, ăn 5 cái = 4
+! Thêm vào thì cộng, mất đi thì trừ.
+
+? Hà có 10 nhãn vở, Hà cho bạn 3 cái, rồi cho em 2 cái. Hà còn mấy cái?
+a: *5 | 7 | 8
+kt: 10 - 3 - 2
+! Tính từng lần: cho bạn còn 7, cho em còn 5.
+
+? Nam có 3 ô tô đỏ, 2 ô tô xanh, được tặng thêm 1 ô tô vàng. Nam có mấy ô tô?
+dien: 3 + 2 + 1 = [6]
+! Gộp xe đỏ và xe xanh trước, rồi thêm xe vàng.
+
+== toan-dang-khoi | Khối lập phương, khối hộp chữ nhật | toan | dang | 16 | 14,16
+? Đây là khối gì?
+hinh: [lapphuong]
+a: *Khối lập phương | Khối hộp chữ nhật | Hình tròn
+! Khối này các mặt đều là hình vuông bằng nhau.
+
+? Đây là khối gì?
+hinh: [hop]
+a: Khối lập phương | *Khối hộp chữ nhật | Hình tam giác
+! Khối này dài, có mặt là hình chữ nhật.
+
+? Con xúc xắc có dạng khối lập phương. Đúng hay sai?
+ds: Đ
+! Xúc xắc có các mặt vuông bằng nhau.
+
+? Đồ vật nào có dạng khối hộp chữ nhật?
+a: Quả bóng | *Viên gạch xây nhà | Con xúc xắc
+! Viên gạch dài, các mặt là hình chữ nhật.
+
+? Có mấy khối lập phương?
+hinh: [lapphuong]*3 + [hop]*2
+kt: 3
+a: 2 | *3 | 5
+! Chỉ đếm khối có các mặt vuông.
+
+? Có mấy khối hộp chữ nhật?
+hinh: [lapphuong]*2 + [hop]*4
+dien: [4]
+kt: 4
+! Chỉ đếm những khối dài, bỏ qua khối lập phương.
+
+? Nối đồ vật với dạng của nó.
+noi: Con xúc xắc = Khối lập phương ; Bao diêm = Khối hộp chữ nhật ; Cái đĩa = Hình tròn
+! Xem đồ vật là khối cầm được hay hình phẳng, rồi nhìn các mặt.
+
+? Chọn tất cả đồ vật có dạng khối hộp chữ nhật.
+a: *Tủ lạnh | *Hộp kem đánh răng | Quả cam | *Quyển sách dày | Cái nón lá
+! Khối hộp chữ nhật có các mặt phẳng hình chữ nhật, không tròn, không nhọn.
+
+? Trên bàn có tất cả mấy khối?
+hinh: [lapphuong]*5 + [hop]*3
+kt: hinh
+a: 7 | *8 | 9
+! Đếm hết cả hai loại khối.
+
+? Số khối lập phương ít hơn số khối hộp chữ nhật. Đúng hay sai?
+hinh: [lapphuong]*4 + [hop]*2
+ds: S
+! Ghép từng cặp, khối lập phương còn thừa nên nhiều hơn.
+
+== toan-nc-suyluan | Suy luận và tính ngược | toan | nangcao | 20 | 17,18,20
+? Nga nghĩ một số, thêm 3 thì được 8. Nga nghĩ số nào?
+a: *5 | 8 | 3
+kt: 8 - 3
+! Làm ngược lại: đã thêm 3 thì bây giờ bớt 3.
+
+? Bo nghĩ một số, bớt 4 thì còn 2. Bo nghĩ số nào?
+dien: [6] - 4 = 2
+! Làm ngược lại: lấy số còn lại gộp với số đã bớt.
+
+? Lan cho bạn 3 cái kẹo thì còn 4 cái. Lúc đầu Lan có mấy cái?
+a: 1 | *7 | 4
+kt: 4 + 3
+! Lúc đầu gồm số kẹo còn lại và số kẹo đã cho.
+
+? Tí cao hơn Tèo, Tèo cao hơn Tũn. Tí cao hơn Tũn. Đúng hay sai?
+ds: Đ
+! Xếp ba bạn theo chiều cao: Tí, Tèo, rồi đến Tũn.
+
+? Mẹ có 9 quả cam, chia cho Bin và Bon hết số cam. Bin được 5 quả. Ai được nhiều hơn?
+a: *Bin | Bon | Bằng nhau
+! Tìm phần của Bon trước: 9 bớt 5 còn 4, rồi so với 5.
+
+? Bé đứng thứ 3 tính từ đầu hàng, sau bé còn 4 bạn. Hàng có mấy bạn?
+a: 6 | *7 | 8
+kt: 3 + 4
+! Từ đầu hàng đến bé có 3 bạn, gộp thêm 4 bạn đứng sau.
+
+? Trước Mít có 2 bạn, sau Mít có 5 bạn. Cả hàng có mấy bạn?
+dien: 2 + 1 + 5 = [8]
+! Nhớ đếm cả Mít đứng ở giữa.
+
+? Nối mỗi số bí mật với số đúng.
+noi: Cộng với 2 được 10 = 8 ; Trừ đi 5 còn 0 = 5 ; Liền sau số 6 = 7 ; Gộp với 7 được 9 = 2
+! Thử từng số xem có đúng với câu đố không.
+
+? An có 8 viên bi, cho Hải 2 viên thì hai bạn bằng nhau. Lúc đầu Hải có mấy viên?
+a: *4 | 6 | 2
+kt: 8 - 2 - 2
+! An còn 6, lúc đó Hải cũng có 6. Bớt 2 viên mới nhận là ra số lúc đầu.
+
+? Em xếp các bạn từ ít tuổi đến nhiều tuổi. Na 5 tuổi, Bi 7 tuổi, Su 3 tuổi, Ken 9 tuổi.
+xep: Su ; Na ; Bi ; Ken
+! So số tuổi: số bé thì ít tuổi hơn.
+
+== toan-nc-quyluat | Tìm quy luật | toan | nangcao | 20 | 17,19,20
+? Hình tiếp theo là gì?
+hinh: 🔴 + 🔵 + 🔴 + 🔵 + 🔴
+a: 🔴 | *🔵 | 🟢
+! Đọc to: đỏ, xanh, đỏ, xanh, đỏ. Tiếp theo lại là xanh.
+
+? Em điền số tiếp theo.
+dien: 1, 2, 3, 4, [5], [6]
+! Mỗi bước thêm 1.
+
+? Em điền số còn thiếu.
+dien: 0, 2, 4, [6], 8, [10]
+! Mỗi bước thêm 2, đếm cách một số.
+
+? Con gì đứng tiếp theo?
+hinh: 🐶 + 🐱 + 🐱 + 🐶 + 🐱 + 🐱
+a: *🐶 | 🐱 | 🐰
+! Cứ một chó rồi hai mèo, sau đó lặp lại.
+
+? Dãy 9, 7, 5, 3 thì số tiếp theo là 1. Đúng hay sai?
+ds: Đ
+! Mỗi bước bớt 2: 3 bớt 2 còn 1.
+
+? Số tiếp theo của dãy 1, 3, 5, 7 là số mấy?
+a: 8 | *9 | 10
+kt: 7 + 2
+! Xem hai số cạnh nhau hơn kém mấy, rồi thêm đúng thế.
+
+? Em điền số đếm lùi theo quy luật.
+dien: 10, 8, [6], 4, [2], 0
+! Mỗi bước bớt 2.
+
+? Chọn tất cả dãy số tăng thêm 3.
+a: *1, 4, 7, 10 | 2, 4, 6, 8 | *0, 3, 6, 9 | 3, 5, 7, 9
+! Lấy số sau so với số trước, phải hơn đúng 3 ở mọi bước.
+
+? Nối mỗi dãy với số tiếp theo.
+noi: 2, 3, 4 = 5 ; 4, 6, 8 = 10 ; 10, 9, 8 = 7 ; 9, 6, 3 = 0
+! Tìm xem mỗi bước thêm hay bớt mấy.
+
+? Dãy 1, 2, 4, 7 có bước thêm lớn dần. Từ 4 đến 7 phải thêm mấy?
+a: 1 | 2 | *3
+kt: 7 - 4
+! Đếm tiếp từ 4 đến 7: năm, sáu, bảy là ba bước.

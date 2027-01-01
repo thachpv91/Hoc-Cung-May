@@ -1,0 +1,143 @@
+== tv-ck1-6 | Cuối kì 1 · Đề 6 | tv | ck1 | 83
+
+? Ổ gà nhà bà có mấy chú gà con?
+doc: Gà mái nhà bà vừa ấp nở năm chú gà con. Lông các chú vàng như tơ. Gà mẹ dẫn con ra vườn tìm giun. Thấy quạ, gà mẹ xoè cánh che cho con.
+a: *năm chú | ba chú | bảy chú
+! Tìm chữ "gà con" ở câu đầu, rồi đọc số đứng trước: năm chú gà con.
+
+? Lông gà con có màu gì?
+doc: Gà mái nhà bà vừa ấp nở năm chú gà con. Lông các chú vàng như tơ. Gà mẹ dẫn con ra vườn tìm giun. Thấy quạ, gà mẹ xoè cánh che cho con.
+a: *màu vàng | màu đen | màu trắng
+! Tìm câu có chữ "Lông": Lông các chú vàng như tơ.
+
+? Vì sao gà mẹ xoè cánh?
+doc: Gà mái nhà bà vừa ấp nở năm chú gà con. Lông các chú vàng như tơ. Gà mẹ dẫn con ra vườn tìm giun. Thấy quạ, gà mẹ xoè cánh che cho con.
+a: *để che cho con | để tập bay | để quạt cho mát
+! Đọc câu cuối: gà mẹ thấy quạ nên xoè cánh che cho con.
+
+? Đúng hay sai: Gà mẹ dẫn con ra ao bắt cá.
+doc: Gà mái nhà bà vừa ấp nở năm chú gà con. Lông các chú vàng như tơ. Gà mẹ dẫn con ra vườn tìm giun. Thấy quạ, gà mẹ xoè cánh che cho con.
+ds: S
+! So từng chỗ: bài nói ra vườn tìm giun, không phải ra ao bắt cá.
+
+? Điền vần còn thiếu: dưa h…
+hinh: 🍉
+a: *ấu | âu | au
+! Tranh vẽ quả dưa hấu. Đọc thử từng vần, chỉ có hờ - âu, thêm sắc là đúng tên quả.
+
+? Chọn chữ đúng: thước …ẻ
+a: c | *k
+! Nhìn chữ đứng sau chỗ trống là e. Trước e, ê, i ta viết k.
+
+? Nối hai nửa câu cho đúng.
+noi: Con vịt = kêu cạp cạp ; Cái chổi = dùng để quét nhà ; Quyển sách = có nhiều trang chữ
+! Đọc nửa đầu rồi nghĩ: vật ấy kêu thế nào, dùng làm gì, có gì.
+
+? Xếp các tiếng thành câu.
+xep: Bà ; em ; đang ; nhặt ; rau
+! Nói ai trước (Bà em), rồi đang làm gì (nhặt rau).
+
+? Chọn tất cả tiếng có vần anh.
+a: *chanh | *bánh | bàng | *cành | bạn
+! Vần anh có a rồi đến nh. Bàng có vần ang, bạn có vần an.
+
+? Chọn từ viết đúng.
+hinh: 🚲
+a: *xe đạp | se đạp | xe đạt
+! Đây là xe đạp. Tiếng xe viết bằng x, tiếng đạp kết thúc bằng p, không phải t.
+
+== tv-ck1-7 | Cuối kì 1 · Đề 7 | tv | ck1 | 83
+
+? Bà nhờ Bin làm gì?
+doc: Bà ngồi khâu áo bên cửa sổ. Mắt bà đã kém nên bà nhờ Bin xâu kim. Bin xâu một lần là được ngay. Bà xoa đầu Bin và khen cháu khéo tay.
+a: *xâu kim | rót trà | quét sân
+! Tìm chữ "bà nhờ Bin": đọc tiếp là biết việc bà nhờ.
+
+? Vì sao bà phải nhờ Bin?
+doc: Bà ngồi khâu áo bên cửa sổ. Mắt bà đã kém nên bà nhờ Bin xâu kim. Bin xâu một lần là được ngay. Bà xoa đầu Bin và khen cháu khéo tay.
+a: *vì mắt bà đã kém | vì bà bị đau chân | vì bà đi vắng
+! Chữ "nên" cho biết lí do ở ngay trước nó: mắt bà đã kém.
+
+? Bà khen Bin thế nào?
+doc: Bà ngồi khâu áo bên cửa sổ. Mắt bà đã kém nên bà nhờ Bin xâu kim. Bin xâu một lần là được ngay. Bà xoa đầu Bin và khen cháu khéo tay.
+a: *khéo tay | chăm học | hát hay
+! Đọc câu cuối, tìm chữ đứng sau "khen cháu".
+
+? Đúng hay sai: Bà ngồi khâu áo ở ngoài vườn.
+doc: Bà ngồi khâu áo bên cửa sổ. Mắt bà đã kém nên bà nhờ Bin xâu kim. Bin xâu một lần là được ngay. Bà xoa đầu Bin và khen cháu khéo tay.
+ds: S
+! Câu đầu nói bà ngồi bên cửa sổ, không phải ngoài vườn.
+
+? Điền vần còn thiếu: mặt tr…
+hinh: 🌙
+a: *ăng | anh | âng
+! Ghép tr với từng vần rồi đọc lên. Trên trời đêm có mặt trăng.
+
+? Chọn chữ đúng: con …ỗng
+a: *ng | ngh
+! Sau chỗ trống là ô. Chỉ trước e, ê, i mới viết ngh, còn lại viết ng.
+
+? Nối từ với từ cho đúng.
+noi: lá = cờ ; dòng = sông ; quả = bóng ; bầu = trời
+! Đọc tiếng bên trái rồi ghép thử từng tiếng bên phải, chọn cặp nghe quen và có nghĩa.
+
+? Xếp các tiếng thành câu.
+xep: Đàn ; cò ; bay ; qua ; cánh ; đồng
+! Nói con gì trước (Đàn cò), làm gì (bay qua), qua đâu (cánh đồng).
+
+? Chọn tất cả tiếng có vần ai.
+a: *tai | *chải | tay | *mái | máy
+! Vần ai có a rồi đến i ngắn. Tay và máy viết bằng y dài, đó là vần ay.
+
+? Chọn từ viết đúng.
+hinh: 🐊
+a: *cá sấu | cá xấu | cá sâu
+! Đây là cá sấu: tiếng sấu viết s và có dấu sắc.
+
+== tv-ck1-8 | Cuối kì 1 · Đề 8 | tv | ck1 | 83
+
+? Ai gọi bé thức dậy?
+doc: Ò ó o, gà gọi. Bé thức dậy rồi. Đánh răng, rửa mặt. Chào ông mặt trời.
+a: *gà | mẹ | chim
+! Đọc câu thơ đầu: "gà gọi". Đó là tiếng gà gáy ò ó o.
+
+? Thức dậy rồi, bé làm gì?
+doc: Ò ó o, gà gọi. Bé thức dậy rồi. Đánh răng, rửa mặt. Chào ông mặt trời.
+a: *đánh răng, rửa mặt | xem ti vi | đi ngủ tiếp
+! Tìm những việc bé làm ở câu thơ thứ ba.
+
+? Bé chào ai?
+doc: Ò ó o, gà gọi. Bé thức dậy rồi. Đánh răng, rửa mặt. Chào ông mặt trời.
+a: *ông mặt trời | cô giáo | bác đưa thư
+! Câu thơ cuối bắt đầu bằng chữ "Chào", đọc tiếp là biết bé chào ai.
+
+? Đúng hay sai: Đoạn thơ kể việc bé làm buổi tối.
+doc: Ò ó o, gà gọi. Bé thức dậy rồi. Đánh răng, rửa mặt. Chào ông mặt trời.
+ds: S
+! Gà gáy, bé thức dậy, có mặt trời: đó là buổi sáng.
+
+? Điền vần còn thiếu: ốc s…
+hinh: 🐌
+a: *ên | ênh | êm
+! Con vật bò chậm, đội cái vỏ trên lưng là ốc sên: sờ - ên - sên.
+
+? Chọn chữ đúng: con …ẹ
+a: g | *gh
+! Sau chỗ trống là e. Trước e, ê, i ta viết gh.
+
+? Nối hai nửa câu cho đúng.
+noi: Buổi tối = trăng sao hiện ra ; Bác sĩ = khám bệnh cho bé ; Con nhện = chăng tơ
+! Nghĩ xem lúc nào có trăng sao, ai khám bệnh, con gì chăng tơ.
+
+? Xếp các tiếng thành câu.
+xep: Bạn ; Hà ; vẽ ; một ; ngôi ; nhà
+! Nói ai trước (Bạn Hà), làm gì (vẽ), vẽ cái gì (một ngôi nhà).
+
+? Chọn tất cả tiếng có vần ươi.
+a: *lưới | *tươi | chuối | *bưởi | hươu
+! Vần ươi có ươ rồi đến i. Chuối có vần uôi, hươu có vần ươu.
+
+? Chọn từ viết đúng.
+hinh: 🛏️
+a: *cái giường | cái dường | cái giườn
+! Vật để nằm ngủ là cái giường: viết gi, cuối tiếng là ng.

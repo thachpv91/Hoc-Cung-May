@@ -2711,3 +2711,4 @@ button.sticker-card { font-family: var(--font-body); color: var(--ink); }
 #semester-overlay .segmented {
   margin: 8px 0;
 }
+.on-tap-link { text-decoration: none; color: inherit; }

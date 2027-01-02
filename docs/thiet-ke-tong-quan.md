@@ -179,3 +179,12 @@ Trong đợt 1, ô Sách phải xử lý vì chưa có bài nào. **Đề xuất
 2. Đợt 1 ẩn ô Sách, được không? (đang làm theo đề xuất: ẩn)
 3. Đổi "⭐ Xong!" thành ✓ khi bé làm sai rồi xem giải?
 4. Sách làm từ Bài 1 hay từ Bài 21?
+
+## 7. Thử thách Tiếng Việt (mockup v1, chờ duyệt)
+
+Nghiên cứu: [`nghien-cuu-trang-nguyen-tieng-viet.md`](nghien-cuu-trang-nguyen-tieng-viet.md). Mockup: [`mockups/thu-thach-tieng-viet-v1/`](mockups/thu-thach-tieng-viet-v1/xem.html) (mở `xem.html` bằng Chrome).
+
+- Trang chủ cùng khung với Toán: 7 mảng và nút trộn bên trái, bài trên lớp bên phải. Công tắc nâng cao riêng, mặc định tắt.
+- Ba dạng chơi được: tiếng khác vần, xếp chữ thành từ, câu đố. Sai lần 1 được nhắc, sai lần 2 hiện đáp án, bé tự bấm "Xem cách làm".
+- Cách giải bằng hình: tách âm đầu và vần rồi tô màu; ghép chữ theo âm đầu, vần; câu đố loại dần từng con vật sau mỗi ý.
+- Làm vào app sau phần bài trên lớp. Ôn tập và thi kì 1 được ưu tiên trước.

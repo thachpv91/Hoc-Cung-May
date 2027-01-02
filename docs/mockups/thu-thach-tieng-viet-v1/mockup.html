@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mockup Thử thách Tiếng Việt v1</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Giao diện chung: chọn môn, trang Toán, Góc Ba Mẹ, Sổ Sticker.
+   Dựng theo docs/mockups/chon-mon-toan-v1. App Tiếng Anh dùng styles.css. */
+:root{color-scheme:light;--ink:#1f2d3d;--soft:#4d6075;--sun:#ffc83d;--sun-d:#d79a12;--red:#d8412f;--ok:#2c9a57;
+  --c:#1a78bf;--d:#125a92;--t:#e8f4fd;--desk:#cfe6f7;--sh:#9cc9ea;--gap:14px;--r:24px}
+.anh{--c:#23a05a;--d:#14713d;--t:#e3f6ea}
+.toan{--c:#1a78bf;--d:#125a92;--t:#e8f4fd}
+.viet{--c:#a83a6c;--d:#7f2850;--t:#fdf0f4}
+body.viet{--desk:#f8dfe8;--sh:#e3a9c0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;background:var(--desk);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body[data-man=mon]{background:linear-gradient(170deg,#dcf1ff,#eef8ff 45%,#fff9ee) fixed}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,button,.num,.ten{font-family:'Baloo 2',Nunito,system-ui,sans-serif;font-weight:800}
+a{color:inherit;text-decoration:none}
+button{border:0;background:none;color:inherit;font-size:1rem;cursor:pointer;touch-action:manipulation;padding:0}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+svg{display:block;width:100%;height:100%;overflow:visible}
+[hidden]{display:none!important}
+#app{min-height:100%;display:flex;flex-direction:column;max-width:1240px;margin:auto;padding:0 max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom))}
+
+/* ---- Thanh trên: dùng chung cho mọi môn ---- */
+header{display:flex;align-items:center;gap:10px;padding:12px 0;flex:none}
+header h1{font-size:clamp(1.1rem,5.2vw,1.6rem);line-height:1;flex:1;padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tron{width:50px;height:50px;border-radius:17px;background:#fff;box-shadow:0 4px 0 rgba(30,60,90,.2);display:grid;place-items:center;flex:none}
+.tron svg{width:30px;height:30px}
+.tron .may svg{width:42px;height:37px}
+.sao{height:50px;padding:0 14px 0 10px;border-radius:17px;background:#fff;box-shadow:0 4px 0 rgba(30,60,90,.2);display:flex;align-items:center;gap:6px;font-size:1.25rem;flex:none}
+.sao svg{width:28px;height:28px}
+a:active,button:active:not(:disabled){transform:translateY(3px)}
+
+/* ---- Màn chọn môn ---- */
+.chao{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 0 4px;flex:none}
+.chao h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;padding-top:.15em}
+.chao .may{width:92px;height:80px}
+.mon{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:58px 8px 22px;align-items:stretch;max-height:520px;margin-block:auto}
+.cua{position:relative;border:7px solid #fff;border-radius:38px;background:var(--t);box-shadow:0 12px 0 var(--c),0 24px 34px rgba(36,59,83,.16);display:flex;flex-direction:column;text-align:center}
+.cua .tranh{flex:1;min-height:0;padding:14px 12px 4px}
+.cua .ten{background:var(--c);color:#fff;font-size:clamp(1.5rem,2.9vw,2.2rem);line-height:1;padding:18px 8px 13px;border-radius:0 0 30px 30px}
+.cua:active{box-shadow:0 7px 0 var(--c)!important;transform:translateY(5px)!important}
+.cua .may{position:absolute;width:112px;height:98px;top:-82px;left:50%;margin-left:-56px;animation:nhun 2.6s ease-in-out infinite}
+@keyframes nhun{50%{transform:translateY(-6px)}}
+
+/* ---- Trang chủ môn: mặt bàn hai khu ---- */
+.ban{flex:1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;padding:4px 0 12px;max-height:720px}
+.ban.mot{grid-template-columns:minmax(0,1fr)}
+.thach{background:var(--d);border-radius:34px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 0 #0c416b}
+.thach h2,.lop h2{font-size:1.5rem;line-height:1;padding:6px 6px 0}
+.thach h2{color:#fff}
+.o9{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.manh{background:#fff;border-radius:var(--r);box-shadow:0 6px 0 var(--sh);padding:10px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.manh .hinh{flex:1;min-height:0;width:100%}
+.manh .ten{font-size:1.15rem;line-height:1;padding-top:4px}
+.cham{display:flex;gap:5px;height:11px}
+.cham i{width:11px;height:11px;border-radius:50%;background:#d5e4f0}
+.cham i.co{background:var(--ok)}
+.choi{grid-column:span 2;background:var(--sun);box-shadow:0 6px 0 var(--sun-d);border-radius:var(--r);padding:8px 22px 8px 12px;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:6px}
+.choi .hinh{height:100%;min-height:0}
+.choi .nut{width:min(100%,104px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 5px 0 var(--sun-d);display:grid;place-items:center;justify-self:end;animation:tho 2.2s ease-in-out infinite}
+.choi .nut svg{width:46%;height:46%;margin-left:10%}
+@keyframes tho{50%{transform:scale(1.06)}}
+.lop{display:flex;flex-direction:column;gap:12px;padding-top:18px}
+.lop h2{color:var(--d)}
+/* Hai vật: Ôn tập, Thi thử. Khi có Sách thì thành ba, xem mockup */
+.vat3{flex:1;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:18px}
+.vat{background:#fff;border-radius:28px;box-shadow:0 8px 0 var(--sh);padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.vat .hinh{flex:1;min-height:0;width:100%}
+.vat .hinh{position:relative}.vat .hinh svg{position:absolute;inset:0}
+.vat .ten{font-size:1.4rem;line-height:1;padding-top:6px}
+.vat small{font:800 1rem/1.2 Nunito;color:var(--soft)}
+/* Tắt nâng cao: chỉ còn phần trên lớp, to bằng cả mặt bàn */
+.mot .lop{padding-top:0}
+.mot .lop h2{display:none}
+.mot .vat3{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}
+.mot .ten{font-size:1.8rem}
+
+/* ---- Trang con ---- */
+.chude{margin:10px 0 24px}
+.chude>h2{display:flex;align-items:center;gap:12px;font-size:1.3rem;line-height:1.15;color:var(--d);margin-bottom:12px}
+.chude>h2 span{width:56px;height:46px;flex:none}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px 14px}
+.dang{background:#fff;border-radius:22px;box-shadow:0 6px 0 var(--sh);padding:12px 10px 10px;text-align:center}
+.dang .hinh{height:92px}
+.dang .ten{font-size:1.1rem;line-height:1.15;padding-top:8px}
+.to{position:relative;background:#fff;border-radius:6px 26px 6px 6px;box-shadow:0 6px 0 var(--sh);aspect-ratio:4/4.6;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.to::after{content:'';position:absolute;top:0;right:0;width:30px;height:30px;background:linear-gradient(45deg,var(--sh) 50%,var(--desk) 50%);border-radius:0 0 0 8px}
+.to .num{font-size:3.4rem;line-height:1;padding-top:14px;color:var(--d)}
+.to .diem{width:58px;height:58px;border:4px solid var(--red);border-radius:50%;color:var(--red);font:800 1.5rem/54px 'Baloo 2';text-align:center;transform:rotate(-9deg);padding-top:1px}
+.to .chua{width:58px;height:58px;border:4px dashed #c3d2df;border-radius:50%}
+
+/* ---- Góc Ba Mẹ: chữ bình thường, cho người lớn ---- */
+.bm{max-width:760px;margin:0 auto;width:100%;display:grid;gap:16px;padding-bottom:24px}
+.bm section{background:#fff;border-radius:22px;padding:18px 20px;display:grid;gap:14px}
+.bm h2{font-size:1.25rem;line-height:1.1;color:var(--d)}
+.dong{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.dong>span{flex:1 1 220px}
+.dong small{display:block;font-weight:700;color:var(--soft);font-size:.92rem;line-height:1.35}
+.doan{display:flex;flex-wrap:wrap;background:var(--t);border-radius:14px;padding:4px}
+.doan button{min-height:44px;padding:3px 16px 0;border-radius:11px}
+.doan [aria-pressed=true]{background:var(--c);color:#fff}
+.bm input,.bm select{font:800 1rem Nunito;color:var(--ink);height:48px;border:3px solid #c5dced;border-radius:14px;padding:0 12px;background:#fff;max-width:100%}
+.lk{font:700 .95rem/1.4 ui-monospace,Menlo,monospace;background:var(--t);border-radius:12px;padding:10px 12px;word-break:break-all}
+
+/* ---- Hộp thoại ---- */
+dialog{border:0;border-radius:30px;padding:26px 24px 22px;max-width:min(480px,calc(100vw - 32px));color:var(--ink);text-align:center;box-shadow:0 20px 60px rgba(10,40,70,.4)}
+dialog::backdrop{background:rgba(12,50,82,.55)}
+dialog h2{font-size:1.5rem;line-height:1.15}
+dialog p{margin-top:8px;color:var(--soft)}
+.hai{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.hai .vat{background:var(--t)}
+.hai .hinh{height:96px;flex:none}
+.dong2{margin-top:18px;min-height:50px;padding:4px 28px 0;border-radius:16px;background:var(--sun);box-shadow:0 5px 0 var(--sun-d);font-size:1.15rem}
+
+/* iPad dọc và điện thoại: xếp một cột. Thử thách lên trước */
+@media(max-width:899px){
+  .ban{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;max-height:none;gap:22px}
+  .ban.mot{grid-template-rows:1fr}
+  .o9{grid-template-rows:repeat(3,clamp(102px,13.2vh,190px))}
+  .lop{padding-top:0}
+  .vat3{grid-template-columns:1fr 1fr;grid-template-rows:clamp(150px,24vh,300px);gap:16px}
+  .mot .vat3{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(200px,1fr))}
+}
+@media(max-width:699px){
+  :root{--gap:10px;--r:19px}
+  #app{padding-inline:12px}
+  header{gap:8px;padding:10px 0}
+  .tron,.sao{height:46px}.tron{width:46px}
+  .mon{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(128px,1fr));gap:30px;padding:30px 2px 22px;max-height:none}
+  .cua{flex-direction:row;border-width:6px;border-radius:30px;box-shadow:0 9px 0 var(--c),0 16px 26px rgba(36,59,83,.14)}
+  .cua .tranh{flex:1.1;padding:12px}
+  .cua .ten{flex:1;display:grid;place-items:center;border-radius:0 23px 23px 0;padding:8px 8px 2px;font-size:1.65rem}
+  .cua .may{left:auto;right:16px;margin:0;width:82px;height:72px;top:-52px}
+  .chao .may{width:70px;height:60px}
+  .thach{border-radius:26px;padding:12px;margin-inline:-4px}
+  .thach h2,.lop h2{font-size:1.3rem}
+  .manh{padding:8px 5px 7px}
+  .manh .ten{font-size:1.02rem}
+  .choi{padding:6px 12px 6px 8px}
+  .vat{border-radius:22px}
+  .vat3{gap:12px}
+  .mot .ten{font-size:1.5rem}
+  .luoi{grid-template-columns:repeat(2,1fr)}
+  .luoi.ba{grid-template-columns:repeat(3,1fr)}
+  .to{padding:8px}.to .num{font-size:2.7rem;padding-top:10px}.to .diem,.to .chua{width:48px;height:48px;line-height:44px;font-size:1.25rem}
+}
+/* Điện thoại xoay ngang, thấp: cho cuộn, đừng ép */
+@media(max-height:560px) and (min-width:700px){.ban{max-height:none;min-height:520px}.mon{min-height:330px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* Mảng không có dạng nào thuộc nguồn ba mẹ đang chọn */
+.manh.het{opacity:.38;box-shadow:none}
+.dang.nay{background:var(--sun);box-shadow:0 6px 0 var(--sun-d)}
+.dang{position:relative}
+.dang .dau{position:absolute;right:10px;top:10px;width:26px;height:26px}
+.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Góc Ba Mẹ: phần Tiếng Anh và xóa dữ liệu */
+.chip{display:flex;flex-wrap:wrap;gap:8px}
+.chip span{background:var(--t);border-radius:10px;padding:6px 12px;font-size:.95rem}
+.chip .sai{background:#ffe4e6;color:#9f1239}
+.bm .nut{min-height:48px;padding:3px 20px 0;border-radius:14px;background:var(--c);color:#fff}
+.bm .nut.nhe{background:var(--t);color:var(--d)}
+.bm .nut.xoa{background:#ffe4e6;color:#9f1239}
+.bm p{font-size:.95rem;color:var(--soft)}
+.bm a.lien{color:var(--d);text-decoration:underline}
+.lk{border:0!important;width:100%;height:auto!important}
+.chon{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+.chon input{width:22px;height:22px}
+
+/* Sổ Sticker */
+.so{max-width:1000px;margin:0 auto 30px;width:100%}
+.so h2{font-size:1.4rem;color:var(--d);margin:18px 0 12px}
+
+/* ======= Riêng mockup: ba dạng Thử thách Tiếng Việt ======= */
+.thach{box-shadow:0 10px 0 #561433}
+.manh.chua .hinh,.manh.chua .ten{opacity:.4}
+.lac{animation:lac .4s}@keyframes lac{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.manh,.choi{font-size:1rem;width:100%;height:100%}
+.tien{flex:1;display:flex;justify-content:center;gap:10px;padding-right:50px}
+.tien i,.buoc i{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #d9a6bb}
+.tien i.co{background:var(--sun);box-shadow:inset 0 0 0 3px var(--sun-d)}.tien i.roi{background:#d9a6bb}.tien i.nay{box-shadow:inset 0 0 0 5px var(--c);transform:scale(1.25)}
+.cauhoi{flex:1;display:flex;flex-direction:column;gap:16px;max-width:980px;width:100%;margin:0 auto}
+.hoi{display:flex;align-items:center;gap:14px}.hoi h1{font-size:clamp(1.45rem,4.6vw,2.2rem);line-height:1.15}
+.loa{background:var(--sun)!important;box-shadow:0 4px 0 var(--sun-d)!important;width:60px;height:60px}
+.than{flex:1;display:flex;min-height:0}.than>*{flex:1}
+.emo{display:block;font-size:clamp(3.6rem,9vw,6.4rem);line-height:1.15;font-family:system-ui}
+.the4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-content:center}
+.the{position:relative;background:#fff;border-radius:26px;box-shadow:0 8px 0 var(--sh);transition:transform .35s,opacity .35s,background .35s}
+.chonthe{width:100%;padding:18px 6px 20px;border-radius:26px}
+.the4 .tu{display:flex;justify-content:center;font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.2}
+.tu b{transition:transform .5s,color .4s,background .4s;border-radius:12px;padding:2px 1px 0}
+.loanho{width:46px;height:46px;border-radius:50%;background:var(--t);display:grid;place-items:center;flex:none}.loanho svg{width:25px;height:25px}
+.the .loanho{position:absolute;right:8px;top:8px}
+.the.dangdoc,.goi .dangdoc{outline:5px solid var(--sun);outline-offset:0}
+.the.dung{background:#d9f3e2;box-shadow:0 8px 0 var(--ok)}
+.the.sai{background:#fbe0dc;box-shadow:0 8px 0 #e3a398;opacity:.6}
+.the.bo{opacity:.25;transform:scale(.86)}
+.tach .am{transform:translateX(-9px)}.tach .van{transform:translateX(9px)}
+.tach .am{color:#7a8a9b}.tach .van{background:#eef3f7;padding-inline:8px}
+.tach .cung .van{background:var(--ok);color:#fff}.tach .le .van{background:var(--red);color:#fff}
+.tach .the.le{transform:translateY(-12px)}
+.xep{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,34px)}
+.tranhto{position:relative;background:#fff;border-radius:32px;box-shadow:0 8px 0 var(--sh);padding:8px 64px}.tranhto .emo{font-size:clamp(5.5rem,16vw,9rem)}.tranhto .loanho{position:absolute;right:10px;top:10px}
+.khay,.kho{display:flex;justify-content:center;gap:14px;min-height:88px;transition:gap .5s}
+.chu,.o{min-width:88px;height:88px;border-radius:20px;display:grid;place-items:center;font:800 3rem/1 'Baloo 2';padding:8px 14px 0;transition:opacity .4s,border-radius .5s}
+.o{border:4px dashed #cf94ac;background:rgba(255,255,255,.5)}.an2{visibility:hidden}
+.chu{background:var(--c);color:#fff;box-shadow:0 7px 0 var(--d)}.khay .chu{background:#fff;color:var(--ink);box-shadow:0 7px 0 var(--sh)}
+.khay .chu.dung{background:#d9f3e2;box-shadow:0 7px 0 var(--ok)}.khay .chu.sai{background:#fbe0dc;box-shadow:0 7px 0 #e3a398;animation:lac .4s}
+.khay .mo{opacity:.15}.khay.lien{gap:0}.khay.lien .chu{border-radius:0;padding-inline:1px;min-width:0}.khay.lien .chu:first-child{border-radius:20px 0 0 20px;padding-left:16px}.khay.lien .chu:last-child{border-radius:0 20px 20px 0;padding-right:16px}
+.do{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;align-items:center}
+.goi{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.goi button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border-radius:22px;box-shadow:0 6px 0 var(--sh);padding:12px 14px;font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.2}
+.goi .sang{background:var(--sun);box-shadow:0 6px 0 var(--sun-d)}
+.do .the4{grid-template-columns:1fr 1fr}.do .chonthe{padding:10px 6px 12px}.do .tu{font-size:clamp(1.3rem,3vw,1.9rem)}
+.duoi{min-height:92px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding-bottom:8px}
+.nhac{font:800 clamp(1.15rem,3.2vw,1.55rem)/1.25 'Baloo 2'}.nhac b{color:var(--c)}.nhac.tot{color:#1d7a42}
+.nutxem{min-height:58px;padding:4px 24px 0;border-radius:18px;background:#fff;box-shadow:0 5px 0 var(--sh);font-size:1.2rem}
+.nuttiep{width:72px;height:72px;border-radius:50%;background:var(--sun);box-shadow:0 6px 0 var(--sun-d);display:grid;place-items:center;flex:none}.nuttiep svg{width:32px;height:32px;margin-left:6px}
+.buoc{display:flex;gap:6px}.buoc i{width:13px;height:13px}.buoc i.co{background:var(--c);box-shadow:none}
+.dangxem .than button{pointer-events:none}
+.het{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}.het .may{width:170px;height:150px}.to2{flex:none;padding:0}.to2 i{width:34px;height:34px}
+.duoc{display:flex;align-items:center;gap:8px;font:800 3rem/1 'Baloo 2'}.duoc svg{width:56px;height:56px}.hai2{display:flex;gap:18px;align-items:center}
+@media(max-width:699px){
+  .the4{grid-template-columns:1fr 1fr;gap:12px}.do{grid-template-columns:1fr;gap:14px;align-content:center}.goi{gap:9px}.goi button{padding:7px 10px;border-radius:17px}.goi .loanho{width:40px;height:40px}
+  .do .emo{font-size:3.1rem}.do .chonthe{padding:5px 4px 7px}.emo{font-size:4.2rem}.chonthe{padding:12px 4px}
+  .chu,.o{min-width:68px;height:74px;font-size:2.5rem;padding-inline:10px}.khay,.kho{gap:9px;min-height:74px}.tien{gap:7px}.loa{width:52px;height:52px}.duoi{min-height:84px;gap:10px}.nhac{flex:1 1 150px;text-align:center}.buoc,.nhac.kq{flex:1 0 100%;justify-content:center}
+}
+@media(max-height:560px) and (min-width:700px){.emo{font-size:3.2rem}.tranhto .emo{font-size:4rem}.the4{grid-template-columns:repeat(4,1fr)}.do .the4{grid-template-columns:1fr 1fr}.chonthe{padding:8px 4px}.xep{gap:12px}}
+</style>
+</head>
+<body class="viet">
+<div id="app"></div>
+<!-- Hình chép từ js/hinh.js ngày 2027-01-02 để mockup không đổi theo app -->
+<script>
+/* Hình vẽ SVG của màn chọn môn, trang Toán và Tiếng Việt. Nguồn: docs/mockups/chon-mon-toan-v1. */
+window.HCM = window.HCM || {};
+
+(function () {
+  const svg = (w, h, b) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${b}</svg>`;
+  const I = '#1f2d3d', B = '#1a78bf', Y = '#ffc83d', R = '#d8412f', G = '#2c9a57';
+  const chu = (x, y, t, s = 30, f = I, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${s}" fill="${f}">${t}</text>`;
+  // Bé Mây: lấy đúng nét vẽ trong js/illustrations.js
+  const MAY = `<span class="may">${svg(160, 140, `<path d="M40 114C20 114 10 98 14 82C16 70 26 62 38 62C40 42 58 28 80 28C102 28 120 42 122 62C134 62 144 72 146 84C148 100 136 114 118 114Z" fill="#fff" stroke="#38bdf8" stroke-width="5" stroke-linejoin="round"/><ellipse cx="48" cy="88" rx="9" ry="5.500" fill="#fda4af" opacity=".72"/><ellipse cx="112" cy="88" rx="9" ry="5.500" fill="#fda4af" opacity=".72"/><path d="M54 80Q62 70 70 80M90 80Q98 70 106 80" fill="none" stroke="#1e293b" stroke-width="4.500" stroke-linecap="round"/><path d="M68 88Q80 106 92 88Z" fill="#fb7185" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>`)}</span>`;
+  // Khối lập phương nhìn nghiêng
+  const khoi = (x, y, s, m) => { const k = { b: ['#8cc8f2', '#1a78bf', '#4c9fdb'], y: ['#ffe28a', '#dea31c', '#ffc83d'], r: ['#f5a093', '#b53222', '#e2604f'], g: ['#94d9ae', '#21794a', '#3fb06d'] }[m], w = s * .87, h = s / 2;
+    const p = (pts, f) => `<path d="M${pts.map(a => a.join(' ')).join('L')}Z" fill="${f}" stroke="${I}" stroke-width="2.500" stroke-linejoin="round"/>`;
+    return p([[x, y - h], [x + w, y], [x, y + h], [x - w, y]], k[0]) + p([[x - w, y], [x, y + h], [x, y + h + s], [x - w, y + s]], k[2]) + p([[x + w, y], [x, y + h], [x, y + h + s], [x + w, y + s]], k[1]); };
+  const sao = `<path d="M24 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2z" fill="${Y}" stroke="#c98a06" stroke-width="2.500" stroke-linejoin="round"/>`;
+  const vuong = (x, y, s, f, t, tf = '#fff') => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s * .2}" fill="${f}" stroke="${I}" stroke-width="2.500"/>${t != null ? chu(x + s / 2, y + s * .73, t, s * .64, tf) : ''}`;
+  const hoi = (x, y, s) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s * .2}" fill="#fff" stroke="${B}" stroke-width="3" stroke-dasharray="6 5"/>${chu(x + s / 2, y + s * .74, '?', s * .66, B)}`;
+  const cham = (n, x, y, f, s = 9, cot = 3) => Array.from({ length: n }, (_, i) => `<circle cx="${x + (i % cot) * s * 2.5}" cy="${y + Math.floor(i / cot) * s * 2.5}" r="${s}" fill="${f}" stroke="${I}" stroke-width="2"/>`).join('');
+
+  const H = {
+    // Ba môn
+    anh: svg(240, 200, `<path d="M26 22H214Q232 22 232 40V118Q232 136 214 136H112L74 172L78 136H26Q8 136 8 118V40Q8 22 26 22Z" fill="#fff" stroke="${I}" stroke-width="4" stroke-linejoin="round"/>${chu(76, 110, 'Aa', 82, '#23a05a')}<path d="M180 58Q164 46 150 58Q134 76 150 102Q164 118 180 110Q196 118 210 102Q226 76 210 58Q196 46 180 58Z" fill="${R}" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M180 58Q178 44 186 34" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round"/><path d="M186 44Q204 28 214 40Q202 54 186 44Z" fill="#5fc587" stroke="${I}" stroke-width="3"/>`),
+    toan: svg(240, 200, khoi(66, 134, 36, 'b') + khoi(128, 98, 36, 'y') + khoi(128, 134, 36, 'y') + khoi(190, 62, 36, 'r') + khoi(190, 98, 36, 'r') + khoi(190, 134, 36, 'r') + chu(66, 106, '1', 44, B) + chu(128, 70, '2', 44, '#b97f04') + chu(190, 34, '3', 44, R)),
+    viet: svg(240, 200, `<path d="M120 62Q70 34 12 50V168Q70 152 120 180Q170 152 228 168V50Q170 34 120 62Z" fill="#fff" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M120 62V180" stroke="${I}" stroke-width="4"/>${chu(66, 128, 'ă', 74, '#a83a6c')}${chu(174, 128, 'ê', 74, '#a83a6c')}`),
+    // Bảy mảng của Thử thách
+    quyluat: svg(160, 80, `<circle cx="20" cy="42" r="15" fill="${R}" stroke="${I}" stroke-width="2.500"/><rect x="44" y="27" width="30" height="30" rx="4" fill="${Y}" stroke="${I}" stroke-width="2.500"/><circle cx="98" cy="42" r="15" fill="${R}" stroke="${I}" stroke-width="2.500"/>${hoi(122, 26, 33)}`),
+    khonggian: svg(160, 92, khoi(80, 22, 20, 'y') + khoi(62.6, 52, 20, 'b') + khoi(97.4, 52, 20, 'b') .concat(khoi(80, 62, 20, 'b'))),
+    can: svg(160, 92, `<path d="M80 18V76M54 84H106L96 74H64Z" fill="${B}" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M26 22L134 22" stroke="${I}" stroke-width="5" stroke-linecap="round"/><path d="M8 52H52Q46 66 30 66Q14 66 8 52ZM108 52H152Q146 66 130 66Q114 66 108 52Z" fill="#8cc8f2" stroke="${I}" stroke-width="2.500"/><path d="M30 22L10 52M30 22L50 52M130 22L110 52M130 22L150 52" stroke="${I}" stroke-width="2"/><circle cx="30" cy="41" r="11" fill="${R}" stroke="${I}" stroke-width="2.500"/>${vuong(112, 34, 17, Y)}${vuong(131, 34, 17, Y)}`),
+    so: svg(160, 92, vuong(34, 46, 42, '#4c9fdb', '2') + vuong(84, 46, 42, '#4c9fdb', '3') + hoi(60, 2, 40)),
+    suyluan: svg(160, 92, [[30, 40, '#5fc587'], [80, 18, Y], [130, 52, '#f5a093']].map(([x, y, f]) => `<rect x="${x - 18}" y="${y}" width="36" height="${84 - y}" rx="17" fill="${f}" stroke="${I}" stroke-width="2.500"/><circle cx="${x - 6}" cy="${y + 15}" r="2.600" fill="${I}"/><circle cx="${x + 6}" cy="${y + 15}" r="2.600" fill="${I}"/><path d="M${x - 5} ${y + 21}q5 5 10 0" fill="none" stroke="${I}" stroke-width="2.500" stroke-linecap="round"/>`).join('') + `<path d="M4 86H156" stroke="${I}" stroke-width="4" stroke-linecap="round"/>`),
+    dem: svg(160, 92, `<rect x="42" y="8" width="76" height="76" rx="3" fill="#ffe9a8" stroke="${I}" stroke-width="5"/><path d="M80 8V84M42 46H118" stroke="${I}" stroke-width="5"/><rect x="42" y="8" width="38" height="38" fill="${R}" opacity=".55"/>`),
+    thoigian: svg(160, 92, `<rect x="40" y="14" width="80" height="72" rx="10" fill="#fff" stroke="${I}" stroke-width="3"/><path d="M40 34V24Q40 14 50 14H110Q120 14 120 24V34Z" fill="${R}" stroke="${I}" stroke-width="3"/><path d="M60 6V20M100 6V20" stroke="${I}" stroke-width="5" stroke-linecap="round"/>${chu(80, 74, '12', 38, I)}`),
+    tron: svg(200, 120, `<g transform="rotate(-9 60 62)"><path d="M18 24H50Q44 6 60 6Q76 6 70 24H102V54Q84 48 84 64Q84 80 102 74V106H18Z" fill="${B}" stroke="${I}" stroke-width="4" stroke-linejoin="round"/>${chu(50, 82, '?', 46, '#fff')}</g><g transform="translate(108 20) rotate(8 40 40)">${khoi(40, 22, 30, 'r')}</g>`),
+    choi: svg(40, 40, `<path d="M6 3V37L37 20Z" fill="${R}" stroke="${R}" stroke-width="5" stroke-linejoin="round"/>`),
+    // Ba vật trên lớp
+    on: svg(160, 120, `<rect x="14" y="10" width="132" height="100" rx="12" fill="#fff3cf" stroke="#a9701a" stroke-width="7"/>${[34, 60, 86].map((y, r) => `<path d="M18 ${y}H142" stroke="#a9701a" stroke-width="3"/>` + Array.from({ length: 5 }, (_, i) => `<circle cx="${i < [3, 2, 4][r] ? 32 + i * 19 : 128 - (4 - i) * 19}" cy="${y}" r="9.500" fill="${[R, B, G][r]}" stroke="${I}" stroke-width="2"/>`).join('')).join('')}`),
+    thi: svg(160, 120, `<path d="M34 6H106L128 28V114H34Z" fill="#fff" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M106 6V28H128" fill="#cfe6f7" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M48 32H88M48 48H74" stroke="#9cc9ea" stroke-width="6" stroke-linecap="round"/><g transform="rotate(-10 88 80)"><circle cx="88" cy="78" r="27" fill="none" stroke="${R}" stroke-width="4.500"/>${chu(88, 92, '10', 36, R)}</g>`),
+    hieu: svg(160, 120, `<path d="M80 10Q46 10 44 44Q44 60 58 72Q64 78 64 88H96Q96 78 102 72Q116 60 116 44Q114 10 80 10Z" fill="${Y}" stroke="${I}" stroke-width="4"/><path d="M66 98H94M71 108H89" stroke="${I}" stroke-width="6" stroke-linecap="round"/><path d="M66 48L76 58L95 37" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`),
+    on10: svg(56, 46, `<g transform="translate(5 0)">${sao}</g>`),
+    onviet: svg(160, 120, vuong(53, 6, 52, '#a83a6c', 'ă') + vuong(25, 62, 52, B, 'b') + vuong(81, 62, 52, G, 'c')),
+    doc: svg(160, 92, `<path d="M80 20Q50 6 16 14V80Q50 72 80 86Q110 72 144 80V14Q110 6 80 20Z" fill="#fff" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M80 20V86" stroke="${I}" stroke-width="4"/><path d="M30 30Q48 27 66 33M30 44Q48 41 66 47M30 58Q48 55 66 61M94 33Q112 27 130 30M94 47Q112 41 130 44M94 61Q112 55 130 58" fill="none" stroke="#c9799c" stroke-width="5" stroke-linecap="round"/>`),
+    dau: svg(28, 28, `<circle cx="14" cy="14" r="13" fill="${G}"/><path d="M8 15l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>`),
+    sao: svg(48, 48, sao),
+    lui: svg(40, 40, `<path d="M25 7L11 20L25 33" fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`),
+    bame: svg(40, 40, `<circle cx="14" cy="12" r="7" fill="${I}"/><path d="M2 36Q2 22 14 22Q26 22 26 36Z" fill="${I}"/><circle cx="30" cy="20" r="5" fill="${B}"/><path d="M21 36Q21 27 30 27Q39 27 39 36Z" fill="${B}" stroke="#fff" stroke-width="2"/>`)
+  };
+  // Thẻ chữ cho các dạng Tiếng Việt: mỗi thẻ một âm hoặc vần
+  const theChu = ds => { const w = ds.length > 2 ? 48 : 66, x0 = 80 - (ds.length * (w + 6) - 6) / 2;
+    return svg(160, 92, ds.map((t, i) => `<rect x="${x0 + i * (w + 6)}" y="18" width="${w}" height="56" rx="11" fill="${['#a83a6c', B, G][i]}" stroke="${I}" stroke-width="2.500"/>${chu(x0 + i * (w + 6) + w / 2, 58, t, ds.length > 2 ? 29 : t.length > 2 ? 32 : 40, '#fff')}`).join('')); };
+  const ca = (x, y, f) => `<path d="M${x - 10} ${y}Q${x} ${y - 11} ${x + 9} ${y}L${x + 17} ${y - 7}V${y + 7}L${x + 9} ${y}Q${x} ${y + 11} ${x - 10} ${y}Z" fill="${f}" stroke="${I}" stroke-width="1.500" stroke-linejoin="round"/><circle cx="${x - 4}" cy="${y - 2}" r="1.600" fill="${I}"/>`;
+
+  // Mã bộ trong noi-dung-bo-sung/bo-sung.js, tên ngắn cho bé, hình
+  const phep = (a, d, b) => svg(160, 92, vuong(6, 24, 42, B, a) + chu(80, 60, d, 42, I) + vuong(112, 24, 42, R, b));
+  const DANG = [
+    ['toan-dang-dem', 'Đếm', svg(160, 92, cham(5, 44, 30, R, 13, 3))], ['toan-dang-sosanh', 'So sánh', phep(5, '&gt;', 3)],
+    ['toan-dang-thutu', 'Thứ tự số', svg(160, 92, vuong(2, 28, 35, B, 1) + vuong(42, 28, 35, B, 2) + hoi(82, 28, 35) + vuong(122, 28, 35, B, 4))],
+    ['toan-dang-tachgop', 'Mấy và mấy', svg(160, 92, `<path d="M80 26L42 62M80 26L118 62" stroke="${I}" stroke-width="4"/>` + vuong(62, 4, 36, Y, 5, I) + vuong(24, 52, 36, B, 3) + hoi(100, 52, 36))],
+    ['toan-dang-hinh', 'Hình phẳng', svg(160, 92, `<circle cx="32" cy="46" r="23" fill="${R}" stroke="${I}" stroke-width="3"/><path d="M82 20L108 69H56Z" fill="${G}" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><rect x="114" y="24" width="42" height="42" fill="${Y}" stroke="${I}" stroke-width="3"/>`)],
+    ['toan-dang-cong', 'Cộng', phep(4, '+', 2)], ['toan-dang-tru', 'Trừ', phep(7, '−', 3)],
+    ['toan-dang-dienso', 'Số còn thiếu', svg(160, 92, vuong(4, 26, 38, B, 2) + chu(55, 58, '+', 32) + hoi(68, 26, 38) + chu(118, 58, '=', 30) + chu(144, 60, '6', 38, B))],
+    ['toan-dang-sosanhpt', 'So sánh phép tính', svg(160, 92, chu(36, 58, '3+2', 32, B) + hoi(66, 30, 30) + chu(128, 58, '4+4', 32, R))],
+    ['toan-dang-loivan', 'Kể chuyện tính', svg(160, 92, ca(30, 30, R) + ca(66, 34, R) + ca(40, 62, R) + `<path d="M92 46H112M104 38L112 46L104 54" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>` + ca(138, 46, B))],
+    ['toan-dang-khoi', 'Hình khối', svg(160, 92, khoi(48, 26, 30, 'b') + `<path d="M94 38H140V68H94ZM94 38L106 24H152L140 38M152 24V54L140 68" fill="${Y}" stroke="${I}" stroke-width="2.500" stroke-linejoin="round"/>`)]];
+
+  const escapeHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // Cụm góc phải: túi sao và Góc Ba Mẹ. ve: trang để quay lại
+  const gocPhai = ve => `<a class="sao" href="sticker.html?ve=${ve}" aria-label="${HCM.STORAGE.getState().stars} sao, mở Sổ Sticker">${H.sao}<span>${HCM.STORAGE.getState().stars}</span></a>
+    <a class="tron" href="ba-me.html?ve=${ve}" aria-label="Góc Ba Mẹ">${H.bame}</a>`;
+
+  HCM.HINH = { H, MAY, DANG, theChu, escapeHtml, gocPhai };
+})();
+</script>
+<script src="du-lieu.js"></script>
+<script src="choi.js"></script>
+</body>
+</html>

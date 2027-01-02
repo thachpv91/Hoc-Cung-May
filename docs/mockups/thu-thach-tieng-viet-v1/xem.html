@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xem mockup: Thử thách Tiếng Việt v1</title>
+<style>
+body{margin:0;background:#2b3644;color:#fff;font:600 15px/1.4 system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px 20px;background:#1c2530;position:sticky;top:0;z-index:2}
+nav div{display:flex;gap:4px;align-items:center}
+button{font:inherit;color:#fff;background:#3a4859;border:0;border-radius:8px;padding:9px 13px;cursor:pointer}
+button[aria-pressed=true]{background:#ffc83d;color:#1c2530}
+button:focus-visible{outline:3px solid #fff}
+main{display:flex;flex-wrap:wrap;gap:28px;padding:20px;align-items:flex-start}
+figure{margin:0}
+figcaption{margin-bottom:8px;color:#c5d1de}
+.khung{border:12px solid #11171e;border-radius:34px;overflow:hidden;background:#fff;box-sizing:content-box}
+iframe{border:0;display:block;transform-origin:0 0}
+</style>
+</head>
+<body>
+<nav>
+  <div data-k="man"><button data-v="chu">Trang chủ</button><button data-v="van">Khác vần</button><button data-v="xep">Xếp chữ</button><button data-v="do">Câu đố</button><button data-v="tron">Trộn cả ba</button></div>
+  <span>Mở trong Chrome để có tiếng. Ba khung chạy riêng, bấm vào khung nào thì chơi khung đó.</span>
+</nav>
+<main></main>
+<script>
+const T = { man: 'chu' };
+const KHUNG = [['iPad ngang 1180 × 820', 1180, 820], ['Điện thoại 390 × 844', 390, 844], ['iPad dọc 820 × 1180', 820, 1180]];
+const main = document.querySelector('main');
+function ve() {
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', T[b.parentNode.dataset.k] === b.dataset.v));
+  const tl = Math.min(1, (innerWidth - 120) / (1180 + 390));
+  main.innerHTML = KHUNG.map(([t, w, h]) => { const s = Math.min(Math.max(tl, .62), (innerWidth - 64) / w); return `<figure><figcaption>${t}</figcaption><div class="khung" style="width:${w * s}px;height:${h * s}px"><iframe title="${t}" src="mockup.html?_=${Date.now()}#${T.man}" width="${w}" height="${h}" style="transform:scale(${s})"></iframe></div></figure>`; }).join('');
+}
+document.querySelector('nav').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.parentNode.dataset.k; T[k] = b.dataset.v; ve(); };
+ve();
+</script>
+</body>
+</html>

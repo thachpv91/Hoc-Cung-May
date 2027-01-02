@@ -189,3 +189,13 @@ Nghiên cứu: [`nghien-cuu-trang-nguyen-tieng-viet.md`](nghien-cuu-trang-nguyen
 - Cách giải bằng hình: tách âm đầu và vần rồi tô màu; ghép chữ theo âm đầu, vần; câu đố loại dần từng con vật sau mỗi ý.
 - **Đã chốt sau mockup:** chỗ lớn nhất trên trang chủ Tiếng Việt là Bài hôm nay, Thử thách là ô nhỏ hơn bên cạnh. Mockup v1 đang đặt ngược lại, khi làm vào app thì đổi.
 - Làm vào app sau phần bài trên lớp. Ôn tập và thi kì 1 được ưu tiên trước.
+
+## 8. Giao diện làm bài trên lớp (áp dụng 2027-01-02)
+
+Người dùng thấy phần Ôn tập, Thi thử sơ sài so với mockup Thử thách, nên làm lại theo cùng phong cách. Câu hỏi, cách chấm và cách lưu điểm giữ nguyên.
+
+- **Màn làm bài** (`js/on-tap.js`, `on-tap.css`): màu theo môn, mười chấm tiến độ, thẻ to, nút và lời của Bé Mây luôn ở chân màn.
+- **Luyện:** câu chọn một đáp án thì chạm là chấm. Dạng khác có nút ✓. Sai lần đầu thì phần đúng ở lại, phần sai trả về. **Thi:** chọn rồi bấm ▶, làm hết mới chấm.
+- **Nối** có dây màu. **Xếp** có ô trống. Chỗ trống trong đề tự điền đáp án sau khi chấm.
+- **Hình minh họa cách làm** do máy dựng, chỉ hiện khi khớp đáp án: đánh số từng vật khi đếm, viên bi cho phép cộng trừ và so sánh, cột cao thấp cho thứ tự số.
+- **Trang Ôn tập:** khung đậm, ô ▶ mở bài nên làm tiếp (bài đang học, rồi bài chưa làm, rồi bài ít chấm nhất). Ba chấm theo điểm cao nhất: dưới 5, từ 5, từ 8.

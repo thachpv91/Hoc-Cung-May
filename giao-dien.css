@@ -5,7 +5,7 @@
 .anh{--c:#23a05a;--d:#14713d;--t:#e3f6ea}
 .toan{--c:#1a78bf;--d:#125a92;--t:#e8f4fd}
 .viet{--c:#a83a6c;--d:#7f2850;--t:#fdf0f4}
-body.viet{--desk:#f8dfe8;--sh:#e3a9c0}
+body.viet{--desk:#f8dfe8;--sh:#e3a9c0;--dd:#561433}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;background:var(--desk);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
@@ -44,7 +44,7 @@ a:active,button:active:not(:disabled){transform:translateY(3px)}
 /* ---- Trang chủ môn: mặt bàn hai khu ---- */
 .ban{flex:1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;padding:4px 0 12px;max-height:720px}
 .ban.mot{grid-template-columns:minmax(0,1fr)}
-.thach{background:var(--d);border-radius:34px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 0 #0c416b}
+.thach{background:var(--d);border-radius:34px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 0 var(--dd,#0c416b)}
 .thach h2,.lop h2{font-size:1.5rem;line-height:1;padding:6px 6px 0}
 .thach h2{color:#fff}
 .o9{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--gap)}
@@ -170,3 +170,46 @@ dialog p{margin-top:8px;color:var(--soft)}
 /* Sổ Sticker */
 .so{max-width:1000px;margin:0 auto 30px;width:100%}
 .so h2{font-size:1.4rem;color:var(--d);margin:18px 0 12px}
+
+/* ---- Ôn tập, Thi thử: cùng khung đậm và ô ▶ với khu Thử thách ---- */
+.giua{flex:1;display:flex;flex-direction:column;padding:4px 0 14px;max-height:800px}
+.giua .thach{flex:1}
+.onds{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.onds .choi{grid-row:span 2;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:14px 20px 12px;position:relative}
+.onds .hinh{position:relative}.onds .hinh svg{position:absolute;inset:0}
+.onds .choi .hinh{width:100%}.onds .choi .hinh svg{inset:0 8%;width:84%}
+.onds .choi .ten{font-size:1.6rem;line-height:1.1;padding-right:112px}
+.onds .choi .nut{position:absolute;right:16px;bottom:18px;width:92px}
+.onds.le .manh:last-child{grid-column:span 2}
+.onds .manh{line-height:1.05;text-align:center}
+.manh.nay{background:#fff3cf;box-shadow:0 6px 0 var(--sun-d)}
+.hai-de{display:grid;grid-template-columns:2.1fr 1fr;gap:22px;max-height:700px}
+.deds{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-content:stretch}
+.hai-de .thach:last-child .deds{grid-template-columns:repeat(2,1fr)}
+.hai-de .thach:last-child .to:last-child:nth-child(odd){grid-column:span 2}
+.hai-de .to{--desk:var(--d);aspect-ratio:auto;justify-content:space-evenly;padding-top:6px}
+.hai-de .to .num{font-size:clamp(3.2rem,6vw,5rem)}
+.hai-de .to .diem,.hai-de .to .chua{width:72px;height:72px;line-height:68px;font-size:1.9rem}
+/* Trang chủ môn khi chỉ có phần trên lớp: đặt trên khung đậm */
+.mot .lop{background:var(--d);border-radius:34px;padding:22px;box-shadow:0 10px 0 var(--dd,#0c416b)}
+.mot .lop h2{display:block;color:#fff;padding-top:0}
+@media(max-width:899px){
+  .giua,.hai-de{max-height:none}
+  .hai-de{grid-template-columns:1fr;grid-template-rows:2fr 1fr}
+  .hai-de .thach:last-child .deds{grid-template-columns:repeat(3,1fr)}
+  .hai-de .thach:last-child .to:last-child:nth-child(odd){grid-column:auto}
+  .hai-de .to{min-height:150px}
+}
+@media(max-width:699px){
+  .onds{grid-template-columns:repeat(3,1fr);grid-template-rows:none;grid-auto-rows:minmax(104px,1fr)}
+  .onds .choi{grid-column:span 3;grid-row:auto;grid-template-columns:1fr 1fr 78px;grid-template-rows:1fr;padding:8px 14px}
+  .onds .choi .hinh{height:100%}.onds .choi .hinh svg{inset:0;width:100%}.onds .choi .ten{font-size:1.25rem;padding:0;order:0}
+  .onds .choi .nut{position:static;width:74px;order:1}
+  .onds .manh .ten{font-size:.98rem}
+  .hai-de .deds{grid-template-columns:repeat(4,1fr);gap:12px}
+  .hai-de .to{min-height:122px;padding:4px}.hai-de .to .num{font-size:2.4rem;padding-top:12px}
+  .hai-de .to .diem,.hai-de .to .chua{width:44px;height:44px;line-height:38px;font-size:1.25rem}
+  .hai-de .to::after{width:22px;height:22px}
+  .mot .lop{padding:14px;border-radius:26px}
+}
+@media(max-height:560px) and (min-width:700px){.giua{max-height:none}.onds{grid-auto-rows:110px;grid-template-rows:none}}

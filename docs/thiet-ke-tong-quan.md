@@ -2,7 +2,7 @@
 
 Viết ngày 2027-01-02, sau khi người dùng duyệt mockup [`mockups/chon-mon-toan-v1/`](mockups/chon-mon-toan-v1/xem.html) (mở `xem.html`).
 
-**Trạng thái:** đợt 1 đã làm xong bước 1–6 trên nhánh `claude/cranky-grothendieck-02bfbb`, chưa gộp vào `main`. Còn bước 7: thử trên máy thật. Thêm theo yêu cầu "ưu tiên ôn tập thi kỳ 1": `tieng-viet.html` có Ôn tập và Thi thử kì 1, môn Tiếng Việt không còn "Sắp có".
+**Trạng thái:** đợt 1 lên `main` ngày 2027-01-02 theo yêu cầu người dùng. Chưa thử trên iPad và điện thoại thật. Thêm theo yêu cầu "ưu tiên ôn tập thi kỳ 1": `tieng-viet.html` có Ôn tập và Thi thử kì 1, môn Tiếng Việt không còn "Sắp có".
 
 Mỗi quyết định ghi rõ mức chốt:
 - **Đã duyệt**: có trong mockup người dùng đã xem và đồng ý.
@@ -187,4 +187,5 @@ Nghiên cứu: [`nghien-cuu-trang-nguyen-tieng-viet.md`](nghien-cuu-trang-nguyen
 - Trang chủ cùng khung với Toán: 7 mảng và nút trộn bên trái, bài trên lớp bên phải. Công tắc nâng cao riêng, mặc định tắt.
 - Ba dạng chơi được: tiếng khác vần, xếp chữ thành từ, câu đố. Sai lần 1 được nhắc, sai lần 2 hiện đáp án, bé tự bấm "Xem cách làm".
 - Cách giải bằng hình: tách âm đầu và vần rồi tô màu; ghép chữ theo âm đầu, vần; câu đố loại dần từng con vật sau mỗi ý.
+- **Đã chốt sau mockup:** chỗ lớn nhất trên trang chủ Tiếng Việt là Bài hôm nay, Thử thách là ô nhỏ hơn bên cạnh. Mockup v1 đang đặt ngược lại, khi làm vào app thì đổi.
 - Làm vào app sau phần bài trên lớp. Ôn tập và thi kì 1 được ưu tiên trước.

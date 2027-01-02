@@ -1,5 +1,5 @@
 /* Trang ôn tập bổ sung: đề giữa kì, cuối kì và bài luyện theo dạng.
-   Vào từ trang Toán bằng ?bo=<mã bộ>&kieu=thi|luyen thì làm ngay bộ đó, xong về lại trang Toán.
+   Vào từ trang môn bằng ?bo=<mã bộ>&kieu=thi|luyen thì làm ngay bộ đó, xong về lại trang môn.
    Mở thẳng on-tap.html thì có danh sách đủ cả Toán và Tiếng Việt.
    Dữ liệu: noi-dung-bo-sung/bo-sung.js (do tools/soan_bo_sung.py sinh ra). */
 (function () {
@@ -8,6 +8,8 @@
   const goc = document.getElementById('ot');
   const NHOM = [['dang', 'Luyện theo dạng bài'], ['gk1', 'Đề giữa học kì 1'], ['ck1', 'Đề cuối học kì 1'], ['nangcao', 'Thử thách thêm']];
   const MON = { toan: 'Toán', tv: 'Tiếng Việt' };
+  const TRANG = { toan: 'toan.html', tv: 'tieng-viet.html' };
+  const HO_SO = { toan: 'math', tv: 'vietnamese' };
   const BAI_CUOI = { toan: 20, tv: 83 };
   const HINH = {
     tron: '<circle cx="24" cy="24" r="19"/>', vuong: '<rect x="6" y="6" width="36" height="36"/>',
@@ -42,7 +44,7 @@
 
   /* ---------- Chọn bộ ---------- */
   function trangChon() {
-    if (boVao && boVao.mon === 'toan') { location.replace('toan.html#' + (laDe(boVao) ? 'thi' : 'on')); return; }
+    if (boVao) { location.replace(TRANG[boVao.mon] + '#' + (laDe(boVao) ? 'thi' : 'on')); return; }
     const m = luu.mon;
     goc.replaceChildren();
     const dau = el('div', 'ot-top');
@@ -263,13 +265,11 @@
     const dau = el('div', 'ot-top'); dau.append(nut('ot-back', '← Chọn bộ khác', trangChon), el('h1', '', b.ten));
     const the = el('div', 'ot-the ot-kq');
     the.append(el('b', '', diem + '/10'), el('p', 'ot-de', dung === cau.length ? 'Đúng hết! Giỏi quá!' : 'Bé làm đúng ngay ' + dung + ' trong ' + cau.length + ' câu.'));
-    if (b.mon === 'toan') {
-      const kind = !tron ? 'partial' : thi ? 'exam' : laDe(b) ? 'partial' : 'practice';
-      const thuong = HCM.STORAGE.completeMath({ kind, id: b.ma, stars: dung, score10: diem });
-      if (thuong.earned) the.append(el('p', 'ot-sao', '+' + thuong.earned + ' ⭐'));
-      HCM.toastStickers(thuong.newlyUnlocked);
-      if (dung === cau.length) HCM.launchConfetti();
-    }
+    const kind = !tron ? 'partial' : thi ? 'exam' : laDe(b) ? 'partial' : 'practice';
+    const thuong = HCM.STORAGE.completeRound(HO_SO[b.mon], { kind, id: b.ma, stars: dung, score10: diem });
+    if (thuong.earned) the.append(el('p', 'ot-sao', '+' + thuong.earned + ' ⭐'));
+    HCM.toastStickers(thuong.newlyUnlocked);
+    if (dung === cau.length) HCM.launchConfetti();
     const saiDs = cau.filter((_, i) => !kq[i]), n = el('div', 'ot-nut');
     if (saiDs.length) n.append(nut('ot-chinh', 'Luyện lại câu sai', () => lamBai(b, saiDs, false)));
     n.append(nut('ot-phu', 'Làm lại cả bộ', () => moBo(b)));
@@ -290,7 +290,7 @@
 
   if (!boVao) trangChon();
   else {
-    if (boVao.mon === 'toan') HCM.STORAGE.updateSettings({ lastSubject: 'math' });
+    HCM.STORAGE.updateSettings({ lastSubject: HO_SO[boVao.mon] });
     if (laDe(boVao) && thamSo.get('kieu')) lamBai(boVao, boVao.cau, thamSo.get('kieu') === 'thi');
     else moBo(boVao);
   }

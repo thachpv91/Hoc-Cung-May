@@ -13,7 +13,7 @@
 
 Đề cuối kì 6, 7, 8 của mỗi môn bám cấu trúc hai file mẫu năm học 2026–2027 (`10 ĐỀ TOÁN 1.pdf`, `10 ĐỀ TIẾNG VIỆT 1.pdf`).
 
-Trang [`on-tap.html`](../on-tap.html), Toán vào từ `toan.html`; Tiếng Việt chưa có lối vào, mở thẳng trang này:
+Trang [`on-tap.html`](../on-tap.html), vào từ `toan.html` và `tieng-viet.html`:
 
 - Chọn môn, chọn bài lớp đang học đến; trang chỉ hiện bộ vừa sức, bộ ôn đúng bài đó đứng đầu.
 - Đề thì chọn thi (làm hết rồi chấm điểm 10, xem lại câu sai) hoặc luyện. Khi luyện, sai lần đầu được thử lại, sai lần hai thì hiện đáp án và cách làm.

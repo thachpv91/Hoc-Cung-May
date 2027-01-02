@@ -1,6 +1,6 @@
 /* Sổ Sticker chung (sticker.html), mỗi môn một phần. ?ve= là trang để quay lại. */
 (function () {
-  const PAGES = [['common', 'Chung'], ['english', 'Tiếng Anh'], ['math', 'Toán']];
+  const PAGES = [['common', 'Chung'], ['english', 'Tiếng Anh'], ['math', 'Toán'], ['vietnamese', 'Tiếng Việt']];
   const { H } = HCM.HINH;
   const $ = id => document.getElementById(id);
   const st = HCM.STORAGE.getState();

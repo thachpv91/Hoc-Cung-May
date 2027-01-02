@@ -10,13 +10,6 @@
     <main class="mon">
       ${cua('english', 'anh', 'tieng-anh.html', 'Tiếng Anh')}
       ${cua('math', 'toan', 'toan.html', 'Toán')}
-      <button type="button" class="cua viet cho" id="viet" aria-label="Tiếng Việt, sắp có"><div class="tranh">${H.viet}</div><div class="nhan">Sắp có</div><div class="ten">Tiếng Việt</div></button>
+      ${cua('vietnamese', 'viet', 'tieng-viet.html', 'Tiếng Việt')}
     </main>`;
-
-  const viet = document.getElementById('viet');
-  viet.addEventListener('click', () => {
-    viet.classList.remove('lac');
-    void viet.offsetWidth;
-    viet.classList.add('lac');
-  });
 })();

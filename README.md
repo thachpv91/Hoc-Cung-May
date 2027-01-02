@@ -7,6 +7,7 @@ Mở `index.html` để chọn môn.
 | `index.html` | Chọn môn. Nhận `?ten=` (tên bé) và `?nangcao=1` (bật Thử thách nâng cao) |
 | `tieng-anh.html` | Tiếng Anh, mô tả bên dưới |
 | `toan.html` | Toán: Thử thách tư duy, 11 dạng ôn tập, 11 đề thi thử học kỳ 1 |
+| `tieng-viet.html` | Tiếng Việt: 12 dạng ôn tập, 11 đề thi thử học kỳ 1 |
 | `ba-me.html` | Góc Ba Mẹ chung: tên, học kỳ, cài đặt từng môn, link chia sẻ |
 | `sticker.html` | Sổ Sticker chung |
 
@@ -29,7 +30,7 @@ Web game HTML5 ôn tập **Tiếng Anh 1 – Global Success (Kết nối tri th�
   4. **Read & Tick or Cross** (Đọc từ và đối chiếu tranh ✓ / ✗)
   5. **Look, Read & Complete** (Điền từ trong khung Word Bank — gồm 9 bộ phiếu)
 - **Thi Thử Học Kỳ 1 / Học Kỳ 2 (16 câu):** Chấm thang điểm 10, cấp giấy khen ảo cho bé và **Báo cáo cho Bố Mẹ** liệt kê các câu cần ôn lại.
-- **Sổ Sticker (18 huy hiệu, chung với Toán)** lưu tiến trình trên trình duyệt (`localStorage`).
+- **Sổ Sticker (22 huy hiệu, chung mọi môn)** lưu tiến trình trên trình duyệt (`localStorage`).
 
 ## Giao diện
 - **3 Bottom Tab** (mặc định): `Tổng quan` / `Học bài` (chế độ `Đầy đủ` hoặc `Cho bé`) / `Ôn & Thi` (kèm nhóm ôn tập ba mẹ tự lưu).

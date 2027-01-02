@@ -2,7 +2,7 @@
 
 Viết ngày 2027-01-02, sau khi người dùng duyệt mockup [`mockups/chon-mon-toan-v1/`](mockups/chon-mon-toan-v1/xem.html) (mở `xem.html`).
 
-**Trạng thái:** đợt 1 đã làm xong bước 1–6 trên nhánh `claude/cranky-grothendieck-02bfbb`, chưa gộp vào `main`. Còn bước 7: thử trên máy thật.
+**Trạng thái:** đợt 1 đã làm xong bước 1–6 trên nhánh `claude/cranky-grothendieck-02bfbb`, chưa gộp vào `main`. Còn bước 7: thử trên máy thật. Thêm theo yêu cầu "ưu tiên ôn tập thi kỳ 1": `tieng-viet.html` có Ôn tập và Thi thử kì 1, môn Tiếng Việt không còn "Sắp có".
 
 Mỗi quyết định ghi rõ mức chốt:
 - **Đã duyệt**: có trong mockup người dùng đã xem và đồng ý.
@@ -100,10 +100,12 @@ Tiếng Việt dùng giọng tạo sẵn Mỹ Duyên, không dùng giọng của
 | `tieng-anh.html` | App Tiếng Anh | `index.html` cũ đổi tên, thêm nút về chọn môn |
 | `toan.html` | Trang chủ Toán, danh sách bài, dạng, đề | Mới |
 | `thu-thach.html` | Làm Thử thách | Thêm `?mang=` để vào thẳng; nút về trỏ sang `toan.html` |
-| `on-tap.html` | Làm bộ ôn, đề | Thêm `?bo=` và `?kieu=thi\|luyen` để vào thẳng, xong về `toan.html`. Mở không tham số thì vẫn có danh sách hai môn: đó là lối duy nhất vào các bộ Tiếng Việt |
+| `on-tap.html` | Làm bộ ôn, đề | Thêm `?bo=` và `?kieu=thi\|luyen` để vào thẳng, xong về `toan.html`. Mở không tham số thì vẫn có danh sách hai môn |
 | `sach.html` | Sách bấm được | Mới, làm sau |
 | `ba-me.html` | Góc Ba Mẹ chung | Mới; mục Tiếng Anh dời từ app cũ |
-| `sticker.html` | Sổ Sticker chung | Mới, ba trang: Chung, Tiếng Anh, Toán |
+| `tieng-viet.html` | Trang chủ Tiếng Việt | Mới, hiện có Ôn tập và Thi thử kì 1 |
+| `js/bai-lop.js` | Ôn tập, Thi thử | Dùng chung cho Toán và Tiếng Việt |
+| `sticker.html` | Sổ Sticker chung | Mới, bốn phần: Chung, Tiếng Anh, Toán, Tiếng Việt |
 | `js/storage.js` | Hồ sơ chung | Giữ tên file. Chạy được khi không có `js/data.js`, nên không cần tách `js/ho-so.js` như dự tính |
 | `js/chung.js` | Danh sách sticker, pháo giấy, báo sticker mới | Tách từ `js/app.js`, `js/data.js` |
 | `js/hinh.js`, `giao-dien.css` | Hình và giao diện trang mới | Lấy từ mockup |
@@ -165,7 +167,6 @@ Trong đợt 1, ô Sách phải xử lý vì chưa có bài nào. **Đề xuất
 - Giọng Mỹ Duyên cho Ôn tập và Thử thách.
 - Lời giải bằng hình cho Ôn tập.
 - Thêm dạng TIMO: hiện 10 dạng, 5 trong 7 mảng chỉ có một dạng. Math for Kindergarten có 13 dạng, không có dạng nào ở mảng Đếm và Lịch. 3 dạng thuộc cả hai nguồn.
-- Mở Tiếng Việt: đã có 23 bộ ôn và thi (`on-tap.html`). Mockup để "Sắp có"; trong lúc đó chưa có lối vào các bộ này.
 
 ## 5. Chưa kiểm chứng
 

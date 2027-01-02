@@ -1,4 +1,4 @@
-/* Hình vẽ SVG của màn chọn môn và trang Toán. Nguồn: docs/mockups/chon-mon-toan-v1. */
+/* Hình vẽ SVG của màn chọn môn, trang Toán và Tiếng Việt. Nguồn: docs/mockups/chon-mon-toan-v1. */
 window.HCM = window.HCM || {};
 
 (function () {
@@ -36,11 +36,16 @@ window.HCM = window.HCM || {};
     thi: svg(160, 120, `<path d="M34 6H106L128 28V114H34Z" fill="#fff" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M106 6V28H128" fill="#cfe6f7" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M48 32H88M48 48H74" stroke="#9cc9ea" stroke-width="6" stroke-linecap="round"/><g transform="rotate(-10 88 80)"><circle cx="88" cy="78" r="27" fill="none" stroke="${R}" stroke-width="4.500"/>${chu(88, 92, '10', 36, R)}</g>`),
     hieu: svg(160, 120, `<path d="M80 10Q46 10 44 44Q44 60 58 72Q64 78 64 88H96Q96 78 102 72Q116 60 116 44Q114 10 80 10Z" fill="${Y}" stroke="${I}" stroke-width="4"/><path d="M66 98H94M71 108H89" stroke="${I}" stroke-width="6" stroke-linecap="round"/><path d="M66 48L76 58L95 37" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`),
     on10: svg(56, 46, `<g transform="translate(5 0)">${sao}</g>`),
+    onviet: svg(160, 120, vuong(53, 6, 52, '#a83a6c', 'ă') + vuong(25, 62, 52, B, 'b') + vuong(81, 62, 52, G, 'c')),
+    doc: svg(160, 92, `<path d="M80 20Q50 6 16 14V80Q50 72 80 86Q110 72 144 80V14Q110 6 80 20Z" fill="#fff" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><path d="M80 20V86" stroke="${I}" stroke-width="4"/><path d="M30 30Q48 27 66 33M30 44Q48 41 66 47M30 58Q48 55 66 61M94 33Q112 27 130 30M94 47Q112 41 130 44M94 61Q112 55 130 58" fill="none" stroke="#c9799c" stroke-width="5" stroke-linecap="round"/>`),
     dau: svg(28, 28, `<circle cx="14" cy="14" r="13" fill="${G}"/><path d="M8 15l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>`),
     sao: svg(48, 48, sao),
     lui: svg(40, 40, `<path d="M25 7L11 20L25 33" fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`),
     bame: svg(40, 40, `<circle cx="14" cy="12" r="7" fill="${I}"/><path d="M2 36Q2 22 14 22Q26 22 26 36Z" fill="${I}"/><circle cx="30" cy="20" r="5" fill="${B}"/><path d="M21 36Q21 27 30 27Q39 27 39 36Z" fill="${B}" stroke="#fff" stroke-width="2"/>`)
   };
+  // Thẻ chữ cho các dạng Tiếng Việt: mỗi thẻ một âm hoặc vần
+  const theChu = ds => { const w = ds.length > 2 ? 48 : 66, x0 = 80 - (ds.length * (w + 6) - 6) / 2;
+    return svg(160, 92, ds.map((t, i) => `<rect x="${x0 + i * (w + 6)}" y="18" width="${w}" height="56" rx="11" fill="${['#a83a6c', B, G][i]}" stroke="${I}" stroke-width="2.500"/>${chu(x0 + i * (w + 6) + w / 2, 58, t, ds.length > 2 ? 29 : t.length > 2 ? 32 : 40, '#fff')}`).join('')); };
   const ca = (x, y, f) => `<path d="M${x - 10} ${y}Q${x} ${y - 11} ${x + 9} ${y}L${x + 17} ${y - 7}V${y + 7}L${x + 9} ${y}Q${x} ${y + 11} ${x - 10} ${y}Z" fill="${f}" stroke="${I}" stroke-width="1.500" stroke-linejoin="round"/><circle cx="${x - 4}" cy="${y - 2}" r="1.600" fill="${I}"/>`;
 
   // Mã bộ trong noi-dung-bo-sung/bo-sung.js, tên ngắn cho bé, hình
@@ -62,5 +67,5 @@ window.HCM = window.HCM || {};
   const gocPhai = ve => `<a class="sao" href="sticker.html?ve=${ve}" aria-label="${HCM.STORAGE.getState().stars} sao, mở Sổ Sticker">${H.sao}<span>${HCM.STORAGE.getState().stars}</span></a>
     <a class="tron" href="ba-me.html?ve=${ve}" aria-label="Góc Ba Mẹ">${H.bame}</a>`;
 
-  HCM.HINH = { H, MAY, DANG, escapeHtml, gocPhai };
+  HCM.HINH = { H, MAY, DANG, theChu, escapeHtml, gocPhai };
 })();

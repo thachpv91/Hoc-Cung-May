@@ -14,7 +14,7 @@ window.HCM = window.HCM || {};
   const MAX_GROUPS = 20;
   const LAYOUTS = ['tab', 'classic'];
   const STUDY_MODES = ['full', 'kid'];
-  const SUBJECTS = ['english', 'math'];
+  const SUBJECTS = ['english', 'math', 'vietnamese'];
   const SEMESTER_IDS = ['hk1', 'hk2', 'all'];
   const PRACTICE_KEY = 'hcm_bo_sung_v1';   // js/on-tap.js
   const CHALLENGE_KEY = 'hcm_thuthach_v1'; // js/thu-thach.js
@@ -53,6 +53,7 @@ window.HCM = window.HCM || {};
         linkAdvanced: false
       },
       math: { challenges: 0, areas: [], practice: [], exams: {} },
+      vietnamese: { practice: [], exams: {} },
       customReviewGroups: []
     };
   }
@@ -117,6 +118,11 @@ window.HCM = window.HCM || {};
       areas: Array.isArray(m.areas) ? m.areas : [],
       practice: Array.isArray(m.practice) ? m.practice : [],
       exams: m.exams && typeof m.exams === 'object' ? m.exams : {}
+    };
+    const v = next.vietnamese && typeof next.vietnamese === 'object' ? next.vietnamese : {};
+    next.vietnamese = {
+      practice: Array.isArray(v.practice) ? v.practice : [],
+      exams: v.exams && typeof v.exams === 'object' ? v.exams : {}
     };
     if (!LAYOUTS.includes(s.uiLayout)) s.uiLayout = 'tab';
     if (!STUDY_MODES.includes(s.studyUiMode)) s.studyUiMode = 'full';
@@ -285,6 +291,12 @@ window.HCM = window.HCM || {};
     if (Object.keys(m.exams).length >= 1) unlock('math_exam');
     if (Object.values(m.exams).some(score => score >= 9)) unlock('math_exam_9');
 
+    const v = state.vietnamese;
+    if (v.practice.length >= 3) unlock('viet_practice_3');
+    if (v.practice.length >= 12) unlock('viet_practice_all');
+    if (Object.keys(v.exams).length >= 1) unlock('viet_exam');
+    if (Object.values(v.exams).some(score => score >= 9)) unlock('viet_exam_9');
+
     return newly;
   }
 
@@ -314,10 +326,10 @@ window.HCM = window.HCM || {};
     return { stars: state.stars, newlyUnlocked: newly };
   }
 
-  // Kết thúc một lượt Toán. result: { kind: 'challenge' | 'practice' | 'exam' | 'partial',
+  // Kết thúc một lượt Toán hoặc Tiếng Việt. subject: 'math' | 'vietnamese'. result: { kind: 'challenge' | 'practice' | 'exam' | 'partial',
   // stars, id, score10, areas }. 'partial' chỉ cộng sao (dừng giữa chừng, luyện lại câu sai).
-  function completeMath(result) {
-    const m = state.math;
+  function completeRound(subject, result) {
+    const m = state[subject];
     const before = state.stars;
     const done = result.kind !== 'partial';
     // Làm trọn lượt thì có ít nhất 2 sao, như Tiếng Anh
@@ -388,7 +400,7 @@ window.HCM = window.HCM || {};
     state.settings = keptSettings;
     state.customReviewGroups = keptGroups;
     save();
-    // Toán: xóa kết quả, giữ các lựa chọn (nguồn dạng bài, kiểu xem lời giải)
+    // Toán, Tiếng Việt: xóa kết quả, giữ các lựa chọn (nguồn dạng bài, kiểu xem lời giải)
     const challenge = readJson(CHALLENGE_KEY);
     if (challenge) writeJson(CHALLENGE_KEY, Object.assign(challenge, { stats: {} }));
     const practice = readJson(PRACTICE_KEY);
@@ -415,7 +427,7 @@ window.HCM = window.HCM || {};
     setChallengeSource,
     getChallengeStats,
     getPracticeScores,
-    completeMath,
+    completeRound,
     recordWord,
     addStars,
     completeMode,

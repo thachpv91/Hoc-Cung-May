@@ -25,12 +25,17 @@ window.HCM = window.HCM || {};
     { page: 'math', id: 'math_exam', name: 'Bút Chì Dũng Cảm', desc: 'Làm xong 1 đề Thi thử Toán', color: '#2563eb', icon: 'pencil' },
     { page: 'math', id: 'math_exam_9', name: 'Cúp Vàng Toán Học', desc: 'Đạt từ 9 điểm một đề Thi thử Toán', color: '#f97316', icon: 'trophy' },
     { page: 'math', id: 'math_challenge', name: 'Tên Lửa Tư Duy', desc: 'Làm trọn 1 lượt Thử thách', color: '#10b981', icon: 'rocket', advanced: true },
-    { page: 'math', id: 'math_areas', name: 'Cầu Vồng Trí Tuệ', desc: 'Giải đúng ở đủ 7 mảng Thử thách', color: '#ec4899', icon: 'rainbow', advanced: true }
+    { page: 'math', id: 'math_areas', name: 'Cầu Vồng Trí Tuệ', desc: 'Giải đúng ở đủ 7 mảng Thử thách', color: '#ec4899', icon: 'rainbow', advanced: true },
+    { page: 'vietnamese', id: 'viet_practice_3', name: 'Chữ Đẹp Chăm Chỉ', desc: 'Làm xong 3 dạng Ôn tập Tiếng Việt', color: '#a83a6c', icon: 'pencil' },
+    { page: 'vietnamese', id: 'viet_practice_all', name: 'Kho Báu Vần Hay', desc: 'Làm xong cả 12 dạng Ôn tập Tiếng Việt', color: '#db2777', icon: 'heart' },
+    { page: 'vietnamese', id: 'viet_exam', name: 'Bé Đọc Tự Tin', desc: 'Làm xong 1 đề Thi thử Tiếng Việt', color: '#f43f5e', icon: 'sparkle' },
+    { page: 'vietnamese', id: 'viet_exam_9', name: 'Cúp Vàng Tiếng Việt', desc: 'Đạt từ 9 điểm một đề Thi thử Tiếng Việt', color: '#f97316', icon: 'trophy' }
   ];
 
   const BACK_PAGES = {
     'mon': 'index.html',
     'toan': 'toan.html',
+    'tieng-viet': 'tieng-viet.html',
     'tieng-anh': 'tieng-anh.html'
   };
 

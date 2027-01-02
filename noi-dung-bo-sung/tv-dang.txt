@@ -159,8 +159,8 @@ noi: su = hào ; xôn = xao ; sư = tử ; xấu = xí
 ! Đọc to từng cặp: su hào, sư tử viết s; xôn xao, xấu xí viết x.
 
 ? Xếp các tiếng thành câu.
-xep: Bé ; xem ; sư ; tử ; ở ; sở ; thú
-! Xem viết x; sư tử, sở thú viết s.
+xep: Bé ; đi ; xem ; chú ; sư ; tử
+! Xem viết x; sư tử viết s.
 
 ? Con gì đây? Chọn từ viết đúng.
 hinh: 🐦
@@ -303,8 +303,8 @@ noi: bầu = trời ; thổi = còi ; chịu = khó ; rau = cải
 ! Đọc to từng cặp, nghe xem từ nào có nghĩa.
 
 ? Xếp các tiếng thành câu.
-xep: Bà ; hái ; rau ; ở ; sau ; nhà
-! Ai làm? Bà. Làm gì? Hái rau. Ở đâu? Ở sau nhà.
+xep: Bà ; hái ; rau ; nấu ; cháo
+! Ai làm? Bà. Làm gì? Hái rau. Để làm gì? Nấu cháo.
 
 ? Bé đọc câu rồi trả lời: Bé Mai thả cá vào xô. Đúng hay sai?
 doc: Bé Mai thả cá vào chậu.

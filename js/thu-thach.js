@@ -233,7 +233,7 @@
 
   // Cộng vào túi sao chung: 1 sao cho mỗi câu đúng ngay lần đầu
   function give(kind) {
-    return HCM.STORAGE.completeMath({
+    return HCM.STORAGE.completeRound('math', {
       kind,
       stars: results.filter(r => r.first).length,
       areas: [...new Set(results.filter(r => r.ok).map(r => r.topic))]
